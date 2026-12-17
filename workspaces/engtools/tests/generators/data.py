@@ -1,3 +1,4 @@
+from serialize_reference import reference_json
 import csv,json,hashlib,math,unicodedata
 from pathlib import Path
 import numpy as np, scipy, statsmodels
@@ -75,5 +76,5 @@ for kind in ["p","np","c","u"]:
     center=fraction if kind in ["p","u"] else defects.mean()
     spread={"p":np.sqrt(fraction*(1-fraction)/nn),"np":np.sqrt(center*(1-fraction)),"u":np.sqrt(fraction/nn),"c":np.sqrt(center)}[kind]
     answers["attribute"][kind]=[center,np.broadcast_to(center+3*spread,nn.shape).tolist()]
-Path('tests/reference/answers.json').write_text(json.dumps(answers,indent=2))
+Path('tests/reference/answers.json').write_text(reference_json(answers))
 (root/'MANIFEST.json').write_text(json.dumps(dict(seed=seed,version=1,files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted([*root.glob('*.csv'),*root.glob('*.xlsx')])}),indent=2))

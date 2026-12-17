@@ -23,3 +23,5 @@ The public branch uses workspaces/engtools as an isolated project. The Actions j
 ## Windows build kit for PCs without Python
 
 Build-EngTools.cmd now prefers the private x64 runtime of the separate offline kit. tools/offline.py verifies pinned Python and pywin32 downloads and includes the license files. GitHub Windows checks only the extracted runtime, its local module paths and builder assets without a system Python on PATH. The owner's Excel build, compilation and add-in acceptance remain PENDING.
+
+Windows runner 49989256657 successfully tested the extracted CMD without Python on PATH. The separate Linux regeneration check found platform-dependent last digits in numerical reference JSON. Reproduced by changing CPU and BLAS paths, e.g. 0.8480396861176275 vs 0.848039686117628. Reference JSON is now serialized to 12 significant digits after full-precision calculation. Sampling, tolerances, engine and workbook hashes remain unchanged.
