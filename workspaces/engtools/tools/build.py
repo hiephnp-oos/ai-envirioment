@@ -89,7 +89,7 @@ def inspection(app,book,target):
         n,mean,sd,lo,hi=output.Worksheets("Results").Range("B2:F2").Value2[0]
         need((n,mean,lo,hi)==(5,10,8,12) and abs(sd-2.5**.5)<1e-9,'summary')
         hist=output.Worksheets("Histogram")
-        need([v[0] for v in hist.Range("D2:D5").Value2]==[1,1,1,2] and hist.ChartObjects().Count==1,'histogram')
+        need([v[0] for v in hist.Range("D2:D5").Value2]==[1,1,1,2] and output.Worksheets("Charts").ChartObjects().Count==1,'histogram')
         for j,text in enumerate(probes,2):
             c=output.Worksheets("Original").Cells(j,2)
             need(c.Value2==text and not c.HasFormula,'text safety row '+str(j))

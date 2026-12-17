@@ -73,12 +73,14 @@ function capability(x,w,result,label,p,draw){
  var plots=sheet("Plot "+reports.length,"Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered");
  x.forEach(function(val,i){plots.rows.push([i+1,val,l,h,target,quantile((i+.5)/x.length),v.sorted[i]]);});
  var ys=[2];if(l!==null)ys.push(3);if(h!==null)ys.push(4);if(target!==null)ys.push(5);
- chart(plots,"line",2,x.length+2,1,ys,label);
+ chart(plots,"line",2,x.length+2,1,ys,T("Measurements and specifications")+"   "+readableGroup(label));
  chart(plots,"scatter",2,x.length+2,6,[7],T("Normal probability"));
  var hist=sheet("Fit "+reports.length,"Group|Left|Right|Count|Center|Normal");
  var bins=histogram(x,hist,label,false),width=bins.edges[1]-bins.edges[0];
  hist.rows.slice(1).forEach(function(r){var center=(r[1]+r[2])/2;r.push(center,st.s?x.length*width*Math.exp(-.5*Math.pow((center-st.m)/st.s,2))/(st.s*Math.sqrt(2*Math.PI)):null);});
- chart(hist,"fit",2,hist.rows.length+1,5,[4,6],label,{limits:[l,h,target],edges:[st.min,st.max]});return v;
+ function metric(value){return typeof value==="number"&&isFinite(value)?value.toFixed(3):"—";}
+ var summary="n = "+x.length+"     Cp "+metric(v.c.width)+"     Cpk "+metric(v.c.k)+"     Pp "+metric(v.p.width)+"     Ppk "+metric(v.p.k)+"     "+verdict;
+ chart(hist,"fit",2,hist.rows.length+1,5,[4,6],T("Capability")+"   /   "+cfg.measure+"   "+readableGroup(label),{summary:summary,limits:[l,h,target],edges:[st.min,st.max]});return v;
 }
 function control(a,mode,base,history){
  var attr=cfg.type!=="measurement",measure=a.c(cfg.measure),order=cfg.order?a.c(cfg.order):-1,tie=cfg.tie?a.c(cfg.tie):-1;
@@ -150,9 +152,12 @@ function control(a,mode,base,history){
   });
   if(draw){
    var end=pts.rows.length+1;
-   chart(pts,"control",first,end,3,[6,7,8,9],method+" "+run.key,{mark:10,breaks:breaks});
-   if(!attr)chart(pts,"control",first,end,3,[11,12,13,14],T("Spread ")+run.key,{mark:15,breaks:breaks});
-   chart(dash,"control",first,end,3,[6,7,8,9],run.key,{source:pts.name,mark:10,breaks:breaks});
+   var tag=cfg.measure+(attr?"":" ("+showUnit(unit(cfg.unit))+")")+"   "+readableGroup(run.key);
+   var count=pts.rows.slice(first-1).filter(function(r){return (r[9]&&r[9]!==T("Excluded"))||r[14];}).length;
+   var summary=method+"     "+(end-first)+" "+T("points")+"     "+count+" "+T("flagged")+"     "+T("Active rules")+" "+cfg.rules.split("").join(", ");
+   chart(pts,"control",first,end,3,[6,7,8,9],(method==="I-MR"?T("Individuals"):method)+"   /   "+tag,{summary:summary,mark:10,breaks:breaks});
+   if(!attr)chart(pts,"control",first,end,3,[11,12,13,14],(method==="I-MR"?T("Moving range"):T("Spread "))+"   /   "+tag,{summary:summary,mark:15,breaks:breaks});
+   chart(dash,"control",first,end,3,[6,7,8,9],method+"   /   "+tag,{source:pts.name,mark:10,breaks:breaks});
   }
  });
  guard(!excluded||found,T("Excluded row must start a baseline point."));

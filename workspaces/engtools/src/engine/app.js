@@ -58,7 +58,8 @@ function configure(q){
   config=validate(mode,live?copy(config,edit):edit,false);
  }
  // VBA-JSON expands each escaped LF to CRLF. Sending CRLF would add a second CR.
- return {mode:mode,options:config,edit:Object.keys(config).map(function(k){return k+"="+config[k];}).join(q.nativeForm?"\n":" ; \n")};
+ var view=picker(mode,config);
+ return {primary:view.primary,more:view.more,mode:mode,options:config,edit:Object.keys(config).map(function(k){return k+"="+config[k];}).join(q.nativeForm?"\n":" ; \n")};
 }
 function workflow(files,saved){
  var wf=cfg,pr=readPreset(saved);guard(pr.mode==="inspect"&&pr.name===wf.preset,T("Choose a versioned inspection preset."));
@@ -102,8 +103,7 @@ function run(q){
  var info=sheet("Run Info","Parameter|Value");
  note("EngTools","1.0");note("Schema",2);note("Preset",q.name||"");note("Source",q.source||"");note("Time",new Date().toISOString());note("Command",mode);
  Object.keys(cfg).forEach(function(k){note(k,cfg[k]);});info.rows=info.rows.concat(notes);
- var preview=promptText+"\n"+notes.slice(0,10).map(function(v){return v.join(" = ");}).join("\n");
- return {preview:preview+"\n"+reports.map(function(p){return p.name+" ("+(p.rows.length-1)+")";}).join(", ")+"\n"+JSON.stringify(reports[0].rows.slice(0,4)),sheets:reports.map(function(p){return {name:p.name,count:p.rows.length,width:p.rows[0].length,charts:p.charts,file:p.file||"",fish:!!p.fish};})};
+ return {pages:chartPages(mode),preview:reviewText(mode),sheets:reports.map(function(p){return {name:p.name,count:p.rows.length,width:p.rows[0].length,charts:p.charts,file:p.file||"",fish:!!p.fish};})};
 }
 function block(q){
  function atom(x){

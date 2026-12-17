@@ -73,7 +73,7 @@ function histogram(x,p,label,draw){
  x.forEach(function(v){var i=0;while(i<k-1&&v>=edges[i+1])i++;bins[i]++;});
  guard(stats(bins).sum===x.length,T("Frequency mismatch"));
  for(j=0;j<k;j++)p.rows.push([label,edges[j],edges[j+1],bins[j]]);
- if(draw)chart(p,"bar",start,p.rows.length+1,2,[4],label);
+ if(draw)chart(p,"bar",start,p.rows.length+1,2,[4],T("Histogram")+"   /   "+readableGroup(label));
  return {edges:edges,bins:bins.slice(0,k)};
 }
 function inspect(a,clean){

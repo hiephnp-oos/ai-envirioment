@@ -84,14 +84,19 @@ Private Function Configure(ByRef action As String, ByVal saved As String, ByVal 
         Set Configure = Answer(q)
         Exit Function
     End If
-    hint = Tr("Use one key=value per line. Separate lists with |.") & " "
-    If Not src Is Nothing Then
-        For c = 1 To Application.Min(12, src.Columns.Count)
-            hint = hint & src.Cells(1, c).Text & " | "
-        Next
+    If action = "update" Or (config("primary").Count = 0 And config("more").Count = 0) Then
+        Set Configure = config
+    Else
+        Dim picker As New PickerForm
+        picker.Setup q, config, src
+        picker.Show vbModal
+        If Not picker.Accepted Then
+            Unload picker
+            Err.Raise 18
+        End If
+        Set Configure = picker.Result
+        Unload picker
     End If
-    q.Add "edit", Dialog(Tr(action), hint, config("edit"), action <> "update")
-    Set Configure = Answer(q)
     Exit Function
 badDefaults:
     Err.Raise vbObjectError + 710, "EngTools", Tr("Settings are invalid. Back up and move this file before retrying: ") & path
@@ -242,7 +247,14 @@ Private Sub Dispatch(ByVal action As String)
     End Select
     Set result = Answer(q)
     If action <> "update" Then Set lastConfig = config
-    text = Dialog(Tr("Preview"), Tr("Review proposed output. Continue to generate or Cancel to keep only the validated configuration."), srcName & vbCrLf & result("preview") & vbCrLf & config("edit"), False)
+    Select Case action
+    Case "pareto", "design", "gage", "fish", "oee", "tolerance", "convert", "spec"
+        ' These actions generate a new workbook and do not write files.
+    Case "spc", "capability", "dashboard", "update"
+        If MsgBox(srcName & vbCrLf & result("preview"), vbOKCancel Or vbInformation, Tr("Chart review")) <> vbOK Then Err.Raise 18
+    Case Else
+        text = Dialog(Tr("Preview"), Tr("Review proposed output. Continue to generate or Cancel to keep only the validated configuration."), srcName & vbCrLf & result("preview"), False)
+    End Select
     If action = "split" Then
         If options("files") = "yes" Then folder = PickFolder()
     End If

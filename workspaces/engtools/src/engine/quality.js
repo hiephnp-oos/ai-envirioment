@@ -49,7 +49,7 @@ function pareto(a){
   guard(total>0,T("No counts."));
   if(list.length>n)list.push({name:T("Other"),v:sum(list.splice(n-1))});
   list.forEach(function(o){var vital=c<total*.8;c+=o.v;p.rows.push([o.name,o.v,c/total,.8,vital?T("Vital few"):"",group.key]);});
-  chart(p,"pareto",start,p.rows.length+1,1,[2,3,4],group.key);
+  chart(p,"pareto",start,p.rows.length+1,1,[2,3,4],T("Pareto")+"   /   "+cfg.category+"   "+readableGroup(group.key),{summary:total+" "+T("total")+"     /     "+p.rows.slice(start-1).filter(function(r){return r[4];}).length+" "+T("categories reach 80%")});
  });
 }
 function fish(a){

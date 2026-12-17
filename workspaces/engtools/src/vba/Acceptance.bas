@@ -123,6 +123,20 @@ Public Function AnalysisSmoke() As String
     req.Add "op", "run"
     req.Add "options", opts
     req.Add "a", Capture(inputBook.Worksheets(1).Range("A1:B31"), False, "Measurement")
+    stepName = "picker"
+    Dim picker As PickerForm, pickerReq As New Dictionary, chosen As Dictionary
+    pickerReq.Add "op", "config"
+    pickerReq.Add "nativeForm", True
+    pickerReq.Add "mode", "spc"
+    pickerReq.Add "headers", req("a")("keys")
+    Set chosen = Answer(pickerReq)
+    Set picker = New PickerForm
+    Load picker
+    picker.Setup pickerReq, chosen, inputBook.Worksheets(1).Range("A1:B31")
+    Set chosen = picker.Resolve()
+    If chosen("options")("order") <> "Sequence" Then Err.Raise 5, , "Picker order"
+    req.Remove "options"
+    req.Add "options", chosen("options")
     stepName = "calculate"
     Set data = Answer(req)
     Set report = Application.Workbooks.Add(xlWBATWorksheet)
@@ -130,7 +144,7 @@ Public Function AnalysisSmoke() As String
     Render data, report, ""
     stepName = "verify"
     With report.Worksheets("Control")
-        If .ChartObjects.Count <> 2 Then Err.Raise 5, , "Control chart count"
+        If report.Worksheets("Charts").ChartObjects.Count <> 2 Then Err.Raise 5, , "Control chart count"
         If CStr(.Range("J31").Value2) <> "1" Then Err.Raise 5, , "Rule 1 at sample 30"
     End With
     If report.Worksheets("Dashboard").ChartObjects.Count <> 1 Then Err.Raise 5, , "Dashboard chart count"
@@ -141,6 +155,7 @@ failed:
 cleanup:
     On Error Resume Next
     If Not report Is Nothing Then report.Close False
+    If Not picker Is Nothing Then Unload picker
     If Not inputBook Is Nothing Then inputBook.Close False
     StopEngine
     On Error GoTo 0

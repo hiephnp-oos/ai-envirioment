@@ -14,5 +14,7 @@ Record evidence in a **copy** of tests/Excel-validation.xlsx. All Excel rows sta
 
 Report failures with the file name, command, options, expected and actual result, SHA-256, Office version and a redacted diagnostic excerpt. Leave unobserved checks pending.
 
-### Analysis form regression
-Select A1:B31 with Sequence and Measurement. Open Analysis > SPC Wizard and confirm that each setting occupies one line and order=Sequence. Accept defaults and confirm Preview. On Control check the two charts to the right of the table (column S). Repeat in Capability with only two lines in the form, lsl=95 and usl=105. With the 30-reading regression sample expect Rule 1 at point 30 and Cpk near 1.0108. Check Pareto with Category and Count and confirm the cumulative fraction is 80% after category three. Record screenshots and Excel build.
+### Chart and picker regression
+Open tests/Analysis-Test.xlsx and select SPC!A1:B31. Check that the SPC picker initially shows only Values, Order by, Subgroup, Data type and Unit. Test More options, Back, cancel, then Review and confirm the I-MR recommendation. Verify the first sheet Charts contains two native charts linked to Control, with 30 readings, 29 ranges, upper limits 104.951 and 5.632, and R1 at point 30. Check the original numbers on Control and chart on Dashboard. With arbitrary headers, select columns manually and explicitly choose Worksheet order if no sequence exists.
+
+Repeat for Capability with limits 95 and 105. Expect the distribution first, Cpk near 1.0108 and a preliminary verdict. On Pareto!A1:B7 check the category and frequency choices, 80% after category three and lighter bars after the cutoff. Check multiple groups, stages, very long names and 100/125/150 percent Windows scaling. Verify preview cancellation and preset round trips. Capture version, screenshots and outcomes.

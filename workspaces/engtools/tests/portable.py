@@ -93,6 +93,13 @@ def static():
     assert len(inputs)==15 and 'Split("'+ ' '.join(inputs)+'", " ")' in form
     assert all('opt_'+i in labels for i in inputs)
     assert all(x+w<=506 and y+h<=330 for _,_,x,y,w,h in controls)
+    picker=json.loads(Path("src/forms/PickerForm.json").read_text())["controls"]
+    controls={item[1] for item in picker}
+    assert all(prefix+str(i) in controls for i in range(7) for prefix in ('Pick','Box','L'))
+    assert all(x+w<=396 and y+h<=305 for _,_,x,y,w,h in picker)
+    keys=json.loads(subprocess.check_output(['node','-e',"""const fs=require('fs'),vm=require('vm'),ctx=vm.createContext({});vm.runInContext(fs.readFileSync('src/engine/app.js','utf8'),ctx);console.log(JSON.stringify([...Object.keys(ctx.defaults),...Object.values(ctx.schema).flatMap(Object.keys)]))"""]))
+    assert all("opt_"+key in labels for key in keys)
+    print("Picker fields, captions and form bounds checked")
     assert all(v['en'] and v['vi']==v['zh-Hans']=='' for v in labels.values())
     tree=ET.parse('src/ribbon/customUI14.xml').getroot();ribbon(tree,s)
     for elem in tree.iter():

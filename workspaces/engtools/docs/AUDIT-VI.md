@@ -8,7 +8,7 @@
 4. Sao lưu bản đang dùng bên ngoài thư mục add-in. Đóng Excel trước khi thay file cùng tên ở đúng đường dẫn đã đăng ký. Mở lại Excel. Kiểm tra File → Options → Add-ins nếu có nhiều bản. Chỉ nạp một bản. Muốn quay lại, đóng Excel và khôi phục bản sao.
 5. Mở Tools → Settings. Dấu hiệu đúng bản là 15 trường riêng cùng Reset fields, Save settings và Cancel. Nếu thấy ô văn bản dài, kiểm tra lại đường dẫn. Thử Cancel, lưu một thay đổi, mở lại và trả về giá trị cũ. Reset fields chỉ thay đổi form cho đến khi lưu. Ngưỡng dùng dấu chấm, Decimal mark áp dụng cho dữ liệu nhập.
 6. Nếu cấu hình cũ hỏng, ứng dụng báo đường dẫn. Sao lưu và di chuyển riêng P__defaults.json khỏi %LOCALAPPDATA%\EngTools\Presets rồi mở lại Settings. Giữ các preset cá nhân khác.
-7. Mở tests/Analysis-Test.xlsx, chọn SPC!A1:B31 và chạy Analysis → SPC Wizard. Xác nhận Preview. Xem bên phải bảng Control từ cột S. Mẫu 30 có giá trị 110 và quy tắc 1. Thử Capability với lsl=95 và usl=105 trên hai dòng. Trên Pareto!A1:B7, nhóm thứ ba đạt 80%.
+7. Mở tests/Analysis-Test.xlsx, chọn SPC!A1:B31 và chạy Analysis → SPC Wizard. Kiểm tra Values và Order by rồi chọn Review. Xác nhận đề xuất I-MR và xem trang Charts đầu tiên. Mẫu 30 có giá trị 110 và quy tắc 1. Thử Capability với Lower spec limit bằng 95 và Upper spec limit bằng 105. Trên Pareto!A1:B7, nhóm thứ ba đạt 80%.
 
 ## Phát hiện và biện pháp
 
@@ -25,4 +25,4 @@
 
 Bảng COMMAND-AUDIT.csv liệt kê cả 52 nút. Kiểm tra đường dẫn và mẫu tĩnh chưa chứng minh từng lệnh chạy trong Excel. 47 tệp đầu vào được đối chiếu hash. Kiểm tra độc lập và 200 mô phỏng chỉ áp dụng cho các trường hợp đã có trong tests. Xem tests/evidence.txt, docs/MATRIX.csv và tests/Excel-validation.xlsx.
 
-Bản build Windows có thêm FormSmoke và AnalysisSmoke. Các bước này kiểm tra đọc lại 15 giá trị mặc định, form Capability nhiều dòng, hai biểu đồ Control, một Dashboard và cảnh báo mẫu 30. Chúng không tự ghi cấu hình cá nhân. Chưa có log Windows của bản này. PDF, in, xuất hàng loạt, hủy workflow, thời gian chạy và nghiệm thu giao diện toàn bộ vẫn cần Excel.
+Bản build Windows có thêm FormSmoke và AnalysisSmoke. Các bước này kiểm tra đọc lại 15 giá trị mặc định, hộp xem trước nhiều dòng và việc tự chọn Sequence trên PickerForm, hai biểu đồ Control, một Dashboard và cảnh báo mẫu 30. Chúng không tự ghi cấu hình cá nhân. Chưa có log Windows của bản này. PDF, in, xuất hàng loạt, hủy workflow, thời gian chạy và nghiệm thu giao diện toàn bộ vẫn cần Excel.

@@ -52,3 +52,33 @@ test('Compare, combineOpen and clean run on synthetic inputs',()=>{
  assert.equal(ctx.reports[0].rows.length,2)
 })
 process.exitCode=failures?1:0
+test('Compact picker preserves advanced settings and routes chart pages',()=>{
+ const head=['sequence','measurement']
+ for(const mode of modes){
+  if(mode==='settings')continue
+  const form=config({mode,nativeForm:true,headers:head})
+  assert(form.primary.length<=7)
+  const fields=[...form.primary,...form.more]
+  assert.equal(new Set(fields).size,fields.length)
+  assert(fields.every(k=>k in form.options))
+  assert(Object.keys(ctx.schema[mode]).every(k=>fields.includes(k)))
+  assert.deepEqual(config({mode,nativeForm:true,headers:head,edit:form.edit}).options,form.options)
+ }
+ const spc=config({mode:'spc',headers:head,nativeForm:true})
+ assert.equal(spc.options.order,'Sequence')
+ assert(!spc.primary.includes('rules'))
+ const data={rows:[['Sequence','Measurement'],[1,10],[2,11],[3,9],[4,12],[5,18]]}
+ const r=ctx.run({mode:'spc',a:data,options:spc.options})
+ assert(!r.preview.includes('[['))
+ assert.equal(r.pages.length,2)
+ assert.equal(r.pages[0].name,'Control')
+ assert(!r.sheets[0].charts[0].title.includes('[]'))
+ assert(r.sheets[0].charts[1].title.includes('Moving range'))
+ const cap=ctx.run({mode:'capability',a:data,options:{order:'Sequence',lsl:'5',usl:'15'}})
+ assert.equal(cap.pages[0].kind,'fit')
+ assert(cap.pages[0].summary.includes('Cpk'))
+ const pareto=ctx.run({mode:'pareto',options:{count:'Count'},a:{rows:[['Category','Count'],['A',80],['B',20]]}})
+ assert.equal(pareto.pages[0].kind,'pareto')
+ assert(pareto.pages[0].summary.includes('80%'))
+})
+process.exitCode=failures?1:0

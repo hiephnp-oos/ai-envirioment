@@ -50,3 +50,9 @@ Owner screenshot confirms the seven large icons and a pre-chart Missing preset f
 - M3 and M4. Separate rule hits from flagged points. Validate fishbone categories. Regression checks passed.
 - M5. Reran engineering cases and template structure tests. No changes to Excel formulas.
 - See docs/COMMAND-AUDIT.csv and tests/evidence.txt for boundaries. New source requires rebuilding with the bundled runtime. No earlier binary contains the new SettingsForm.
+
+## Chart-first UI revision
+- M1 and M6. PickerForm exposes at most seven primary controls. Additional pages retain the complete option dictionary, including values inherited from settings and saved presets. Native configuration transport stays internal.
+- M3 and M4. Charts appear on a dedicated first sheet. Control limits and flagged readings have distinct line styles and markers. Pareto shows weighted counts and cumulative labels. Capability leads with the distribution and a short index summary.
+- Portable checks in tests/audit.cjs and tests/portable.py cover mappings and chart page specifications. The owned Windows smoke additionally creates the SPC picker, reads the order selection and checks chart counts. Windows Excel execution and appearance remain PENDING for this revision.
+- Interaction and labeling references reviewed at https://www.qimacros.com/control-chart/control-chart-template-wizard/ and https://www.qimacros.com/control-chart/ and https://www.qimacros.com/pareto-chart-excel/ and https://www.qimacros.com/histogram-excel/ . Original code and graphics, no upstream add-in or assets distributed.

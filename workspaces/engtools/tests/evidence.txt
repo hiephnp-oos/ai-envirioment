@@ -1,6 +1,7 @@
 Regeneration matched byte for byte
 Stage reporting, sanitization and interruption checks passed
 VBA string bridge static regression check passed
+Picker fields, captions and form bounds checked
 52 command IDs resolved to VBA routes, templates or engine configuration
 All seven menus and 52 commands mapped to icons
 VBA inventory, dependency hashes, form, callback, label and 20 XLSX structure checks passed
@@ -15,6 +16,7 @@ PASS Shift reports individual rule hits and flagged points
 PASS First sheet resolved through workbook relationships
 PASS CSV exported over VBA-JSON has exactly one CRLF per record
 PASS Compare, combineOpen and clean run on synthetic inputs
+PASS Compact picker preserves advanced settings and routes chart pages
 M1/M2 data cases including 50k rows passed
 M3 limits, distributions, estimates and signals passed
 M4-M6 study, manufacturing, workflow and schema cases passed

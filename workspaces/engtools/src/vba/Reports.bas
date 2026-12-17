@@ -46,7 +46,96 @@ Private Sub PasteBlock(ByVal ws As Worksheet, ByVal ix As Long, ByVal offset As 
     Require VarType(zone.HasFormula) = vbBoolean, Tr("Unexpected formula in report")
     Require Not zone.HasFormula, Tr("Unexpected formula in report")
 End Sub
-Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fieldCount As Long)
+Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Long, ByVal seriesData As Range)
+    Dim ink As Long, keyText As String, sampled As Boolean
+    ink = RGB(26, 83, 158)
+    sampled = seriesData.Rows.Count <= 80
+    If (kind = "fit" Or kind = "bar" Or kind = "pareto") And seq = 1 Then
+        s.Format.Fill.Solid
+        s.Format.Fill.ForeColor.RGB = RGB(24, 140, 141)
+        s.Format.Line.ForeColor.RGB = vbWhite
+        s.Format.Line.Weight = 0.75
+        If kind = "pareto" And seriesData.Rows.Count <= 15 Then
+            s.ApplyDataLabels
+            s.DataLabels.Font.Size = 9
+            s.DataLabels.Position = xlLabelPositionOutsideEnd
+        End If
+        Exit Sub
+    End If
+    If kind = "scatter" Then
+        s.MarkerStyle = xlMarkerStyleCircle
+        s.MarkerSize = 5
+        s.MarkerBackgroundColor = ink
+        s.MarkerForegroundColor = ink
+        Exit Sub
+    End If
+    If seq > 1 And kind <> "fit" And Not (kind = "pareto" And seq = 2) Then
+        ink = RGB(193, 57, 48)
+        If (kind = "control" And seq = 2) Or s.Name = Tr("Target") Then ink = RGB(0, 130, 113)
+    End If
+    With s.Format.Line
+        .Visible = msoTrue
+        .ForeColor.RGB = ink
+        .Weight = 1.65
+        If seq > 1 And kind <> "fit" And Not (kind = "pareto" And seq = 2) Then
+            .Weight = 1.25
+            If ink = RGB(193, 57, 48) Then .DashStyle = msoLineDash
+        End If
+    End With
+    s.MarkerStyle = xlMarkerStyleNone
+    If sampled And (seq = 1 Or (kind = "pareto" And seq = 2)) Then
+        s.MarkerStyle = xlMarkerStyleSquare
+        s.MarkerSize = 5
+        s.MarkerForegroundColor = ink
+        s.MarkerBackgroundColor = ink
+    End If
+    If kind = "pareto" And seq = 2 And seriesData.Rows.Count <= 12 Then
+        s.ApplyDataLabels
+        s.DataLabels.NumberFormat = "0%"
+        s.DataLabels.Position = xlLabelPositionAbove
+        s.DataLabels.Font.Size = 9
+    End If
+    If kind = "control" And seq > 1 Then
+        keyText = Choose(seq - 1, Tr("CL"), Tr("LCL"), Tr("UCL"))
+        If Application.Count(seriesData) > 0 Then
+            If Application.Min(seriesData) = Application.Max(seriesData) Then keyText = keyText & "  " & Format$(Application.Max(seriesData), "0.000")
+        End If
+        s.Name = keyText
+    End If
+End Sub
+Private Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
+    With ch.ChartArea
+        .Format.Fill.Solid
+        .Format.Fill.ForeColor.RGB = vbWhite
+        .Format.Line.Visible = msoFalse
+        .Font.Name = "Segoe UI"
+        .Font.Size = 9
+    End With
+    ch.PlotArea.Format.Fill.ForeColor.RGB = vbWhite
+    ch.PlotArea.Format.Line.Visible = msoFalse
+    With ch.ChartTitle.Font
+        .Size = 13
+        .Bold = True
+        .Color = RGB(23, 49, 77)
+    End With
+    If ch.HasLegend Then ch.Legend.Position = xlLegendPositionBottom
+    With ch.Axes(xlValue, xlPrimary)
+        .HasMajorGridlines = True
+        .MajorGridlines.Format.Line.ForeColor.RGB = RGB(224, 232, 239)
+        .MajorGridlines.Format.Line.Weight = 0.65
+        .TickLabels.Font.Color = RGB(61, 81, 102)
+        .Format.Line.Visible = msoFalse
+        If kind = "pareto" Or kind = "bar" Or kind = "fit" Then .MinimumScale = 0
+    End With
+    With ch.Axes(xlCategory, xlPrimary)
+        .TickLabelPosition = xlTickLabelPositionLow
+        .TickLabels.Font.Color = RGB(61, 81, 102)
+        .Format.Line.ForeColor.RGB = RGB(174, 193, 207)
+        If kind = "control" Or kind = "line" Then .TickLabelSpacing = Application.Min(31999, Application.Max(1, (n + 19) \ 20))
+        If kind = "fit" Or kind = "bar" Then .TickLabels.NumberFormat = "0.###"
+    End With
+End Sub
+Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fieldCount As Long, Optional ByVal gallery As Worksheet = Nothing, Optional ByVal chartTop As Double, Optional ByVal chartWidth As Double, Optional ByVal chartHeight As Double)
     Dim box As ChartObject, ch As Chart, s As Series, src As Worksheet, extra As Dictionary, k As Variant
     Dim kind As String, n As Long, first As Long, last As Long, axis As Range, j As Long, label As String
     Dim seq As Long, lim As Variant, bounds As Collection, low As Double, high As Double, peak As Double
@@ -58,7 +147,11 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
     n = last - first + 1
     kind = spec("type")
     Set axis = src.Cells(first, spec("x")).Resize(n, 1)
-    Set box = ws.ChartObjects.Add(ws.Cells(1, fieldCount + 2).Left, 12 + ws.ChartObjects.Count * 235, 420, 222)
+    If gallery Is Nothing Then
+        Set box = ws.ChartObjects.Add(ws.Cells(1, fieldCount + 2).Left, 12 + ws.ChartObjects.Count * 248, 460, 234)
+    Else
+        Set box = gallery.ChartObjects.Add(0, chartTop, chartWidth, chartHeight)
+    End If
     Set ch = box.Chart
     Do While ch.SeriesCollection.Count > 0
         ch.SeriesCollection(1).Delete
@@ -73,27 +166,34 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
         s.XValues = axis
         s.Values = src.Cells(first, k).Resize(n, 1)
         If seq = 1 Then
-            s.Format.Fill.ForeColor.RGB = Teal
-            s.Format.Line.ForeColor.RGB = Teal
             If kind = "bar" Or kind = "fit" Or kind = "pareto" Then ch.ChartGroups(1).GapWidth = 0
+            StyleSeries s, kind, seq, src.Cells(first, k).Resize(n, 1)
             If kind = "pareto" Then
                 For j = 1 To n
-                    If Len(src.Cells(first + j - 1, 5).Value2) Then s.Points(j).Format.Fill.ForeColor.RGB = Navy
+                    If Len(src.Cells(first + j - 1, 5).Value2) Then
+                        s.Points(j).Format.Fill.ForeColor.RGB = RGB(12, 118, 122)
+                    Else
+                        s.Points(j).Format.Fill.ForeColor.RGB = RGB(173, 195, 209)
+                    End If
                 Next
             End If
         ElseIf kind = "pareto" Then
             s.ChartType = xlLine
             s.AxisGroup = xlSecondary
             ch.Axes(xlValue, xlSecondary).MinimumScale = 0
-            ch.Axes(xlValue, xlSecondary).MaximumScale = 1
+            ch.Axes(xlValue, xlSecondary).MaximumScale = 1.1
+            ch.Axes(xlValue, xlSecondary).MajorUnit = 0.2
             ch.Axes(xlValue, xlSecondary).TickLabels.NumberFormat = "0%"
         ElseIf kind = "fit" Then
             s.ChartType = xlLine
         End If
+        If seq > 1 Then StyleSeries s, kind, seq, src.Cells(first, k).Resize(n, 1)
     Next
+    ch.DisplayBlanksAs = xlNotPlotted
     ch.HasTitle = True
     ch.ChartTitle.Text = Left$(CStr(spec("title")), 200)
     ch.HasLegend = (seq > 1)
+    StyleChart ch, kind, n
     If kind = "control" Then
         Set s = ch.SeriesCollection(1)
         For j = 1 To n
@@ -101,9 +201,13 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
             If Len(label) > 0 Then
                 With s.Points(j)
                     .MarkerStyle = xlMarkerStyleCircle
-                    .MarkerBackgroundColor = vbRed
+                    .MarkerSize = 8
+                    .MarkerForegroundColor = RGB(193, 57, 48)
+                    .MarkerBackgroundColor = RGB(193, 57, 48)
                     .HasDataLabel = True
-                    .DataLabel.Text = "R " & label
+                    .DataLabel.Text = IIf(label = Tr("Excluded"), label, Tr("R") & label)
+                    .DataLabel.Font.Bold = True
+                    .DataLabel.Font.Color = RGB(183, 47, 42)
                 End With
             End If
         Next
@@ -134,7 +238,7 @@ Private Sub Vertical(ByVal ch As Chart, ByVal ratio As Double, ByVal caption As 
         Set obj = ch.Shapes.AddLine(x, y, x, y + .InsideHeight)
     End With
     obj.Line.ForeColor.RGB = vbRed
-    Set obj = ch.Shapes.AddTextbox(msoTextOrientationHorizontal, Application.Min(x, 335), y, 80, 16)
+    Set obj = ch.Shapes.AddTextbox(msoTextOrientationHorizontal, Application.Min(x, ch.ChartArea.Width - 88), y, 80, 16)
     obj.TextFrame.Characters.Text = caption
 End Sub
 Private Sub DrawFish(ByVal ws As Worksheet, ByVal n As Long)
@@ -153,6 +257,56 @@ Private Sub DrawFish(ByVal ws As Worksheet, ByVal n As Long)
         sh.Fill.ForeColor.RGB = RGB(220, 245, 243)
         i = i + 1
     Next
+End Sub
+Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
+    Dim gallery As Worksheet, dataSheet As Worksheet, page As Variant, spec As Dictionary
+    Dim panel As Dictionary, caption As String, band As Range, rowNo As Long, height As Long
+    If result("pages").Count = 0 Then Exit Sub
+    Set gallery = book.Worksheets.Add(Before:=book.Worksheets(1))
+    gallery.Name = Tr("Charts")
+    gallery.Tab.Color = RGB(0, 129, 123)
+    gallery.Columns("A:L").ColumnWidth = 11
+    gallery.Columns("A:L").Font.Name = "Segoe UI"
+    gallery.Activate
+    book.Windows(1).DisplayGridlines = False
+    rowNo = 1
+    For Each page In result("pages")
+        Set dataSheet = book.Worksheets(page("name"))
+        Set panel = Nothing
+        For Each spec In result("sheets")
+            If spec("name") = page("name") Then
+                Set panel = spec
+                Exit For
+            End If
+        Next
+        Set spec = panel("charts")(page("number"))
+        caption = CStr(page("summary"))
+        If Len(caption) = 0 Then caption = dataSheet.Name
+        Set band = gallery.Cells(rowNo, 1).Resize(1, 12)
+        band.Merge
+        band.NumberFormat = "@"
+        band.Cells(1, 1).Value2 = "  " & Tr("EngTools") & "     /     " & caption
+        band.Interior.Color = RGB(19, 51, 79)
+        band.Font.Color = vbWhite
+        band.Font.Bold = True
+        band.Font.Size = 10
+        band.RowHeight = 24
+        height = 16
+        If page("kind") = "pareto" Or page("kind") = "fit" Then height = 23
+        gallery.Cells(rowNo + 1, 1).Resize(height, 1).RowHeight = 15
+        DrawChart dataSheet, spec, panel("width"), gallery, band.Top + band.Height, band.Width, height * 15
+        rowNo = rowNo + height + 2
+    Next
+    ' Page setup can require a printer driver. Chart generation does not.
+    On Error Resume Next
+    With gallery.PageSetup
+        .Orientation = xlLandscape
+        .Zoom = False
+        .FitToPagesWide = 1
+        .FitToPagesTall = False
+        .PrintArea = gallery.Range("A1:L" & (rowNo - 1)).Address
+    End With
+    On Error GoTo 0
 End Sub
 Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal folder As String)
     Dim p As Variant, spec As Variant, ws As Worksheet, ix As Long, i As Long, w As Long, n As Long, col As Range
@@ -195,7 +349,7 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
         End If
         For Each spec In p("charts")
             SmokeStep "chart-" & CStr(ix + 1)
-            DrawChart ws, spec, w
+            If spec("extra").Exists("source") Then DrawChart ws, spec, w
         Next
         If p("fish") Then DrawFish ws, n
         If Len(folder) > 0 And Len(p("file")) > 0 Then
@@ -209,6 +363,7 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
         End If
         ix = ix + 1
     Next
+    ChartPages result, book
     book.Worksheets(1).Activate
     Exit Sub
 failed:

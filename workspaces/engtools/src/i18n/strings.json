@@ -3258,5 +3258,500 @@
     "en": "Trials (min 2)",
     "vi": "",
     "zh-Hans": ""
+  },
+  "opt_characteristicColumn": {
+    "en": "Characteristic column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_characteristic": {
+    "en": "Characteristic",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_id": {
+    "en": "Part ID",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_lot": {
+    "en": "Lot",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_measure": {
+    "en": "Values",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_unit": {
+    "en": "Unit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_unitColumn": {
+    "en": "Unit column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_machine": {
+    "en": "Machine",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_supplier": {
+    "en": "Supplier",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_product": {
+    "en": "Product",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_timestamp": {
+    "en": "Timestamp",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_poolLots": {
+    "en": "Pool lots",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_poolMachines": {
+    "en": "Pool machines",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_keys": {
+    "en": "Key columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_trim": {
+    "en": "Trim columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_offset": {
+    "en": "Skip first groups",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_type": {
+    "en": "Data type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_groups": {
+    "en": "Group by (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_order": {
+    "en": "Order by",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_orderType": {
+    "en": "Order format",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_tie": {
+    "en": "Break ties by",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_rowOrder": {
+    "en": "Use current row order",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_subgroup": {
+    "en": "Subgroup (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_size": {
+    "en": "Sample size column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_stage": {
+    "en": "Stage",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_chart": {
+    "en": "Chart type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_exclude": {
+    "en": "Exclude source row",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_cause": {
+    "en": "Reason for exclusion",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_freeze": {
+    "en": "Freeze baseline",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_lsl": {
+    "en": "Lower spec limit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_usl": {
+    "en": "Upper spec limit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_target": {
+    "en": "Target (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_study": {
+    "en": "Study type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_numeric": {
+    "en": "Numeric columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_dates": {
+    "en": "Date columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_aliases": {
+    "en": "Header aliases",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_recursive": {
+    "en": "Include subfolders",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_values": {
+    "en": "Value columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_variable": {
+    "en": "Variable column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_value": {
+    "en": "Value column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_files": {
+    "en": "Save separate files",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_seed": {
+    "en": "Seed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_part": {
+    "en": "Part",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_operator": {
+    "en": "Operator",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_trial": {
+    "en": "Trial",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_tolerance": {
+    "en": "Tolerance (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_category": {
+    "en": "Categories",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_count": {
+    "en": "Counts (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_to": {
+    "en": "Convert to",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_steps": {
+    "en": "Workflow steps",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_preset": {
+    "en": "Preset",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "rows": {
+    "en": "rows",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "points": {
+    "en": "points",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "flagged": {
+    "en": "flagged",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "total": {
+    "en": "total",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "categories reach 80%": {
+    "en": "categories reach 80%",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Measurements and specifications": {
+    "en": "Measurements and specifications",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Individuals": {
+    "en": "Individuals",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Moving range": {
+    "en": "Moving range",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Charts": {
+    "en": "Charts",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "More options": {
+    "en": "More options",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Back": {
+    "en": "Back",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Worksheet order": {
+    "en": "Worksheet order",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select columns from the highlighted data.": {
+    "en": "Select columns from the highlighted data.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose the columns to plot. Leave subgroup empty for individual readings.": {
+    "en": "Choose the columns to plot. Leave subgroup empty for individual readings.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Enter one or both specification limits in the same unit as the readings.": {
+    "en": "Enter one or both specification limits in the same unit as the readings.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Leave counts empty to count occurrences of each category.": {
+    "en": "Leave counts empty to count occurrences of each category.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "For multiple columns, separate names with |.": {
+    "en": "For multiple columns, separate names with |.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Create chart": {
+    "en": "Create chart",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Generate report": {
+    "en": "Generate report",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Observations": {
+    "en": "Observations",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Frequency": {
+    "en": "Frequency",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Sample": {
+    "en": "Sample",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Count": {
+    "en": "Count",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Range": {
+    "en": "Range",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "CL": {
+    "en": "CL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "LCL": {
+    "en": "LCL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "UCL": {
+    "en": "UCL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Analysis": {
+    "en": "Analysis",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check the selected columns.": {
+    "en": "Check the selected columns.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Data source": {
+    "en": "Data source",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Chart review": {
+    "en": "Chart review",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Reading": {
+    "en": "Reading",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Rule": {
+    "en": "Rule",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use the current row order": {
+    "en": "Use the current row order",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Control charts": {
+    "en": "Control charts",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Specification limits": {
+    "en": "Specification limits",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Plot": {
+    "en": "Plot",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "R": {
+    "en": "R",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Fit": {
+    "en": "Fit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Record": {
+    "en": "Record",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Run": {
+    "en": "Run",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Readings": {
+    "en": "Readings",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Chart type": {
+    "en": "Chart type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Values": {
+    "en": "Values",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Order by": {
+    "en": "Order by",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Subgroup": {
+    "en": "Subgroup",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group": {
+    "en": "Group",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Recommended chart": {
+    "en": "Recommended chart",
+    "vi": "",
+    "zh-Hans": ""
   }
 }
