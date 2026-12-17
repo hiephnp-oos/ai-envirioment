@@ -4048,5 +4048,25 @@
     "en": "Select the data rectangle only, without entire columns or rows.",
     "vi": "",
     "zh-Hans": ""
+  },
+  "Minimum": {
+    "en": "Minimum",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Maximum": {
+    "en": "Maximum",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Median": {
+    "en": "Median",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Observed range": {
+    "en": "Observed range",
+    "vi": "",
+    "zh-Hans": ""
   }
 }

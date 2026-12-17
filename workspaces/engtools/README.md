@@ -1,4 +1,6 @@
 # EngTools 1.0 source
+[Histogram · Thử bản cột tô màu và thước dung sai](docs/HISTOGRAM-VI.md)
+
 
 [Capability · Kiểm tra sự cố Excel, chế độ Ctrl và mẫu 125 điểm](docs/CAPABILITY-AUDIT-VI.md)
 

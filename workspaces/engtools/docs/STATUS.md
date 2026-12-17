@@ -67,3 +67,8 @@ Owner screenshot confirms the seven large icons and a pre-chart Missing preset f
 - M3. The owner screenshots confirm rendering of the previous control and probability plots. The new SPC popup adds a linked, editable I-MR or Xbar-R worksheet after the source. Copied measurements, fixed layout, R1/R2 and configurable limits. Advanced SPC preserves the eight-rule engine. Added Windows smoke checks for D3, N5, linked charts and unchanged source.
 - M3 and M4. Direct mapping when sufficient, limits-only prompt for missing specs, separate capability and diagnostic views. No assumed mm or limits. Added a 50/150 case to the Windows smoke.
 - M4 to M6. Analysis → Sample Data generates six seeded studies. Tests exercise replay, variation and downstream methods. The example workbook is synthetic and built independently from production formula templates. All new Excel validation remains PENDING. See QUICK-VI.md.
+
+## M3 histogram revision
+- Owner image demonstrates the previous 30-point chart and Cpk 10.828. The previous restart is not established as resolved across machines.
+- Revised the Fit series to use filled primary columns with secondary XY coordinates aligned by full bin widths. Added an overview scale for distant limits and numeric KPI cells. Kept the table-only option.
+- Added regression checks for counts, bin centers, numeric KPI and both specification ranges. Windows smoke now checks column type, A3 and overview. Desktop results PENDING. See HISTOGRAM-VI.md.

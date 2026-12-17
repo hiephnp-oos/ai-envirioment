@@ -9,6 +9,7 @@ VBA inventory, dependency hashes, form, callback, label and 20 XLSX structure ch
 Four icon rejection checks passed
 OPC positive and 10 negative inspections passed synthetic only
 Capability bridge passed: 60 seeded Cpk/Ppk pairs, limits, constant, blocks, staged budget
+Histogram column alignment, counts, numeric metrics, full scale and nearby limits passed
 PASS Settings survives loss of every line break
 PASS Partial settings, round trip and strict stored presets
 PASS All 25 legacy editors preserve boundaries

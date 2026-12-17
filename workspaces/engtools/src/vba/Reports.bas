@@ -142,35 +142,127 @@ Public Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
         .TickLabels.Font.Color = RGB(61, 81, 102)
         .Format.Line.ForeColor.RGB = RGB(174, 193, 207)
         If kind = "control" Or kind = "line" Then .TickLabelSpacing = Application.Min(31999, Application.Max(1, (n + 19) \ 20))
-        If kind = "fit" Or kind = "bar" Then .TickLabels.NumberFormat = "0.###"
+        If kind = "fit" Or kind = "bar" Then .TickLabels.NumberFormat = "General"
     End With
 End Sub
-Private Sub FitTraces(ByVal ch As Chart, ByVal src As Worksheet, ByVal traces As Collection)
-    Dim item As Variant, seriesItem As Series, ink As Long, n As Long
-    For Each item In traces
+Private Sub FitTraces(ByVal ch As Chart, ByVal src As Worksheet, ByVal extra As Dictionary)
+    Dim item As Variant, seriesItem As Series, ink As Long, n As Long, bars As Boolean
+    For Each item In extra("traces")
         n = CLng(item("n"))
         Require n >= 2 And n <= 200, Tr("Invalid settings")
+        bars = item("style") = "count"
         Set seriesItem = ch.SeriesCollection.NewSeries
         With seriesItem
+            If Not bars Then
+                .ChartType = xlXYScatterLinesNoMarkers
+                .AxisGroup = xlSecondary
+            End If
             .Name = CStr(src.Cells(1, item("y")).Value2)
-            .XValues = src.Cells(2, item("x")).Resize(n, 1)
             .Values = src.Cells(2, item("y")).Resize(n, 1)
-            .MarkerStyle = xlMarkerStyleNone
+            .XValues = src.Cells(2, item("x")).Resize(n, 1)
         End With
-        Select Case item("style")
-        Case "count": ink = RGB(24, 140, 141)
-        Case "overall": ink = RGB(26, 83, 158)
-        Case "within": ink = RGB(208, 109, 29)
-        Case "target": ink = RGB(61, 81, 102)
-        Case Else: ink = RGB(193, 57, 48)
-        End Select
-        With seriesItem.Format.Line
-            .Visible = msoTrue
-            .ForeColor.RGB = ink
-            .Weight = 1.65
-            If item("style") = "limit" Or item("style") = "target" Then .DashStyle = msoLineDash
-        End With
+        If bars Then
+            ch.ChartGroups(1).GapWidth = 0
+            With seriesItem.Format
+                .Fill.Solid
+                .Fill.ForeColor.RGB = RGB(23, 151, 145)
+                .Line.ForeColor.RGB = RGB(6, 96, 99)
+                .Line.Weight = 0.75
+            End With
+        Else
+            Select Case item("style")
+            Case "overall": ink = RGB(28, 54, 140)
+            Case "target": ink = RGB(196, 114, 18)
+            Case "mean": ink = RGB(16, 62, 70)
+            Case Else: ink = RGB(196, 49, 56)
+            End Select
+            With seriesItem.Format.Line
+                .Visible = msoTrue
+                .ForeColor.RGB = ink
+                .Weight = IIf(item("style") = "overall", 2.2, 1.35)
+                If item("style") = "mean" Or item("style") = "target" Then .DashStyle = msoLineDash
+            End With
+        End If
     Next
+    SmokeStep "fit-axes"
+    ch.HasAxis(xlCategory, xlSecondary) = True
+    ch.HasAxis(xlValue, xlSecondary) = True
+    With ch.Axes(xlCategory, xlPrimary)
+        .CategoryType = xlCategoryScale
+        .AxisBetweenCategories = True
+        .TickLabelPosition = xlTickLabelPositionNone
+        .MajorTickMark = xlTickMarkNone
+    End With
+    With ch.Axes(xlCategory, xlSecondary)
+        .MaximumScale = extra("x1")
+        .MinimumScale = extra("x0")
+        .TickLabelPosition = xlTickLabelPositionLow
+        .TickLabels.NumberFormat = "General"
+        .MajorTickMark = xlTickMarkNone
+        .Format.Line.Visible = msoFalse
+    End With
+    With ch.Axes(xlValue, xlPrimary)
+        .MinimumScale = 0
+        .MaximumScale = extra("top")
+        .MajorUnit = Application.Max(1, Application.RoundUp(extra("top") / 6, 0))
+    End With
+    With ch.Axes(xlValue, xlSecondary)
+        .MinimumScale = 0
+        .MaximumScale = extra("top")
+        .TickLabelPosition = xlTickLabelPositionNone
+        .MajorTickMark = xlTickMarkNone
+        .Format.Line.Visible = msoFalse
+    End With
+End Sub
+Private Sub SpecScale(ByVal host As Worksheet, ByVal rowNo As Long, ByVal limits As Dictionary)
+    Dim obj As ChartObject, ch As Chart, lineSeries As Series, k As Variant, pad As Double
+    SmokeStep "spec-scale"
+    Set obj = host.ChartObjects.Add(0, host.Cells(rowNo, 1).Top, host.Cells(rowNo, 1).Resize(1, 8).Width - 8, 82)
+    Set ch = obj.Chart
+    ch.ChartType = xlXYScatterLinesNoMarkers
+    Do While ch.SeriesCollection.Count > 0
+        ch.SeriesCollection(1).Delete
+    Loop
+    For Each k In Array("min", "lsl", "usl", "target")
+        If Not IsNull(limits(k)) Then
+            Set lineSeries = ch.SeriesCollection.NewSeries
+            With lineSeries
+                If k = "min" Then
+                    .Name = Tr("Observed range")
+                    .XValues = Array(limits("min"), limits("max"))
+                    .Values = Array(0.5, 0.5)
+                    .Format.Line.ForeColor.RGB = RGB(23, 151, 145)
+                    .Format.Line.Weight = 7
+                Else
+                    .Name = UCase$(k) & " " & CStr(limits(k))
+                    .XValues = Array(limits(k), limits(k))
+                    .Values = Array(0.1, 0.9)
+                    .Format.Line.ForeColor.RGB = IIf(k = "target", RGB(196, 114, 18), RGB(196, 49, 56))
+                    .Format.Line.Weight = 2
+                End If
+            End With
+        End If
+    Next
+    ch.HasLegend = True
+    ch.Legend.Position = xlLegendPositionTop
+    ch.HasTitle = False
+    ch.ChartArea.Format.Line.Visible = msoFalse
+    ch.ChartArea.Font.Size = 9
+    With ch.Axes(xlValue)
+        .MinimumScale = 0
+        .MaximumScale = 1
+        .HasMajorGridlines = False
+        .TickLabelPosition = xlTickLabelPositionNone
+        .Format.Line.Visible = msoFalse
+        .MajorTickMark = xlTickMarkNone
+    End With
+    pad = (limits("high") - limits("low")) * 0.04
+    With ch.Axes(xlCategory)
+        .MaximumScale = limits("high") + pad
+        .MinimumScale = limits("low") - pad
+        .TickLabelPosition = xlTickLabelPositionLow
+        .TickLabels.NumberFormat = "General"
+    End With
 End Sub
 Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fieldCount As Long, Optional ByVal gallery As Worksheet = Nothing, Optional ByVal chartTop As Double, Optional ByVal chartWidth As Double, Optional ByVal chartHeight As Double)
     Dim box As ChartObject, ch As Chart, s As Series, src As Worksheet, extra As Dictionary, k As Variant
@@ -199,8 +291,8 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
         ch.ChartType = xlXYScatterLinesNoMarkers
     Case "fit"
         If extra.Exists("traces") Then
-            ch.ChartType = xlXYScatterLinesNoMarkers
-            FitTraces ch, src, extra("traces")
+            ch.ChartType = xlColumnClustered
+            FitTraces ch, src, extra
             seq = extra("traces").Count
             GoTo seriesReady
         End If
@@ -245,6 +337,7 @@ seriesReady:
     ch.HasLegend = (seq > 1)
     SmokeStep "style-" & kind
     StyleChart ch, kind, n
+    If kind = "fit" And extra.Exists("traces") Then ch.Axes(xlCategory, xlPrimary).TickLabelPosition = xlTickLabelPositionNone
     If kind = "line" Or kind = "control" Or kind = "scatter" Then
         Dim lo As Double, hi As Double, margin As Double, yRange As Range
         For Each k In spec("y")
@@ -335,14 +428,26 @@ Private Sub ReportCell(ByVal dest As Range, ByVal label As String, ByVal fg As L
         .IndentLevel = 1
     End With
 End Sub
+Private Sub MetricCell(ByVal dest As Range, ByVal info As Dictionary, ByVal key As String, ByVal ink As Long, ByVal tint As Long, ByVal fontSize As Long)
+    Dim numbers As Dictionary
+    Set numbers = info("numbers")
+    ReportCell dest, "-", ink, tint, fontSize, True
+    If Not numbers.Exists(key) Then Exit Sub
+    If IsNull(numbers(key)) Then Exit Sub
+    dest.NumberFormat = "0.000"
+    If key = "count" Or key = "miss" Then dest.NumberFormat = "0"
+    If key = "low" Or key = "high" Or key = "target" Or key = "max" Or key = "min" Then dest.NumberFormat = "General"
+    dest.Cells(1, 1).Value2 = CDbl(numbers(key))
+    If fontSize < 15 Then dest.HorizontalAlignment = xlRight
+End Sub
 Private Sub CapabilityCard(ByVal host As Worksheet, ByVal topRow As Long, ByVal info As Dictionary)
     Dim i As Long, col As Long, tint As Long, ink As Long, colorText As Long
     Dim metrics As Variant, fields As Variant, headings As Variant, r As Long, msg As String
     metrics = Array("cpk", "ppk", "cp", "pp")
-    fields = Array("count", "average", "within", "overall", "low", "target", "high", "miss")
-    headings = Array("Sample size", "Mean", "Within SD", "Overall SD", "LSL", "Target", "USL", "Out of spec")
+    fields = Array("count", "average", "within", "overall", "low", "target", "high", "miss", "min", "median", "max")
+    headings = Array("Sample size", "Mean", "Within SD", "Overall SD", "LSL", "Target", "USL", "Out of spec", "Minimum", "Median", "Maximum")
     ink = RGB(19, 51, 79)
-    host.Cells(topRow, 1).Resize(27, 1).RowHeight = 15
+    host.Cells(topRow, 1).Resize(33, 1).RowHeight = 15
     host.Cells(topRow, 1).RowHeight = 28
     ReportCell host.Cells(topRow, 1).Resize(1, 12), Tr("Capability") & "    /    " & info("tag"), vbWhite, ink, 13, True
     For i = 0 To 3
@@ -350,18 +455,18 @@ Private Sub CapabilityCard(ByVal host As Worksheet, ByVal topRow As Long, ByVal 
         tint = IIf(i = 0, RGB(221, 244, 240), RGB(241, 246, 250))
         colorText = IIf(i = 0, RGB(0, 100, 92), ink)
         ReportCell host.Cells(topRow + 1, col).Resize(1, 3), Tr(Choose(i + 1, "Cpk", "Ppk", "Cp", "Pp")), colorText, tint, 10, True
-        ReportCell host.Cells(topRow + 2, col).Resize(2, 3), CStr(info(metrics(i))), colorText, tint, 19, True
+        MetricCell host.Cells(topRow + 2, col).Resize(2, 3), info, CStr(metrics(i)), colorText, tint, 19
     Next
     ReportCell host.Cells(topRow + 5, 9).Resize(2, 4), Tr("Study details"), vbWhite, ink, 11, True
-    For i = 0 To 7
+    For i = 0 To 10
         r = topRow + 7 + i * 2
         tint = IIf(i Mod 2 = 0, RGB(239, 245, 249), RGB(249, 251, 253))
         ReportCell host.Cells(r, 9).Resize(2, 2), Tr(CStr(headings(i))), ink, tint, 10, False
-        ReportCell host.Cells(r, 11).Resize(2, 2), CStr(info(fields(i))), ink, tint, 10, True
+        MetricCell host.Cells(r, 11).Resize(2, 2), info, CStr(fields(i)), ink, tint, 10
     Next
     msg = CStr(info("verdict"))
-    If Len(info("offScale")) Then msg = msg & "     /     " & Tr("Outside plot") & "   " & info("offScale")
-    ReportCell host.Cells(topRow + 24, 1).Resize(2, 12), msg, RGB(81, 64, 32), RGB(255, 246, 222), 10, True
+
+    ReportCell host.Cells(topRow + 30, 1).Resize(2, 12), msg, RGB(81, 64, 32), RGB(255, 246, 222), 10, True
 End Sub
 Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
     Dim front As Worksheet, details As Worksheet, gallery As Worksheet, dataSheet As Worksheet, page As Variant, spec As Dictionary
@@ -398,8 +503,11 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
         If page("kind") = "fit" Then
             SmokeStep "capability-card"
             CapabilityCard gallery, rowNo, page("panel")
-            DrawChart dataSheet, spec, panel("width"), gallery, gallery.Cells(rowNo + 5, 1).Top, gallery.Cells(rowNo, 1).Resize(1, 8).Width - 8, 270
-            rowNo = rowNo + 27
+            height = 354
+            If spec("extra").Exists("scale") Then height = 270
+            DrawChart dataSheet, spec, panel("width"), gallery, gallery.Cells(rowNo + 5, 1).Top, gallery.Cells(rowNo, 1).Resize(1, 8).Width - 8, height
+            If height = 270 Then SpecScale gallery, rowNo + 23, spec("extra")("scale")
+            rowNo = rowNo + 33
             GoTo nextPage
         End If
         caption = CStr(page("summary"))

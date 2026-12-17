@@ -17,7 +17,7 @@ Data,Export PDF,pdf,VBA route only,PENDING
 Data,Export CSV,csv,Route and CSV encoder,PENDING
 Analysis,SPC / Xbar-R,spc,"Linked sheet formulas, subgroup bounds and advanced engine",PENDING
 Analysis,Update Chart,update,Route and configuration round trip,PENDING
-Analysis,Capability,capability,Route and configuration round trip,PENDING
+Analysis,Capability,capability,Seeded indices + histogram counts + axis alignment + wide and near limits,PENDING
 Analysis,Dashboard,dashboard,Route and configuration round trip,PENDING
 Analysis,MSA Design,design,Route and configuration round trip,PENDING
 Analysis,MSA ANOVA,gage,Route and configuration round trip,PENDING

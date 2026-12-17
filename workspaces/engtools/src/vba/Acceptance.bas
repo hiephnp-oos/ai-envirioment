@@ -208,7 +208,9 @@ Public Function AnalysisSmoke(Optional ByVal suffix As String = "") As String
     Set report = Application.Workbooks.Add(xlWBATWorksheet)
     stepName = "capability layout"
     Render data, report, ""
-    If report.Worksheets("Charts").ChartObjects.Count <> 1 Then Err.Raise 5, , "Capability chart count"
+    If report.Worksheets("Charts").ChartObjects.Count <> 2 Then Err.Raise 5, , "Capability and scale chart count"
+    If VarType(report.Worksheets("Charts").Range("A3").Value2) <> vbDouble Then Err.Raise 5, , "Numeric Cpk"
+    If report.Worksheets("Charts").ChartObjects(1).Chart.SeriesCollection(1).ChartType <> xlColumnClustered Then Err.Raise 5, , "Histogram columns"
     If report.Worksheets("Diagnostics").ChartObjects.Count <> 4 Then Err.Raise 5, , "Diagnostics count"
     If CStr(report.Worksheets("Charts").Range("A2").Value2) <> "Cpk" Then Err.Raise 5, , "Missing Cpk"
     report.Close False

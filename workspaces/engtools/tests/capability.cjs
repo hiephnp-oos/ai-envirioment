@@ -70,3 +70,27 @@ for(let i=0;i<80;i++)stages.push([i,100+i%5,95,105,Math.floor(i/5)])
 assert.equal(study(stages,{stage:'Stage',limit:'2'}).pages.filter(p=>p.kind==='fit').length,2)
 assert.equal(ctx.reports.find(p=>p.name==='Capability').rows.length,17)
 console.log('Capability bridge passed: 60 seeded Cpk/Ppk pairs, limits, constant, blocks, staged budget')
+const readings=[100,101,99,100,102,100,99,101,100,98,101,100,99,100,101,102,99,100,101,100,98,100,101,99,100,101,100,99,100,110]
+const wide=[['Sequence','Measurement','LSL','USL','Target'],...readings.map((v,i)=>[i+1,v,50,150,100])]
+function verifyHistogram(rows){
+ study(rows)
+ const f=ctx.reports.find(p=>p.name.startsWith('Fit ')),e=f.charts[0].extra
+ const bars=e.traces[0],step=(e.x1-e.x0)/bars.n
+ let total=0
+ for(let i=0;i<bars.n;i++){
+  const r=f.rows[i+1]
+  assert(Math.abs(r[bars.x-1]-(e.x0+step*(i+.5)))<1e-8)
+  total+=r[bars.y-1]
+ }
+ assert.equal(total,rows.length-1)
+ assert(e.traces.every(t=>f.rows.slice(1,t.n+1).every(r=>r[t.x-1]>=e.x0-1e-8&&r[t.x-1]<=e.x1+1e-8&&r[t.y-1]<=e.top)))
+ return e
+}
+const big=verifyHistogram(wide)
+assert.deepEqual([big.scale.low,big.scale.min,big.scale.max,big.scale.high],[50,98,110,150])
+assert.equal(big.panel.numbers.median,100)
+assert.equal(big.panel.numbers.cpk.toFixed(3),'10.828')
+const close=verifyHistogram(sample(121))
+assert(!close.scale)
+assert.equal(close.traces.filter(t=>t.style==='limit').length,2)
+console.log('Histogram column alignment, counts, numeric metrics, full scale and nearby limits passed')

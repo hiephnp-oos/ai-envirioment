@@ -77,7 +77,6 @@ function capability(x,w,result,label,p,draw){
  x.forEach(function(val,i){var z=quantile((i+.5)/x.length);plots.rows.push([i+1,val,l,h,target,z,v.sorted[i],st.m+z*st.s]);});
  var ys=[2];if(nearby(l))ys.push(3);if(nearby(h))ys.push(4);if(nearby(target))ys.push(5);
  var off=[];
- [l,h,target].forEach(function(z,i){if(z!==null&&(z<st.min||z>st.max))off.push(["LSL","USL",T("Target")][i]+" "+z);});
  chart(plots,"line",2,x.length+2,1,ys,T("Readings")+"   /   "+tag,{summary:["LSL "+cfg.lsl,"USL "+cfg.usl,T("Target")+" "+cfg.target].filter(function(t){return !/ $/.test(t);}).join("     ")});
  chart(plots,"scatter",2,x.length+2,6,[7,8],T("Normal probability")+"   /   "+tag,{summary:T("Normal probability")});
  var hist=sheet("Fit "+reports.length,"Group|Left|Right|Count|Center|Overall|Within");
@@ -89,10 +88,24 @@ function capability(x,w,result,label,p,draw){
  var panel={low:cfg.lsl||"—",high:cfg.usl||"—",target:cfg.target||"—",average:metric(st.m),within:metric(w),overall:metric(st.s),
   count:x.length,miss:Math.round(v.oos*x.length),cp:metric(v.c.width),cpk:metric(v.c.k),pp:metric(v.p.width),ppk:metric(v.p.k),
   offScale:off.join("     "),verdict:verdict,tag:tag};
- // One XY chart group. Every curve and limit is a worksheet range.
- var extra={panel:panel,summary:summary},title=T("Distribution")+"   /   "+tag;
+ panel.numbers={count:x.length,average:st.m,within:w,overall:st.s,low:l,target:target,high:h,miss:panel.miss,
+  cpk:v.c.k,ppk:v.p.k,cp:v.c.width,pp:v.p.width,min:st.min,max:st.max,median:(v.sorted[Math.floor((x.length-1)/2)]+v.sorted[Math.floor(x.length/2)])/2};
+ var extra={panel:panel,summary:summary},title=T("Histogram")+"   /   "+tag;
  if(st.min===st.max){chart(hist,"fit",2,3,5,[4],title,extra);return v;}
- var traces=extra.traces=[],peak=0,steps=[],grid=[],overall=[],within=[];
+ // Expand by whole empty bins so the bar edges and the XY scale coincide.
+ var left=Math.min(st.min-width,st.m-3.5*st.s),right=Math.max(st.max+width,st.m+3.5*st.s);
+ var fullLow=st.min,fullHigh=st.max;
+ [l,h,target].forEach(function(z,i){
+  if(z===null)return;
+  fullLow=Math.min(fullLow,z);fullHigh=Math.max(fullHigh,z);
+  if(z<st.min-span||z>st.max+span){off.push(["LSL","USL",T("Target")][i]+" "+z);return;}
+  left=Math.min(left,z-width*.5);right=Math.max(right,z+width*.5);
+ });
+ panel.offScale=off.join("     ");
+ if(off.length)extra.scale={low:fullLow,high:fullHigh,min:st.min,max:st.max,lsl:l,usl:h,target:target};
+ var before=Math.ceil((st.min-left)/width),after=Math.ceil((right-st.max)/width);
+ var x0=extra.x0=st.min-before*width,x1=extra.x1=st.max+after*width;
+ var traces=extra.traces=[],peak=0,grid=[],overall=[];
  function trace(name,xx,yy,style){
   var col=hist.rows[0].length+1;
   hist.rows[0].push("X "+name,name);
@@ -104,19 +117,20 @@ function capability(x,w,result,label,p,draw){
   }
   traces.push({x:col,y:col+1,n:xx.length,style:style});
  }
- var frequency=[];
- hist.rows.slice(1).forEach(function(r){
-  steps.push(r[1],r[1],r[2],r[2]);frequency.push(0,r[3],r[3],0);
- });
- trace(hist.rows[0][3],steps,frequency,"count");
- for(var i=0;i<=100;i++){
-  var z=i===100?st.max:st.min+span*i/100;
-  grid.push(z);overall.push(density(z,st.s));within.push(density(z,w));
+ var frequency=[],centers=[];
+ for(var j=-before;j<bins.bins.length+after;j++){
+  centers.push(st.min+(j+.5)*width);frequency.push(bins.bins[j]||0);
  }
- if(st.s)trace(hist.rows[0][5],grid,overall,"overall");
- if(w)trace(hist.rows[0][6],grid,within,"within");
+ trace(hist.rows[0][3],centers,frequency,"count");
+ for(var i=0;i<=160;i++){
+  var z=x0+(x1-x0)*i/160;
+  grid.push(z);overall.push(density(z,st.s));
+ }
+ trace(hist.rows[0][5],grid,overall,"overall");
+ extra.top=Math.ceil(peak*1.12);
+ trace(T("Mean")+" "+metric(st.m),[st.m,st.m],[0,peak],"mean");
  [l,h,target].forEach(function(z,i){
-  if(z!==null&&z>=st.min&&z<=st.max)trace(["LSL","USL",T("Target")][i],[z,z],[0,peak],i===2?"target":"limit");
+  if(z!==null&&z>=x0&&z<=x1)trace(["LSL","USL",T("Target")][i]+" "+z,[z,z],[0,peak],i===2?"target":"limit");
  });
  chart(hist,"fit",2,hist.rows.length+1,8,traces.map(function(t){return t.y;}),title,extra);
  return v;
