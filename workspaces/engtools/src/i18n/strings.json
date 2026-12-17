@@ -1410,7 +1410,7 @@
     "zh-Hans": ""
   },
   "guide": {
-    "en": "Select headers and records. Choose New Run, map the measurement, declare the unit, then review exceptions. Save Preset after preview. Use | for key lists. SPC type = measurement, defectives or defects. Set order or confirm rowOrder=yes. Use a period for settings thresholds. Use separate lots and suppliers. Read README.md for file layouts and acceptance tests.",
+    "en": "Select headers and records. Choose New Run, map the measurement, declare the unit, then review exceptions. Save Preset after preview. Use | for key lists. For SPC select the data type, then choose a column under Order by or explicitly select Worksheet order. Use More options for additional fields. Charts open on the first sheet. Use a period for settings thresholds. Use separate lots and suppliers. Read README.md for file layouts and acceptance tests.",
     "vi": "",
     "zh-Hans": ""
   },
