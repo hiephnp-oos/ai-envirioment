@@ -40,3 +40,6 @@ Excel 16.0 build 20625, owner build log, reports BUILD PASSED. The n=5 inspectio
 
 ## Ribbon icon edition
 Added 7 menu images and 52 command images. Verified 14 negative package cases on both a synthetic archive and the refreshed owner package. All xl/ bytes match Fix 2. HTML preview checked in 28 menu, theme and width combinations. No desktop confirmation yet for this edition. See PLAN-REVIEW.md for open dashboard, category, intake and interaction findings.
+
+## Analysis form fix
+Owner screenshot confirms the seven large icons and a pre-chart Missing preset fields failure. VBA-JSON decodes escaped LF as CRLF, so the former CRLF JSON content produced CR CR LF. Emit LF, tolerate incoming newline variants, infer Sequence and Pareto Count and merge short live edits for SPC, Capability, Dashboard and Pareto. Saved v2 schemas remain strict. tests/engine.js checks form round trips and chart definitions with 30 readings including an excursion at sample 30. Portable checks passed. Desktop form behavior and actual chart rendering remain PENDING.

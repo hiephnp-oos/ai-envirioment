@@ -114,3 +114,37 @@ for(let method of ['Xbar-R','Xbar-S']){
  near([rows('Control')[0][6],rows('Capability')[0][2]],method==='Xbar-R'?e.xbarR:e.xbarS);
 }
 console.log('Independent attribute and Xbar limits passed');
+
+// Exercise the real form bridge, including VBA-JSON's escaped LF expansion.
+{
+ const [lengths,defects]=[[["Sequence","Measurement"],[1,100],[2,101],[3,99],[4,100],[5,102],[6,100],[7,99],[8,101],[9,100],[10,98],[11,101],[12,100],[13,99],[14,100],[15,101],[16,102],[17,99],[18,100],[19,101],[20,100],[21,98],[22,100],[23,101],[24,99],[25,100],[26,101],[27,100],[28,99],[29,100],[30,110]],[["Category","Count"],["Bavia",20],["Tray xuoc",42],["Bien dang",8],["Sai kich thuoc",18],["Nut",7],["Khac",5]]];
+ for(const mode of ['capability','spc','dashboard','pareto']){
+  const rowsIn=mode==='pareto'?defects:lengths;
+  const q={op:'config',mode,headers:rowsIn[0].map(x=>x.toLowerCase())};
+  const form=JSON.parse(ctx.bridge(JSON.stringify(q)));
+  assert(!form.edit.includes('\r')&&form.edit.includes('\n'));
+  const box=form.edit.replace(/\n/g,'\r\n');
+  const round=ctx.configure({...q,edit:box});
+  assert.equal(round.edit,form.edit);
+  assert.equal(round.options[mode==='pareto'?'count':'order'],mode==='pareto'?'Count':'Sequence');
+  reject(()=>ctx.configure({...q,edit:box.replace(/[\r\n]/g,'')}));
+  reject(()=>ctx.configure({...q,edit:'bogus=no'}));
+  reject(()=>ctx.configure({...q,edit:'limit=12\nlimit=10'}));
+  const short=mode==='pareto'?'category=Category\ncount=Count':'measure=Measurement\norder=Sequence\nunit=mm\nlsl=95\nusl=105\nchart=auto';
+  for(const delim of ['\n','\r','\r\n','\r\r\n']){
+   const {options}=JSON.parse(ctx.bridge(JSON.stringify({...q,edit:short.replace(/\n/g,delim)})));
+   const reports=run(mode,{rows:rowsIn.map(r=>r.slice())},options);
+   const charts=name=>reports.find(p=>p.name===name).charts;
+   if(mode==='pareto'){
+    assert.equal(charts('Pareto')[0].type,'pareto');near(rows('Pareto')[2][2],.8);
+   }else{
+    assert.equal(charts('Control').length,2);
+    assert(charts('Control').every(c=>c.start===2&&c.end===31));
+    assert.equal(charts('Dashboard').length,1);
+    assert.equal(rows('Control')[29][9],'1');near(rows('Capability')[0][5],1.01077698279);
+   }
+  }
+  reject(()=>ctx.readPreset(JSON.stringify({version:2,mode,name:'Short',options:{}})));
+ }
+ console.log('Analysis form round trips and chart specifications passed');
+}

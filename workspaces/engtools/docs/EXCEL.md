@@ -13,3 +13,6 @@ Record evidence in a **copy** of tests/Excel-validation.xlsx. All Excel rows sta
 9. Import n50000.csv as text. Use all eight columns, ten lots, one characteristic and ten charts. Warm up once, then record three fresh runs from confirmed Preview through complete rendering. Record memory and median. The budget is 30 seconds. Check 50,000 rows before accepting the result. Timing the Node engine is not an Excel measurement.
 
 Report failures with the file name, command, options, expected and actual result, SHA-256, Office version and a redacted diagnostic excerpt. Leave unobserved checks pending.
+
+### Analysis form regression
+Select A1:B31 with Sequence and Measurement. Open Analysis > SPC Wizard and confirm that each setting occupies one line and order=Sequence. Accept defaults and confirm Preview. On Control check the two charts to the right of the table (column S). Repeat in Capability with only two lines in the form, lsl=95 and usl=105. With the 30-reading regression sample expect Rule 1 at point 30 and Cpk near 1.0108. Check Pareto with Category and Count and confirm the cumulative fraction is 80% after category three. Record screenshots and Excel build.

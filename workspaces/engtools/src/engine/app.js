@@ -33,20 +33,31 @@ function configure(q){
  if(q.settings){preset=readPreset(q.settings);guard(preset.mode==="settings",T("Invalid defaults"));copy(base,preset.options);}
  if(q.saved){preset=readPreset(q.saved);mode=preset.mode;copy(base,preset.options);}
  var config=validate(mode,base,true);
- if(q.headers&&!q.saved&&q.edit===undefined){
+ if(q.headers&&!q.saved){
+  if("order" in config&&mode!=="workflow"&&q.headers.indexOf("sequence")>=0)config.order="Sequence";
+  if(mode==="pareto"&&q.headers.indexOf("count")>=0)config.count="Count";
   var fields={machine:"Machine",supplier:"Supplier",product:"Product",timestamp:"Timestamp",unitColumn:"Unit",characteristicColumn:"Characteristic"};
   Object.keys(fields).forEach(function(k){if(k in config&&q.headers.indexOf(norm(fields[k]))>=0)config[k]=fields[k];});
   if(config.groups!==undefined&&mode!=="pareto")config.groups=["Supplier","Product","Lot","Machine"].filter(function(k){return q.headers.indexOf(norm(k))>=0;}).join("|");
  }
  
  if(q.edit!==undefined){
-  var edit=dict();q.edit.split(/\r?\n/).forEach(function(line){
+  var edit=dict();q.edit.split(/[\r\n]+/).forEach(function(line){
    if(!line)return;var j=line.indexOf("="),k=line.slice(0,j);
    guard(j>0&&!(k in edit),T("Use one key=value per line."));edit[k]=line.slice(j+1);
   });
-  config=validate(mode,edit,false);
+  // Only live form edits can inherit omitted options. Stored v2 presets stay strict.
+  var live=!q.saved&&/^(spc|capability|dashboard|pareto)$/.test(mode);
+  if(live){
+   guard(Object.keys(edit).length>0,T("Use one key=value per line."));
+   Object.keys(edit).forEach(function(k){
+    guard(!/[a-zA-Z]\w*=/.test(edit[k])||edit[k]===config[k]||(q.headers&&q.headers.indexOf(norm(edit[k]))>=0),T("Use one key=value per line."));
+   });
+  }
+  config=validate(mode,live?copy(config,edit):edit,false);
  }
- return {mode:mode,options:config,edit:Object.keys(config).map(function(k){return k+"="+config[k];}).join("\r\n")};
+ // VBA-JSON expands each escaped LF to CRLF. Sending CRLF would add a second CR.
+ return {mode:mode,options:config,edit:Object.keys(config).map(function(k){return k+"="+config[k];}).join("\n")};
 }
 function workflow(files,saved){
  var wf=cfg,pr=readPreset(saved);guard(pr.mode==="inspect"&&pr.name===wf.preset,T("Choose a versioned inspection preset."));
