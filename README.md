@@ -1,21 +1,36 @@
-# FAM Construction
+# AI Environment
 
-AI capability repository for FAM construction work. Not a project-data store.
+Shared execution instructions and tools for Codex, Claude Code and other agents.
+Start with [AGENTS.md](AGENTS.md). Claude Code has a [separate entry point](CLAUDE.md).
 
-Use natural language in the dedicated FAM Construction workspace. AI consults this repository when construction expertise is needed. Routine email rewriting, translation, and message replies are handled directly without loading skills unless technical reasoning materially affects the answer.
+## Try it locally
 
-## Scope
-Reusable skills, stable construction fundamentals, and AI-managed lessons learned. Do not store project BOQs, quotations, contracts, client information, or project-specific records.
+Run from the repository root with Python 3.9+.
 
-## How to use
-AI reads AI_MEMORY.md, routes through SKILLS/README.md, and loads only the relevant SKILL.md. Skill files are instructions, not proof that a workspace has automatically loaded them; the AI must verify access and retrieval.
+```sh
+python3 scripts/route.py "pm only: Compare two test methods"
+python3 scripts/route.py "pm critique: Review this release"
+python3 scripts/route.py "Compare two test methods"
+python3 -m unittest discover -s tests -v
+```
 
-## AI-owned learning loop
-AI detects meaningful corrections or repeatable patterns, creates an anonymized candidate, checks duplication/conflicts, validates generalizability, then updates the relevant skill/knowledge and changelog through a PR. The user is not expected to maintain the repository. If write access or validation is unavailable, AI must say so and must not claim an update. Verify the final merged state.
+The offline router prints the mode, instruction paths and draft. An agent reads the instructions and does the work. The CLI never calls a model or runs the draft. Without Python, follow the same routing table in AGENTS.md.
 
-## Validation
-Lightweight acceptance checks and routing checks are maintained in [VALIDATION](VALIDATION/README.md). They are expected behaviors, not claims that tests have already run.
+## Where things belong
 
+| Path | Purpose |
+| --- | --- |
+| [skills](skills/prompt-master/SKILL.md) | Reusable agent instructions |
+| [scripts](scripts/route.py) | Local tools |
+| [templates](templates/task.md) | Reusable task briefs and [evidence records](templates/evidence.md) |
+| [environments](environments/README.md) | Runtime requirements and setup |
+| [workspaces](workspaces/README.md) | Optional isolated task areas |
+| [tests](tests/test_route.py) | Offline regression checks |
 
-## Project documents and external tools
-Users provide project PDFs/files directly in the conversation; AI uses those as primary evidence. FAM workflows do not depend on SharePoint or Google Drive. For current external facts (such as market prices, product data or regulations), AI may use available web search/extraction tools selectively, prioritizing authoritative sources and recording evidence. Tool availability depends on the active workspace; repository instructions do not install or connect tools.
+Second-Brain owns durable knowledge, decisions and user context. Keep execution assets here. This repository is public. Read only authorized context needed for a task and keep it outside this checkout. Send durable findings to Second-Brain through a separate reviewed PR when authorized. Never mirror private content here.
+
+## Design references
+
+The optional prompt workflow uses a small command subset inspired by [Prompt Master](https://github.com/nishkarsh-shah/prompt-master). The [Prompting Master Brain](https://github.com/AgriciDaniel/prompting-master-brain) reference informs the separation of shared task context from agent entry points. Both are external references. No upstream installation, model selection service or background synchronization is required.
+
+This layout replaces the previous domain-specific root. Update any external instructions pointing to the former root files before switching branches.
