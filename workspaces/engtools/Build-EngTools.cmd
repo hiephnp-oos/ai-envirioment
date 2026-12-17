@@ -3,7 +3,8 @@ setlocal DisableDelayedExpansion
 cd /d "%~dp0" || exit /b 1
 if not exist dist mkdir dist
 set "LOG=dist\build-%RANDOM%-%RANDOM%.log"
-echo Preparing EngTools. Please wait while the builder runs.
+echo Preparing EngTools x64 fix 1. Follow progress in %LOG%
+echo If Excel displays a VBA error, the build is paused.
 call :build "%~1" >"%LOG%" 2>&1
 set "RC=%ERRORLEVEL%"
 type "%LOG%"

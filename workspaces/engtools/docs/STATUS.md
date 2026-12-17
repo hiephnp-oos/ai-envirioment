@@ -25,3 +25,7 @@ The public branch uses workspaces/engtools as an isolated project. The Actions j
 Build-EngTools.cmd now prefers the private x64 runtime of the separate offline kit. tools/offline.py verifies pinned Python and pywin32 downloads and includes the license files. GitHub Windows checks only the extracted runtime, its local module paths and builder assets without a system Python on PATH. The owner's Excel build, compilation and add-in acceptance remain PENDING.
 
 Windows runner 49989256657 successfully tested the extracted CMD without Python on PATH. The separate Linux regeneration check found platform-dependent last digits in numerical reference JSON. Reproduced by changing CPU and BLAS paths, e.g. 0.8480396861176275 vs 0.848039686117628. Reference JSON is now serialized to 12 significant digits after full-precision calculation. Sampling, tolerances, engine and workbook hashes remain unchanged.
+
+## Windows x64 fix 1 — VBA string bridge
+
+An owner build reached the XLAM smoke stage and stopped in Runtime.Query at String$(size, vbNullChar). VBA x64 rejects the implicit LongPtr to Long conversion there. Retain the native size_t output, reject invalid sizes before CLng, and copy exactly LenB of the allocated UTF-16 string. The portable check covers the source pattern only. Rebuild in a fresh directory, confirm EngineSmoke and InspectionSmoke under both decimal separators, and verify the final dist/EngTools.xlam. Excel retest PENDING.

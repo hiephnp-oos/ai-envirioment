@@ -37,7 +37,22 @@ def package_tests(real=None):
     check_negative(archive({**parts,ui:b'<'}));check_negative(archive({**parts,'xl/vbaProject.bin':b''}))
     check_negative(archive({k:v for k,v in parts.items() if k!='xl/vbaProject.bin'}))
     print('OPC positive and 10 negative inspections passed', 'Excel candidate' if real else 'synthetic only')
+def check_string_bridge(module):
+    # Regression for the 64-bit VBA compile failure on String$(size, vbNullChar).
+    query=module.split('Public Function Query(',1)[1].split('End Function',1)[0]
+    assert 'ByRef size As LongPtr' in module and 'size As LongPtr' in query
+    assert 'charCount As Long' in query
+    checks=['JsStringToPointer(js, ptr, size)','If size = 0 Then Exit Function',
+            'size > 0 And size <= &H3FFFFFFF And ptr <> 0','charCount = CLng(size)',
+            'String$(charCount, vbNullChar)','CopyBytes StrPtr(reply), ptr, CLngPtr(LenB(reply))']
+    positions=[query.index(k) for k in checks]
+    assert positions==sorted(positions)
+    for count in (1, 32768, 0x3fffffff):
+        assert count*2<=0x7fffffff
+    print('VBA string bridge static regression check passed')
+
 def static():
+    check_string_bridge(Path("src/vba/Runtime.bas").read_text("ascii"))
     s=source();assert 'VBProject' not in s and 'Shell(' not in s
     for p in [*Path('src/vba').glob('*.bas'),*Path('src/forms').glob('*.vba')]:
         module=p.read_text('ascii');assert module.startswith('Option Explicit')

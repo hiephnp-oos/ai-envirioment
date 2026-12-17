@@ -87,8 +87,10 @@ def smoke(app,path):
     try:
         for d,t in [('.',','),(',','.')]:
             app.UseSystemSeparators=False;app.ThousandsSeparator=' ';app.DecimalSeparator=d;app.ThousandsSeparator=t
+            print('Checking VBA and engine, decimal mark',d,flush=True)
             answer=app.Run("'"+book.Name+"'!EngineSmoke")
             need(answer=='OK','VBA / Chakra smoke '+d+' '+str(answer))
+            print("Engine smoke passed, creating sample Excel report",flush=True)
             inspection(app,book,path.parent/('dot.xlsx' if d=='.' else 'comma.xlsx'))
     finally:
         try:

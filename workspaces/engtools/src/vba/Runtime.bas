@@ -81,9 +81,14 @@ Public Function Query(ByVal req As Dictionary) As String
     CheckJs JsSetProperty(obj, prop, js, 1)
     js = ExecuteJS("bridge(engInput)")
     CheckJs JsStringToPointer(js, ptr, size)
-    Dim reply As String
-    reply = String$(size, vbNullChar)
-    If size Then CopyBytes StrPtr(reply), ptr, size * 2
+    ' Chakra writes size_t. VBA string functions require a signed 32-bit count.
+    ' Bound the UTF-16 byte length before narrowing. Keep the addresses pointer-sized.
+    Dim reply As String, charCount As Long
+    If size = 0 Then Exit Function
+    Require size > 0 And size <= &H3FFFFFFF And ptr <> 0, Tr("Invalid engine string length")
+    charCount = CLng(size)
+    reply = String$(charCount, vbNullChar)
+    CopyBytes StrPtr(reply), ptr, CLngPtr(LenB(reply))
     If Left$(reply, 1) = "!" Then Err.Raise vbObjectError + 704, "EngTools", Mid$(reply, 2)
     Query = reply
 End Function
