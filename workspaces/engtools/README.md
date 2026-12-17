@@ -2,7 +2,13 @@
 
 EngTools builds an offline Excel add-in. Start with synthetic data. Windows compilation, Excel numerical results, native charts and UI acceptance are pending. Read [status](docs/STATUS.md) and [release notes](docs/RELEASE.md) before using the results for decisions.
 
-## Build on Windows
+## Windows PC without Python
+
+Download **EngTools-Windows-x64-Offline.zip** and extract the whole archive to a fresh writable folder such as C:\EngTools. Double-click **Build-EngTools.cmd**. Keep runtime next to tools. The kit includes a private CPython 3.13.17 x64 runtime and pywin32 311. No system Python, pip, internet connection or administrator installation is required. The kit leaves the Windows PATH unchanged. It still requires desktop Excel, Chakra and the authorized VBA access described below. A successful build writes dist/EngTools.xlam. If a build fails, check dist/build-*.log. The optional command Build-EngTools.cmd --check-runtime tests only the bundled interpreter and module paths.
+
+The standalone source ZIP excludes runtime files. To reproduce the separate offline kit on a connected build machine run `python tools/offline.py`. The packager verifies the upstream SHA-256 values before copying the runtime and licenses.
+
+## Build from the source-only ZIP on Windows
 
 1. Extract the entire ZIP to a new, short local folder you can write to. Keep the source tree together. Use 64-bit desktop Excel with VBA, 64-bit Windows, Command Prompt, and 64-bit CPython 3.10–3.14 including the Python launcher, pip and venv. The PC needs the Windows Chakra JSRT library (`chakra.dll`), ADODB.Stream, MSXML 6, Microsoft Forms and Scripting Runtime. The builder creates a separate Excel instance. Use a build account with no startup workbooks or add-ins.
 2. Use an authorized development machine where **Trust access to the VBA project object model** is permitted for building and local test macros may run. If Office blocks downloaded content, verify provenance and follow your organization's approved review or signing procedure. The scripts leave registry, macro policy, Protected View and Trust Center settings alone. Do not bypass a policy block.

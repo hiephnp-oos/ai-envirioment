@@ -19,3 +19,7 @@ The initial Pareto oracle included ten categories plus Other. D-PS-03 caps the t
 ## GitHub build handoff
 
 The public branch uses workspaces/engtools as an isolated project. The Actions job verifies the portable suite and builds the source ZIP. Excel COM, XLAM creation and desktop acceptance stay pending until the owner runs Build-EngTools.cmd on the authorized Windows PC. Keep test logs and real data outside this public repository.
+
+## Windows build kit for PCs without Python
+
+Build-EngTools.cmd now prefers the private x64 runtime of the separate offline kit. tools/offline.py verifies pinned Python and pywin32 downloads and includes the license files. GitHub Windows checks only the extracted runtime, its local module paths and builder assets without a system Python on PATH. The owner's Excel build, compilation and add-in acceptance remain PENDING.
