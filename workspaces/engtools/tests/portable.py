@@ -1,0 +1,89 @@
+"""Run from the repository root. The ZIP test payload exists only in memory."""
+import json,hashlib,io,sys,subprocess,re,tempfile,zipfile,warnings
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from openpyxl import Workbook,load_workbook
+sys.path.insert(0,'tools')
+from check_xlam import check,embed,MAIN,ROOT,REL,UI,ribbon,source
+from build import payloads
+def check_negative(stream):
+    try:check(stream)
+    except (ValueError,KeyError,zipfile.BadZipFile):return
+    raise AssertionError('accepted invalid package')
+def archive(parts,duplicate=False):
+    target=io.BytesIO()
+    with zipfile.ZipFile(target,'w') as z:
+        for p,b in parts.items():z.writestr(p,b)
+        if duplicate:
+            with warnings.catch_warnings():
+                warnings.simplefilter('ignore');z.writestr('xl/workbook.xml','<dup/>')
+    return target
+def package_tests(real=None):
+    if real:
+        check(real)
+        with zipfile.ZipFile(real) as z:parts={name:z.read(name) for name in z.namelist()}
+    else:
+        parts={'_rels/.rels':f'<Relationships xmlns="{REL}"><Relationship Id="book" Target="xl/workbook.xml" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"/></Relationships>'.encode(),
+        '[Content_Types].xml':f'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/xl/workbook.xml" ContentType="{MAIN}"/></Types>'.encode(),
+        'xl/workbook.xml':b'<workbook/>','xl/_rels/workbook.xml.rels':f'<Relationships xmlns="{REL}"><Relationship Id="vba" Target="vbaProject.bin" Type="http://schemas.microsoft.com/office/2006/relationships/vbaProject"/></Relationships>'.encode(),'xl/vbaProject.bin':b'STRUCTURAL TEST ONLY'}
+        with tempfile.TemporaryDirectory() as tmp:
+            dest=Path(tmp)/'fixture.zip';embed(archive(parts),dest)
+            with zipfile.ZipFile(dest) as z:parts={k:z.read(k) for k in z.namelist()}
+    check(archive(parts));check_negative(archive(parts,True))
+    ui='customUI/customUI14.xml'
+    for k,old,new in [('[Content_Types].xml',MAIN,'application/vnd.ms-excel.sheet.macroEnabled.main+xml'),('_rels/.rels',ui,'missing.xml'),(ui,'ButtonLabel','BogusCallback'),(ui,'id="save"','id="newrun"'),(ui,'id="save"','id="save" image="missing"'),('xl/_rels/workbook.xml.rels','vbaProject.bin','gone.bin')]:
+        assert old.encode() in parts[k],old
+        check_negative(archive({**parts,k:parts[k].replace(old.encode(),new.encode())}))
+    check_negative(archive({**parts,ui:b'<'}));check_negative(archive({**parts,'xl/vbaProject.bin':b''}))
+    check_negative(archive({k:v for k,v in parts.items() if k!='xl/vbaProject.bin'}))
+    print('OPC positive and 10 negative inspections passed', 'Excel candidate' if real else 'synthetic only')
+def static():
+    s=source();assert 'VBProject' not in s and 'Shell(' not in s
+    for p in [*Path('src/vba').glob('*.bas'),*Path('src/forms').glob('*.vba')]:
+        module=p.read_text('ascii');assert module.startswith('Option Explicit')
+        assert max(map(len,module.splitlines()))<1023
+        for kind in ['Sub','Function']:
+            assert len(re.findall(r'^(?:Private|Public) '+kind+r' ',module,re.M))==module.count('End '+kind),p
+    for p in Path('src/forms').glob('*.json'):
+        spec=json.loads(p.read_text());assert p.with_suffix('.vba').exists()
+        names=[x[1] for x in spec['controls']];assert len(set(names))==len(names)
+    for p,h in [('JsonConverter.bas','876b86501bb113dc35d18d0b6441fbded2bf9fc8'),('LICENSE','9f4e8752496a84729862547d31c3587d4bd59d0c')]:
+        b=(ROOT/'vendor/VBA-JSON'/p).read_bytes();assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==h
+    labels=json.load(open('src/i18n/strings.json',encoding='utf8'))
+    assert all(v['en'] and v['vi']==v['zh-Hans']=='' for v in labels.values())
+    tree=ET.parse('src/ribbon/customUI14.xml').getroot();ribbon(tree,s)
+    for elem in tree.iter():
+        if elem.get('id'):assert elem.get('id') in labels
+    engine,*assets=list(payloads());assert len(assets)==20
+    for key in re.findall(r'\b(?:Tr|T|rowLabels|note|sheet)\("([^"]+)"',s+engine[1]):
+        assert key in labels,key
+    assert not re.search(r'\b(?:MsgBox|InputBox)\s*\(?\s*"',s)
+    for p in Path('templates').glob('*.xlsx'):
+        w=load_workbook(p);assert not w._external_links and 'Instructions' in w and 'Common Data' in w and len(w.sheetnames)>2
+        for ws in w:
+            assert ws.protection.sheet and ws.page_setup.fitToWidth==1
+            if ws.title=='Dashboard':assert ws._charts
+            for row in ws:
+                for cell in row:
+                    if cell.data_type=='f':assert cell.protection.locked and '[' not in cell.value
+    for path in Path('src/vba').glob('*.bas'):
+        assert not re.search(r'(?<![.\w])(?:Cells|Range|Rows|Columns)\(',path.read_text('ascii')),path
+    print('VBA inventory, dependency hashes, form, callback, label and 20 XLSX structure checks passed')
+def fixtures():
+    root=Path('tests/fixtures');m=json.loads((root/'MANIFEST.json').read_text())
+    for name,h in m['files'].items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==h,name
+    print(len(m['files']),'fixture hashes passed')
+if __name__=='__main__':
+    if '--regenerate' in sys.argv:
+        def snapshot():return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for folder in ['tests/reference','tests/fixtures','templates'] for p in Path(folder).glob('*') if p.is_file()}
+        old=snapshot()
+        for p in ['tests/generators/data.py','tests/generators/constants.py','tools/templates.py']:subprocess.run([sys.executable,p],check=True)
+        new=snapshot();assert old==new,[n for n in old if old[n]!=new.get(n)]
+        print('Regeneration matched byte for byte')
+    static();fixtures();package_tests()
+    if '--xlam' in sys.argv:package_tests(sys.argv[sys.argv.index('--xlam')+1])
+    with tempfile.TemporaryDirectory() as d:
+        f=Path(d)/'unicode.xlsx';w=Workbook();w.active.append(['ID','Tên']);w.active.append(['00123','中文']);w.save(f)
+        with zipfile.ZipFile(f) as z:parts={p:z.read(p) for p in z.namelist()}
+        bad=Path(d)/'macro.zip';bad.write_bytes(archive({**parts,'xl/macrosheets/sheet1.xml':'<untrusted/>'}).getvalue())
+        subprocess.run(['node','tests/engine.js',f,bad],check=True)

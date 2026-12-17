@@ -1,0 +1,33 @@
+# EngTools 1.0 source
+
+EngTools builds an offline Excel add-in. Start with synthetic data. Windows compilation, Excel numerical results, native charts and UI acceptance are pending. Read [status](docs/STATUS.md) and [release notes](docs/RELEASE.md) before using the results for decisions.
+
+## Build on Windows
+
+1. Extract the entire ZIP to a new, short local folder you can write to. Keep the source tree together. Use 64-bit desktop Excel with VBA, 64-bit Windows, Command Prompt, and 64-bit CPython 3.10–3.14 including the Python launcher, pip and venv. The PC needs the Windows Chakra JSRT library (`chakra.dll`), ADODB.Stream, MSXML 6, Microsoft Forms and Scripting Runtime. The builder creates a separate Excel instance. Use a build account with no startup workbooks or add-ins.
+2. Use an authorized development machine where **Trust access to the VBA project object model** is permitted for building and local test macros may run. If Office blocks downloaded content, verify provenance and follow your organization's approved review or signing procedure. The scripts leave registry, macro policy, Protected View and Trust Center settings alone. Do not bypass a policy block.
+3. Double-click **Build-EngTools.cmd** from the extracted root. It selects an interpreter, installs pywin32 311 into an isolated temporary environment and starts tools/build.py. No module imports, Ribbon edits or form design by hand. The build may need a few minutes. If the log ends with a failure, keep the specific exception, Excel version and build log. Redact usernames and paths before sharing.
+4. On success find **dist/EngTools.xlam**, a SHA-256 value and a uniquely named build log in dist. An existing add-in blocks replacement. Move the old build to an archive folder before rebuilding. The builder checks source callbacks, ZIP relationships, both locale settings, a small inspection report, its chart, formula-safe text and the reopened report. It does not install the candidate.
+5. For offline setup on a connected Windows machine with matching Python version and architecture run `py -3.12-64 -m pip download --only-binary=:all: --dest wheels pywin32==311` using the applicable launcher version. Transfer the wheels folder next to the CMD file. When wheels is present pip uses only that directory. No other Python packages are required for building. Temporary EngBuild folders under %TEMP% can be removed after the command exits.
+
+## Install, upgrade, roll back and remove
+
+Use a separate test account. Store the verified XLAM in a stable per-user location approved for Excel add-ins. In Excel choose File → Options → Add-ins → Manage Excel Add-ins → Go → Browse, select the XLAM and enable EngTools. Restart Excel. The installed XLAM contains the scripts, strings and template workbooks. End users need neither Python nor access to the VBA project. If Chakra or an Office dependency is unavailable the smoke test must pass on a supported PC before deployment.
+
+Before upgrading, close Excel, back up the installed XLAM and %LOCALAPPDATA%\EngTools\Presets. Install the tested replacement at the same path after archiving the prior version. Restart and run the reordered example. Roll back with Excel closed by restoring the previous XLAM and its matching presets. To remove, clear EngTools in the add-in dialog, quit Excel and remove the installed copy. Retain presets and logs unless you intend to delete them. Never replace a source workbook with a generated report.
+
+## First run
+
+Open tests/fixtures/n5.xlsx. Select A1:H6 including the header. Choose EngTools → Run → New Run → Yes. Each form line is a setting. Change only the part after the first equals sign. Use the exact header for a mapping, leave an optional mapping empty to omit it, and separate column lists with a vertical bar. Review unit, characteristic, lot, machine and supplier. Continue to Preview. The expected mean is 10 and the sample standard deviation is 1.58113883008419. Continue to make an unsaved report. Save it as .xlsx. Save Preset stores the last validated configuration even after cancelling at Preview. Name it Weekly. Restart Excel and use Run Preset with reordered.xlsx. If headers changed, edit the displayed mappings before continuing. Check Exceptions and Run Info each time.
+
+See [command guide](docs/GUIDE.md), [Excel checklist](docs/EXCEL.md), [validation workbook](tests/Excel-validation.xlsx) and [matrix](docs/MATRIX.csv). The templates directory also contains standalone macro-free workbooks.
+
+## Reproduce in the source directory
+
+Portable tests require Python 3.11 or later, openpyxl 3.1.5 and Node 18 or later. No npm packages. From the root run `python tests/portable.py`. This runs production engine code in Node and inspects generated files without Office. For regeneration use Python 3.11–3.13 with the versions in tests/requirements.txt and run `python tests/portable.py --regenerate`. The committed hashes target the recorded environment. Tiny floating point or ZIP library changes can affect byte hashes on other platforms.
+
+- `python tools/templates.py` regenerates standalone workbooks using docs/templates-spec.md and src/i18n/strings.json.
+- `python tools/acceptance.py` recreates the blank Excel checklist and matrix. Store completed owner evidence separately.
+- `python tools/package.py` recreates the source ZIP using only the named source trees.
+- `python tools/check_xlam.py dist/EngTools.xlam` inspects the genuine package. `python tests/portable.py --xlam dist/EngTools.xlam` also tests broken copies in memory.
+- After owner testing, `python tools/package.py --release SHA256` with the 64-character digest of the tested binary verifies and packages that binary plus notices and guides. This does not publish anything.

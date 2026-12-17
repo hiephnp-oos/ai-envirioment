@@ -1,0 +1,9 @@
+Regeneration matched byte for byte
+VBA inventory, dependency hashes, form, callback, label and 20 XLSX structure checks passed
+47 fixture hashes passed
+OPC positive and 10 negative inspections passed synthetic only
+M1/M2 data cases including 50k rows passed
+M3 limits, distributions, estimates and signals passed
+M4-M6 study, manufacturing, workflow and schema cases passed
+Simulation of production JS engine 200 200 of 200
+Independent attribute and Xbar limits passed

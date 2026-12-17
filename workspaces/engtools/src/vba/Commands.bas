@@ -1,0 +1,248 @@
+Option Explicit
+Private lastConfig As Dictionary
+Private busy As Boolean
+Private ribbonUI As Office.IRibbonUI
+Public Sub Loaded(ByVal ui As Office.IRibbonUI)
+    Set ribbonUI = ui
+End Sub
+Public Sub ButtonLabel(ByVal ctl As Office.IRibbonControl, ByRef result As Variant)
+    result = Tr(ctl.Id)
+End Sub
+Public Sub Enabled(ByVal ctl As Office.IRibbonControl, ByRef result As Variant)
+    result = Not busy
+    If ctl.Id = "save" Then result = Not lastConfig Is Nothing
+End Sub
+Public Sub Click(ByVal ctl As Office.IRibbonControl)
+    Dispatch ctl.Id
+End Sub
+Private Function Dialog(ByVal heading As String, ByVal hint As String, ByVal content As String, ByVal editable As Boolean) As String
+    Dim f As New RunForm
+    f.Caption = heading
+    f.Hint.Caption = hint
+    f.OptionsBox.Text = content
+    f.OptionsBox.Locked = Not editable
+    f.Confirm.Caption = Tr("Continue")
+    f.Dismiss.Caption = Tr("Cancel")
+    f.Dismiss.Cancel = True
+    f.Confirm.Default = True
+    f.Show vbModal
+    If Not f.Accepted Then
+        Unload f
+        Err.Raise 18
+    End If
+    Dialog = f.OptionsBox.Text
+    Unload f
+End Function
+Private Function Configure(ByRef action As String, ByVal saved As String, ByVal src As Range) As Dictionary
+    Dim q As New Dictionary, config As Dictionary, hint As String, path As String, c As Long
+    q.Add "op", "config"
+    q.Add "mode", action
+    path = PresetPath("_defaults")
+    If FS.FileExists(path) Then q.Add "settings", ReadText(path)
+    If Len(saved) Then q.Add "saved", saved
+    Dim headers As New Collection
+    If Not src Is Nothing Then
+        For c = 1 To src.Columns.Count
+            Require VarType(src.Cells(1, c).Value2) = vbString, Tr("Headers must be text.")
+            headers.Add HeaderKey(src.Cells(1, c).Value2)
+        Next
+        q.Add "headers", headers
+    End If
+    Set config = Answer(q)
+    action = config("mode")
+    hint = Tr("Map exact headers. Separate lists with |. Use yes or no. See Help for methods. ")
+    If Not src Is Nothing Then
+        For c = 1 To Application.Min(12, src.Columns.Count)
+            hint = hint & src.Cells(1, c).Text & " | "
+        Next
+    End If
+    q.Add "edit", Dialog(Tr(action), hint, config("edit"), action <> "update")
+    Set Configure = Answer(q)
+End Function
+Private Function ChoosePreset() As String
+    Dim f As Object, list As String
+    For Each f In FS.GetFolder(Home("Presets")).Files
+        If f.Name Like "P_*.json" Then list = list & Mid$(f.Name, 3, Len(f.Name) - 7) & vbCrLf
+    Next
+    ChoosePreset = InputBox(Tr("Enter a preset name") & vbCrLf & Left$(list, 800))
+    If Not Len(ChoosePreset) Then Err.Raise 18
+End Function
+Private Sub Dispatch(ByVal action As String)
+    Dim sourceBook As Workbook, src As Range, selectionSet As Object, src2 As Range, resultBook As Workbook
+    Dim q As New Dictionary, config As Dictionary, options As Dictionary, result As Dictionary, files As New Collection
+    Dim saved As String, label As String, text As String, folder As String, measure As String, desc As String
+    Dim code As Long, origin As String, oldScreen As Boolean, oldEvents As Boolean, oldCancel As Long, acquired As Boolean
+    Dim visible As Boolean, flag As Variant, item As Variant, info As String, srcName As String, logPath As String
+    If busy Then Exit Sub
+    busy = True
+    On Error GoTo failed
+    RunID = Format$(Now, "yyyymmddhhnnss") & "-" & CStr(CLng(Timer * 100))
+    Set sourceBook = Application.ActiveWorkbook
+    If Not sourceBook Is Nothing Then
+        If TypeName(Application.Selection) = "Range" Then Set src = Application.Selection
+        Set selectionSet = Application.ActiveWindow.SelectedSheets
+    End If
+    If action = "help" Then
+        logPath = Home("Logs") & "EngTools-" & Format$(Date, "yyyymmdd") & ".jsonl"
+        If FS.FileExists(logPath) Then info = Right$(ReadText(logPath), 3000)
+        text = Dialog(Tr("EngTools"), Tr("EngTools 1.0 - copy only sanitized diagnostics when reporting a problem."), Tr("guide") & vbCrLf & Home("Presets") & vbCrLf & Home("Logs") & vbCrLf & info, False)
+        GoTo cleanup
+    End If
+    If action Like "T##" Then
+        OpenTemplate action, src
+        GoTo cleanup
+    End If
+    StartEngine
+    Select Case action
+    Case "rangePdf", "rangeCsv"
+        Require Not src Is Nothing, Tr("Select a table with headers first.")
+        Require src.Areas.Count = 1, Tr("Select a single rectangular range.")
+        Dim singleSheet As New Collection
+        singleSheet.Add src.Parent
+        BatchExport singleSheet, action = "rangePdf", src
+        GoTo cleanup
+    Case "pdf", "csv"
+        Require Not sourceBook Is Nothing, Tr("Open a source workbook.")
+        BatchExport selectionSet, action = "pdf"
+        GoTo cleanup
+    Case "save"
+        label = InputBox(Tr("Enter a preset name"))
+        If label = "_defaults" Then Err.Raise 5
+        If Len(label) Then SaveConfig label, lastConfig
+        GoTo cleanup
+    Case "newrun"
+        Select Case MsgBox(Tr("Yes for Inspection Summary, No for Clean Data."), vbYesNoCancel)
+        Case vbYes: action = "inspect"
+        Case vbNo: action = "clean"
+        Case Else: GoTo cleanup
+        End Select
+    Case "preset"
+        label = ChoosePreset()
+        saved = ReadText(PresetPath(label))
+        action = ValidPreset(saved)("mode")
+    End Select
+    Select Case action
+    Case "design", "workflow", "settings", "combine", "combineOpen"
+        Set src = Nothing
+    Case Else
+        Require Not src Is Nothing, Tr("Select a table with headers first.")
+        Set src = Selected(src)
+    End Select
+    If action = "update" Then
+        Set src2 = PickSecond()
+        Dim oldBook As Workbook, frozen As Worksheet, history As Range, firstRow As Long
+        Set oldBook = src2.Parent.Parent
+        Set frozen = oldBook.Worksheets(Tr("Frozen"))
+        saved = frozen.Range("A2").Value2
+        Require ValidPreset(saved)("mode") = "update", Tr("Select a frozen EngTools report.")
+        Set src2 = oldBook.Worksheets(Tr("Baseline")).Range("A1").Resize(CLng(frozen.Range("B2").Value2) + 1, src.Columns.Count)
+        Set history = oldBook.Worksheets(Tr("History")).Range("A1").Resize(CLng(frozen.Range("C2").Value2) + 1, src.Columns.Count)
+        firstRow = CLng(frozen.Range("D2").Value2)
+    End If
+    Set config = Configure(action, saved, src)
+    Set options = config("options")
+    If action = "settings" Then
+        SaveConfig "_defaults", config
+        GoTo cleanup
+    End If
+    q.Add "op", "run"
+    q.Add "mode", action
+    q.Add "name", label
+    q.Add "options", options
+    If Not src Is Nothing Then
+        srcName = sourceBook.Name & " / " & src.Parent.Name & "!" & src.Address
+        flag = src.EntireRow.Hidden
+        If IsNull(flag) Or flag Then
+            Select Case MsgBox(Tr("Hidden rows detected. Yes includes all, No selects visible rows only."), vbYesNoCancel)
+            Case vbNo: visible = True
+            Case vbCancel: GoTo cleanup
+            End Select
+        End If
+        srcName = srcName & IIf(visible, Tr(" visible only"), Tr(" all rows"))
+        If options.Exists("measure") Then measure = options("measure")
+        q.Add "a", Capture(src, visible, measure)
+        q.Add "source", srcName
+    End If
+    Select Case action
+    Case "update"
+        Dim baseData As Dictionary, oldData As Dictionary
+        Set baseData = Capture(src2, False, measure)
+        baseData.Remove "ids"
+        baseData.Add "first", firstRow - 1
+        Set oldData = Capture(history, False, measure)
+        q.Add "b", baseData
+        q.Add "history", oldData
+    Case "compare", "merge", "bom"
+        Set src2 = PickSecond()
+        q.Add "b", Capture(src2, False, measure)
+    Case "combineOpen"
+        Dim selectedSheet As Worksheet, selectedData As Dictionary, sourceArea As Range
+        Require Not sourceBook Is Nothing, Tr("Select the sheets to combine first.")
+        For Each selectedSheet In selectionSet
+            If selectedSheet.ListObjects.Count = 1 Then
+                Set sourceArea = Selected(selectedSheet.ListObjects(1).Range)
+            Else
+                Set sourceArea = selectedSheet.UsedRange
+                Require sourceArea.CountLarge > 1 And sourceArea.CountLarge <= 3000000, Tr("Check selected sheet bounds.")
+                If MsgBox(selectedSheet.Name & " " & sourceArea.Address & vbCrLf & Tr("Confirm this rectangle includes one header row."), vbOKCancel) <> vbOK Then Err.Raise 18
+            End If
+            Set selectedData = Capture(sourceArea, False, "")
+            selectedData.Add "name", selectedSheet.Name
+            files.Add selectedData
+        Next
+        q.Add "files", files
+    Case "combine", "workflow"
+        If action = "workflow" Then
+            q.Add "saved", ReadText(PresetPath(options("preset")))
+            For Each item In Split(options("steps"), "|")
+                Audit "workflow", "validate-" & item, 0, 0
+            Next
+        End If
+        Intake FS.GetFolder(PickFolder()), options("recursive") = "yes", files
+        q.Add "files", files
+    End Select
+    Set result = Answer(q)
+    If action <> "update" Then Set lastConfig = config
+    text = Dialog(Tr("Preview"), Tr("Review proposed output. Continue to generate or Cancel to keep only the validated configuration."), srcName & vbCrLf & result("preview") & vbCrLf & config("edit"), False)
+    If action = "split" Then
+        If options("files") = "yes" Then folder = PickFolder()
+    End If
+    If action = "workflow" Then
+        If InStr(options("steps"), "pdf") Then folder = PickFolder()
+    End If
+    oldScreen = Application.ScreenUpdating
+    oldEvents = Application.EnableEvents
+    oldCancel = Application.EnableCancelKey
+    acquired = True
+    Application.EnableCancelKey = xlErrorHandler
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Set resultBook = Application.Workbooks.Add(xlWBATWorksheet)
+    Render result, resultBook, folder
+    If action = "workflow" Then
+        If Len(folder) Then resultBook.ExportAsFixedFormat xlTypePDF, FreeFileName(folder, "EngTools_" & RunID, ".pdf")
+        For Each item In Split(options("steps"), "|")
+            Audit "workflow", item, 0, files.Count
+        Next
+    End If
+    Audit action, "complete", 0, result("sheets").Count
+    GoTo cleanup
+failed:
+    code = Err.Number
+    origin = Err.Source
+    desc = Err.Description
+cleanup:
+    On Error Resume Next
+    If code <> 0 And Not resultBook Is Nothing Then resultBook.Close False
+    If acquired Then
+        Application.EnableEvents = oldEvents
+        Application.ScreenUpdating = oldScreen
+        Application.EnableCancelKey = oldCancel
+    End If
+    StopEngine
+    busy = False
+    If Not ribbonUI Is Nothing Then ribbonUI.Invalidate
+    On Error GoTo 0
+    If code <> 0 Then Audit action, "exit", code, 0
+    If code <> 0 And code <> 18 Then MsgBox origin & vbCrLf & desc, vbExclamation, Tr("EngTools")
+End Sub

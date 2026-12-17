@@ -1,0 +1,49 @@
+name: EngTools portable tests and source build
+on:
+  push:
+    branches: ['engtools/v1-build-test', main]
+    paths: ['workspaces/engtools/**', '.github/workflows/engtools.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: workspaces/engtools
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check host repository
+        working-directory: .
+        run: python -m unittest discover -s tests -v
+      - name: Install reference libraries
+        run: python -m pip install -r tests/requirements.txt
+      - name: Regenerate fixtures and run engine and package checks
+        run: python -u tests/portable.py --regenerate
+      - name: Build source twice and verify a clean extraction
+        run: |
+          set -euo pipefail
+          python tools/package.py
+          cp dist/*.zip "$RUNNER_TEMP/first.zip"
+          python tools/package.py
+          cmp "$RUNNER_TEMP/first.zip" dist/EngTools-v1.0-source.zip
+          unzip -q dist/EngTools-v1.0-source.zip -d "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          sha256sum --check --quiet SHA256SUMS.txt
+          python -u tests/portable.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EngTools-v1.0-source
+          path: workspaces/engtools/dist/EngTools-v1.0-source.zip*
+          if-no-files-found: error
+          retention-days: 14
