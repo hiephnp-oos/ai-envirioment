@@ -1,5 +1,23 @@
 Option Explicit
 Private tracePath As String
+Public Sub BeginCapTrace()
+    Dim path As String
+    On Error GoTo unavailable
+    path = Home("Logs") & "Capability-" & RunID & ".steps"
+    WriteText path, "begin-capability-v2" & vbLf
+    tracePath = path
+    Exit Sub
+unavailable:
+    tracePath = vbNullString
+End Sub
+Public Sub EndCapTrace(ByVal code As Long)
+    If code = 0 Then
+        SmokeStep "complete"
+    Else
+        SmokeStep "exit-" & CStr(code)
+    End If
+    tracePath = vbNullString
+End Sub
 Public Sub SmokeStep(ByVal stepCode As String)
     If Len(tracePath) = 0 Then Exit Sub
     ' Diagnostic writes must never replace a report error.
@@ -101,11 +119,19 @@ cleanup:
     On Error GoTo 0
 End Function
 
-Public Function AnalysisSmoke() As String
+Public Function AnalysisSmoke(Optional ByVal suffix As String = "") As String
+    Dim oldEvents As Boolean, oldScreen As Boolean, testPath As String
+    oldEvents = Application.EnableEvents
+    oldScreen = Application.ScreenUpdating
     Dim inputBook As Workbook, report As Workbook, sample As Variant
     Dim matrix(1 To 31, 1 To 2) As Variant, i As Long, data As Dictionary
     Dim req As New Dictionary, opts As New Dictionary, stepName As String
     On Error GoTo failed
+    If suffix = "dot" Or suffix = "comma" Then
+        testPath = ThisWorkbook.Path & "\analysis-" & suffix & ".steps"
+        If FS.FileExists(testPath) Then tracePath = testPath
+    End If
+    SmokeStep "analysis-start"
     stepName = "start"
     StartEngine
     sample = Array(100, 101, 99, 100, 102, 100, 99, 101, 100, 98, 101, 100, 99, 100, 101, 102, 99, 100, 101, 100, 98, 100, 101, 99, 100, 101, 100, 99, 100, 110)
@@ -151,6 +177,7 @@ Public Function AnalysisSmoke() As String
         If CStr(.Range("J31").Value2) <> "1" Then Err.Raise 5, , "Rule 1 at sample 30"
     End With
     If report.Worksheets("Dashboard").ChartObjects.Count <> 1 Then Err.Raise 5, , "Dashboard chart count"
+    SmokeStep "capability-wide"
     stepName = "automatic capability"
     report.Close False
     Set report = Nothing
@@ -184,6 +211,53 @@ Public Function AnalysisSmoke() As String
     If report.Worksheets("Charts").ChartObjects.Count <> 1 Then Err.Raise 5, , "Capability chart count"
     If report.Worksheets("Diagnostics").ChartObjects.Count <> 4 Then Err.Raise 5, , "Diagnostics count"
     If CStr(report.Worksheets("Charts").Range("A2").Value2) <> "Cpk" Then Err.Raise 5, , "Missing Cpk"
+    report.Close False
+    Set report = Nothing
+    stepName = "capability sample"
+    SmokeStep "capability-sample"
+    inputBook.Activate
+    MakeSample inputBook.Worksheets(1), "capability", 121
+    Dim sampleSheet As Worksheet, checkedSheet As Worksheet
+    Set sampleSheet = inputBook.Worksheets(2)
+    sampleSheet.Range("C2:C126").Value2 = 99
+    sampleSheet.Range("D2:D126").Value2 = 101
+    pickerReq.Remove "selection"
+    pickerReq.Add "selection", ChartSelection(sampleSheet.Range("A1:E126"), False, "capability")
+    Set chosen = Answer(pickerReq)
+    If Not chosen("direct") Then Err.Raise 5, , "Sample detection"
+    req.Remove "options"
+    req.Add "options", chosen("options")
+    req.Remove "a"
+    req.Add "a", pickerReq("selection")
+    req.Add "tablesOnly", True
+    Set data = Answer(req)
+    If data("pages").Count <> 0 Then Err.Raise 5, , "Unexpected page"
+    Application.EnableEvents = False
+    Application.ScreenUpdating = False
+    stepName = "capability tables"
+    SmokeStep "capability-tables"
+    Set report = Application.Workbooks.Add(xlWBATWorksheet)
+    Render data, report, "", True
+    For Each checkedSheet In report.Worksheets
+        If checkedSheet.ChartObjects.Count <> 0 Then Err.Raise 5, , "Unexpected chart"
+    Next
+    With report.Worksheets("Capability")
+        If Abs(.Range("F2").Value2 - 0.2733471735) > 0.000001 Then Err.Raise 5, , "Sample Cpk"
+        If Abs(.Range("J2").Value2 - 0.2730793084) > 0.000001 Then Err.Raise 5, , "Sample Ppk"
+    End With
+    report.Close False
+    Set report = Nothing
+    stepName = "capability six series"
+    SmokeStep "capability-six-series"
+    req.Remove "tablesOnly"
+    Set data = Answer(req)
+    Set report = Application.Workbooks.Add(xlWBATWorksheet)
+    Render data, report, ""
+    If report.Worksheets("Charts").ChartObjects(1).Chart.SeriesCollection.Count <> 6 Then Err.Raise 5, , "Missing fit series"
+    If report.Worksheets("Diagnostics").ChartObjects.Count <> 4 Then Err.Raise 5, , "Sample diagnostics"
+    Application.ScreenUpdating = oldScreen
+    Application.EnableEvents = oldEvents
+    SmokeStep "live-xbar"
     stepName = "live Xbar-R"
     inputBook.Activate
     Dim demo As Worksheet, linked As Worksheet, previousLimit As Double, previousMean As Double
@@ -210,6 +284,9 @@ cleanup:
     If Not report Is Nothing Then report.Close False
     If Not picker Is Nothing Then Unload picker
     If Not inputBook Is Nothing Then inputBook.Close False
+    Application.ScreenUpdating = oldScreen
+    Application.EnableEvents = oldEvents
     StopEngine
+    tracePath = vbNullString
     On Error GoTo 0
 End Function

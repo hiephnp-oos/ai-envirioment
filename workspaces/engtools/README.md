@@ -1,5 +1,7 @@
 # EngTools 1.0 source
 
+[Capability · Kiểm tra sự cố Excel, chế độ Ctrl và mẫu 125 điểm](docs/CAPABILITY-AUDIT-VI.md)
+
 [Hướng dẫn SPC trực tiếp, Cpk và Sample Data](docs/QUICK-VI.md)
 
 [Hướng dẫn cài đặt và kiểm toán Settings](docs/AUDIT-VI.md) · [53 commands](docs/COMMAND-AUDIT.csv)

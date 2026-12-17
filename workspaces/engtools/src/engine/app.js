@@ -94,7 +94,7 @@ function run(q){
  case "combine":case "combineOpen":combine(q.files);break;
  case "workflow":workflow(q.files,q.saved);break;
  case "fill":fill(a);break;
- case "spc":case "capability":case "dashboard":case "update":control(a,mode,b,q.history?table(q.history):null);break;
+ case "spc":case "capability":case "dashboard":case "update":control(a,mode,b,q.history?table(q.history):null,mode==="capability"&&q.tablesOnly===true);break;
  case "gage":gage(a);break;
  case "design":design();break;
  case "pareto":pareto(a);break;

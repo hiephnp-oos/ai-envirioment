@@ -118,8 +118,12 @@ def smoke_visible(app,path):
             status("Checking Settings fields and RunForm text round trip")
             answer=app.Run("'"+book.Name+"'!FormSmoke")
             need(answer=='OK','Settings / form smoke '+d+' '+str(answer))
-            status("Checking native I-MR and dashboard charts")
-            answer=app.Run("'"+book.Name+"'!AnalysisSmoke")
+            status("Checking I-MR, dashboard, Capability tables, 6 fit series and live Xbar-R")
+            suffix='dot' if d=='.' else 'comma'
+            trace=path.parent/('analysis-'+suffix+'.steps')
+            trace.touch(exist_ok=False)
+            with follow(trace):
+                answer=app.Run("'"+book.Name+"'!AnalysisSmoke",suffix)
             need(answer=='OK','Analysis charts '+d+' '+str(answer))
             status("Engine smoke passed, creating sample Excel report")
             inspection(app,book,path.parent/('dot.xlsx' if d=='.' else 'comma.xlsx'))
@@ -132,7 +136,7 @@ def main():
     import ctypes
     need(ctypes.sizeof(ctypes.c_void_p)==8,"Use 64-bit Python")
     js=ctypes.WinDLL('chakra.dll',winmode=0x800)
-    for export in ['JsCreateRuntime','JsRunScript','JsGetPropertyIdFromName','JsSetProperty','JsPointerToString','JsStringToPointer']:
+    for export in ['JsCreateRuntime','JsGetCurrentContext','JsSetCurrentContext','JsAddRef','JsRelease','JsRunScript','JsGetPropertyIdFromName','JsSetProperty','JsPointerToString','JsStringToPointer']:
         need(getattr(js,export,None),'Missing Windows Chakra JSRT export '+export)
     out.mkdir(exist_ok=True);dest=out/'EngTools.xlam'
     need(not dest.exists() and not out.is_symlink() and out.resolve().parent==ROOT,'Archive existing dist/EngTools.xlam first or check dist path')

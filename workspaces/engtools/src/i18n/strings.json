@@ -4043,5 +4043,10 @@
     "en": "OEE / 20",
     "vi": "",
     "zh-Hans": ""
+  },
+  "Select the data rectangle only, without entire columns or rows.": {
+    "en": "Select the data rectangle only, without entire columns or rows.",
+    "vi": "",
+    "zh-Hans": ""
   }
 }

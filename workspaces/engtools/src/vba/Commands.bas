@@ -99,7 +99,9 @@ Private Function Configure(ByRef action As String, ByVal saved As String, ByVal 
     Else
         Dim picker As New PickerForm
         picker.Setup q, config, src
+        SmokeStep "show-picker"
         picker.Show vbModal
+        SmokeStep "picker-returned"
         If Not picker.Accepted Then
             Unload picker
             Err.Raise 18
@@ -125,12 +127,18 @@ Private Sub Dispatch(ByVal action As String)
     Dim saved As String, label As String, text As String, folder As String, measure As String, desc As String
     Dim code As Long, origin As String, oldScreen As Boolean, oldEvents As Boolean, oldCancel As Long, acquired As Boolean
     Dim visible As Boolean, flag As Variant, item As Variant, info As String, srcName As String, logPath As String
-    Dim chartData As Dictionary, manual As Boolean
+    Dim chartData As Dictionary, manual As Boolean, tablesOnly As Boolean, traceCap As Boolean
     If busy Then Exit Sub
     manual = GetKeyState(vbKeyShift) < 0
     busy = True
     On Error GoTo failed
     RunID = Format$(Now, "yyyymmddhhnnss") & "-" & CStr(CLng(Timer * 100))
+    If action = "capability" Then
+        traceCap = True
+        tablesOnly = GetKeyState(vbKeyControl) < 0
+        BeginCapTrace
+        SmokeStep "start-engine"
+    End If
     Set sourceBook = Application.ActiveWorkbook
     If Not sourceBook Is Nothing Then
         If TypeName(Application.Selection) = "Range" Then Set src = Application.Selection
@@ -204,7 +212,11 @@ Private Sub Dispatch(ByVal action As String)
         Set src = Nothing
     Case Else
         Require Not src Is Nothing, Tr("Select a table with headers first.")
+        SmokeStep "validate-selection"
         Set src = Selected(src)
+        If action = "capability" Or action = "spc" Or action = "dashboard" Then
+            Require src.Rows.Count < src.Parent.Rows.Count And src.Columns.Count < src.Parent.Columns.Count, Tr("Select the data rectangle only, without entire columns or rows.")
+        End If
     End Select
     If action = "update" Then
         Set src2 = PickSecond()
@@ -230,10 +242,12 @@ Private Sub Dispatch(ByVal action As String)
         If Len(saved) = 0 Then
             Select Case action
             Case "spc", "dashboard", "capability", "pareto", "gage"
+                SmokeStep "capture"
                 Set chartData = ChartSelection(src, visible, action)
             End Select
         End If
     End If
+    SmokeStep "configure"
     Set config = Configure(action, saved, src, chartData, manual)
     Set options = config("options")
     If action = "settings" Then
@@ -290,7 +304,10 @@ Private Sub Dispatch(ByVal action As String)
         Intake FS.GetFolder(PickFolder()), options("recursive") = "yes", files
         q.Add "files", files
     End Select
+    If tablesOnly Then q.Add "tablesOnly", True
+    SmokeStep "calculate"
     Set result = Answer(q)
+    SmokeStep "calculated"
     If action <> "update" Then Set lastConfig = config
     Select Case action
     Case "spc", "capability", "dashboard", "pareto", "design", "gage", "fish", "oee", "tolerance", "convert", "spec"
@@ -313,8 +330,11 @@ Private Sub Dispatch(ByVal action As String)
     Application.EnableCancelKey = xlErrorHandler
     Application.ScreenUpdating = False
     Application.EnableEvents = False
+    SmokeStep "create-workbook"
     Set resultBook = Application.Workbooks.Add(xlWBATWorksheet)
-    Render result, resultBook, folder
+    If tablesOnly Then SmokeStep "tables-only"
+    Render result, resultBook, folder, tablesOnly
+    SmokeStep "rendered"
     If action = "workflow" Then
         If Len(folder) Then resultBook.ExportAsFixedFormat xlTypePDF, FreeFileName(folder, "EngTools_" & RunID, ".pdf")
         For Each item In Split(options("steps"), "|")
@@ -330,15 +350,19 @@ failed:
 cleanup:
     On Error Resume Next
     If code <> 0 And Not resultBook Is Nothing Then resultBook.Close False
+    SmokeStep "restore-excel"
     If acquired Then
         Application.EnableEvents = oldEvents
         Application.ScreenUpdating = oldScreen
         Application.EnableCancelKey = oldCancel
     End If
+    SmokeStep "release-engine"
     StopEngine
+    SmokeStep "ribbon"
     busy = False
     If Not ribbonUI Is Nothing Then ribbonUI.Invalidate
     On Error GoTo 0
+    If traceCap Then EndCapTrace code
     If code <> 0 Then Audit action, "exit", code, 0
     If code <> 0 And code <> 18 Then MsgBox origin & vbCrLf & desc, vbExclamation, Tr("EngTools")
 End Sub

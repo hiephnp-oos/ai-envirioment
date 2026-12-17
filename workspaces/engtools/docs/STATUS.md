@@ -1,5 +1,11 @@
 # Session recovery — EngTools v1.0
 
+## Capability incident follow-up
+- Baseline 5fae4c6. Owner XLAM and successful build log matched. Prior 30-point smoke passed. Owner reports an Excel restart in interactive Capability. Cause remains open.
+- M3. Reproduced per-stage chart budget overrun. Added independent fit budget, single XY group, table-only Ctrl path and seeded bridge tests. See CAPABILITY-AUDIT-VI.md.
+- M0/M1/M6. JSRT context lifetime and release, per-click tracing, expanded Windows smoke and synthetic tests/Capability-125.xlsx. Portable checks passed. New Windows build, Ribbon interaction and crash resolution PENDING.
+
+## Previous checkpoints
 Source implementation spans M0–M6. Windows Fix 2 built successfully. The owner screenshot confirms seven menu icons. Current Settings build needs desktop verification. See docs/AUDIT-VI.md. Earlier handoff notes below are historical.
 
 | Stage | Source | Portable evidence | Excel owner evidence |

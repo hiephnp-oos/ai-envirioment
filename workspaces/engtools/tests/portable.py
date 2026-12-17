@@ -49,7 +49,7 @@ def check_string_bridge(module):
     query=module.split('Public Function Query(',1)[1].split('End Function',1)[0]
     assert 'ByRef size As LongPtr' in module and 'size As LongPtr' in query
     assert 'charCount As Long' in query
-    checks=['JsStringToPointer(js, ptr, size)','If size = 0 Then Exit Function',
+    checks=['JsStringToPointer(js, ptr, size)','If size = 0 Then GoTo finished',
             'size > 0 And size <= &H3FFFFFFF And ptr <> 0','charCount = CLng(size)',
             'String$(charCount, vbNullChar)','CopyBytes StrPtr(reply), ptr, CLngPtr(LenB(reply))']
     positions=[query.index(k) for k in checks]
@@ -158,6 +158,7 @@ if __name__=='__main__':
           b=src.read(n)
           if n=='xl/workbook.xml':b=re.sub(rb'(<sheet [^>]+/>)(<sheet [^>]+/>)',rb'\2\1',b)
           target.writestr(n,b)
+        subprocess.run(['node','tests/capability.cjs'],check=True)
         subprocess.run(['node','tests/audit.cjs','',ordered],check=True)
         bad=Path(d)/'macro.zip';bad.write_bytes(archive({**parts,'xl/macrosheets/sheet1.xml':'<untrusted/>'}).getvalue())
         subprocess.run(['node','tests/engine.js',f,bad],check=True)

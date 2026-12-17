@@ -64,11 +64,13 @@ Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Lo
     End If
     If kind = "scatter" Then
         If seq = 2 Then
-            s.ChartType = xlXYScatterLinesNoMarkers
+            s.MarkerStyle = xlMarkerStyleNone
+            s.Format.Line.Visible = msoTrue
             s.Format.Line.ForeColor.RGB = RGB(0, 130, 113)
             s.Format.Line.Weight = 1.5
             Exit Sub
         End If
+        s.Format.Line.Visible = msoFalse
         s.MarkerStyle = xlMarkerStyleCircle
         s.MarkerSize = 5
         s.MarkerBackgroundColor = ink
@@ -143,10 +145,37 @@ Public Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
         If kind = "fit" Or kind = "bar" Then .TickLabels.NumberFormat = "0.###"
     End With
 End Sub
+Private Sub FitTraces(ByVal ch As Chart, ByVal src As Worksheet, ByVal traces As Collection)
+    Dim item As Variant, seriesItem As Series, ink As Long, n As Long
+    For Each item In traces
+        n = CLng(item("n"))
+        Require n >= 2 And n <= 200, Tr("Invalid settings")
+        Set seriesItem = ch.SeriesCollection.NewSeries
+        With seriesItem
+            .Name = CStr(src.Cells(1, item("y")).Value2)
+            .XValues = src.Cells(2, item("x")).Resize(n, 1)
+            .Values = src.Cells(2, item("y")).Resize(n, 1)
+            .MarkerStyle = xlMarkerStyleNone
+        End With
+        Select Case item("style")
+        Case "count": ink = RGB(24, 140, 141)
+        Case "overall": ink = RGB(26, 83, 158)
+        Case "within": ink = RGB(208, 109, 29)
+        Case "target": ink = RGB(61, 81, 102)
+        Case Else: ink = RGB(193, 57, 48)
+        End Select
+        With seriesItem.Format.Line
+            .Visible = msoTrue
+            .ForeColor.RGB = ink
+            .Weight = 1.65
+            If item("style") = "limit" Or item("style") = "target" Then .DashStyle = msoLineDash
+        End With
+    Next
+End Sub
 Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fieldCount As Long, Optional ByVal gallery As Worksheet = Nothing, Optional ByVal chartTop As Double, Optional ByVal chartWidth As Double, Optional ByVal chartHeight As Double)
     Dim box As ChartObject, ch As Chart, s As Series, src As Worksheet, extra As Dictionary, k As Variant
     Dim kind As String, n As Long, first As Long, last As Long, axis As Range, j As Long, label As String
-    Dim seq As Long, lim As Variant, bounds As Collection, low As Double, high As Double, peak As Double
+    Dim seq As Long
     Set extra = spec("extra")
     Set src = ws
     If extra.Exists("source") Then Set src = ws.Parent.Worksheets(extra("source"))
@@ -155,6 +184,7 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
     n = last - first + 1
     kind = spec("type")
     Set axis = src.Cells(first, spec("x")).Resize(n, 1)
+    SmokeStep "draw-" & kind
     If gallery Is Nothing Then
         Set box = ws.ChartObjects.Add(ws.Cells(1, fieldCount + 2).Left, 12 + ws.ChartObjects.Count * 248, 460, 234)
     Else
@@ -164,9 +194,22 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
     Do While ch.SeriesCollection.Count > 0
         ch.SeriesCollection(1).Delete
     Loop
-    ch.ChartType = xlLine
-    If kind = "bar" Or kind = "fit" Or kind = "pareto" Then ch.ChartType = xlColumnClustered
-    If kind = "scatter" Then ch.ChartType = xlXYScatter
+    Select Case kind
+    Case "scatter"
+        ch.ChartType = xlXYScatterLinesNoMarkers
+    Case "fit"
+        If extra.Exists("traces") Then
+            ch.ChartType = xlXYScatterLinesNoMarkers
+            FitTraces ch, src, extra("traces")
+            seq = extra("traces").Count
+            GoTo seriesReady
+        End If
+        ch.ChartType = xlColumnClustered
+    Case "bar", "pareto"
+        ch.ChartType = xlColumnClustered
+    Case Else
+        ch.ChartType = xlLine
+    End Select
     For Each k In spec("y")
         seq = seq + 1
         Set s = ch.SeriesCollection.NewSeries
@@ -192,16 +235,15 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
             ch.Axes(xlValue, xlSecondary).MaximumScale = 1.1
             ch.Axes(xlValue, xlSecondary).MajorUnit = 0.2
             ch.Axes(xlValue, xlSecondary).TickLabels.NumberFormat = "0%"
-        ElseIf kind = "fit" Then
-            s.ChartType = xlLine
-            If n >= 3 Then s.Smooth = True
         End If
         If seq > 1 Then StyleSeries s, kind, seq, src.Cells(first, k).Resize(n, 1)
     Next
+seriesReady:
     ch.DisplayBlanksAs = xlNotPlotted
     ch.HasTitle = True
     ch.ChartTitle.Text = Left$(CStr(spec("title")), 200)
     ch.HasLegend = (seq > 1)
+    SmokeStep "style-" & kind
     StyleChart ch, kind, n
     If kind = "line" Or kind = "control" Or kind = "scatter" Then
         Dim lo As Double, hi As Double, margin As Double, yRange As Range
@@ -225,6 +267,7 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
         End If
     End If
     If kind = "control" Then
+        SmokeStep "control-labels"
         Set s = ch.SeriesCollection(1)
         For j = 1 To n
             label = CStr(src.Cells(first + j - 1, extra("mark")).Value2)
@@ -243,17 +286,6 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
         Next
         For Each k In extra("breaks")
             Vertical ch, (k - 1) / n, Tr("Stage")
-        Next
-    ElseIf kind = "fit" Then
-        Set bounds = extra("edges")
-        low = bounds(1)
-        high = bounds(2)
-        j = 0
-        For Each lim In extra("limits")
-            j = j + 1
-            If Not IsNull(lim) And high > low Then
-                If lim >= low And lim <= high Then Vertical ch, (lim - low) / (high - low), Choose(j, "LSL", "USL", Tr("Target")) & " " & CStr(lim)
-            End If
         Next
     End If
 End Sub
@@ -364,6 +396,7 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
         Next
         Set spec = panel("charts")(page("number"))
         If page("kind") = "fit" Then
+            SmokeStep "capability-card"
             CapabilityCard gallery, rowNo, page("panel")
             DrawChart dataSheet, spec, panel("width"), gallery, gallery.Cells(rowNo + 5, 1).Top, gallery.Cells(rowNo, 1).Resize(1, 8).Width - 8, 270
             rowNo = rowNo + 27
@@ -388,9 +421,8 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
 nextPage:
     Next
     If Not details Is Nothing Then
-        Set gallery = front
-        rowNo = gallery.Cells(gallery.Rows.Count, 1).End(xlUp).Row + 2
         front.Activate
+        Exit Sub
     End If
     ' Page setup can require a printer driver. Chart generation does not.
     On Error Resume Next
@@ -403,7 +435,7 @@ nextPage:
     End With
     On Error GoTo 0
 End Sub
-Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal folder As String)
+Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal folder As String, Optional ByVal tablesOnly As Boolean = False)
     Dim p As Variant, spec As Variant, ws As Worksheet, ix As Long, i As Long, w As Long, n As Long, col As Range
     Dim tmp As Workbook, path As String, msg As String, errNo As Long, origin As String
     On Error GoTo failed
@@ -444,7 +476,7 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
         End If
         For Each spec In p("charts")
             SmokeStep "chart-" & CStr(ix + 1)
-            If spec("extra").Exists("source") Then DrawChart ws, spec, w
+            If Not tablesOnly And spec("extra").Exists("source") Then DrawChart ws, spec, w
         Next
         If p("fish") Then DrawFish ws, n
         If Len(folder) > 0 And Len(p("file")) > 0 Then
@@ -458,6 +490,11 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
         End If
         ix = ix + 1
     Next
+    If tablesOnly Then
+        book.Worksheets(Tr("Capability")).Activate
+        Exit Sub
+    End If
+    SmokeStep "gallery"
     ChartPages result, book
     book.Worksheets(1).Activate
     Exit Sub
