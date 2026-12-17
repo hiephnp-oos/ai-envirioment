@@ -51,7 +51,22 @@ def check_string_bridge(module):
         assert count*2<=0x7fffffff
     print('VBA string bridge static regression check passed')
 
+def progress_checks():
+    from progress import follow
+    with tempfile.TemporaryDirectory() as d:
+        path=Path(d)/'dot.steps'
+        events=[]
+        try:
+            with follow(path,events.append,interval=10):
+                path.write_bytes(b'begin-inspection\ncapture-range\nC:/private/name\nchart-5\n')
+                raise RuntimeError('test interruption')
+        except RuntimeError as err:
+            assert str(err)=='test interruption'
+        assert events==['Excel VBA / begin-inspection','Excel VBA / capture-range','Excel VBA / chart-5']
+    print('Stage reporting, sanitization and interruption checks passed')
+
 def static():
+    progress_checks()
     check_string_bridge(Path("src/vba/Runtime.bas").read_text("ascii"))
     s=source();assert 'VBProject' not in s and 'Shell(' not in s
     for p in [*Path('src/vba').glob('*.bas'),*Path('src/forms').glob('*.vba')]:

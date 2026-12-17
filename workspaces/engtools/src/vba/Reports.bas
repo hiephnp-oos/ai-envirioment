@@ -159,6 +159,7 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
     Dim tmp As Workbook, path As String, msg As String, errNo As Long, origin As String
     On Error GoTo failed
     For Each p In result("sheets")
+        SmokeStep "sheet-" & CStr(ix + 1)
         If ix = 0 Then
             Set ws = book.Worksheets(1)
         Else
@@ -168,9 +169,11 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
         w = p("width")
         n = p("count")
         Require w <= 16384 And n <= 1048576, Tr("Report exceeds worksheet capacity")
+        SmokeStep "paste-" & CStr(ix + 1)
         For i = 0 To n - 1 Step 2000
             PasteBlock ws, ix, i, w
         Next
+        SmokeStep "format-" & CStr(ix + 1)
         With ws.Cells(1, 1).Resize(1, w)
             .Font.Bold = True
             .Font.Color = vbWhite
@@ -191,6 +194,7 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
             End With
         End If
         For Each spec In p("charts")
+            SmokeStep "chart-" & CStr(ix + 1)
             DrawChart ws, spec, w
         Next
         If p("fish") Then DrawFish ws, n

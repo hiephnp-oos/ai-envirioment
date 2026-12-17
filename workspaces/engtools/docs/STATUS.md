@@ -29,3 +29,7 @@ Windows runner 49989256657 successfully tested the extracted CMD without Python 
 ## Windows x64 fix 1 — VBA string bridge
 
 An owner build reached the XLAM smoke stage and stopped in Runtime.Query at String$(size, vbNullChar). VBA x64 rejects the implicit LongPtr to Long conversion there. Retain the native size_t output, reject invalid sizes before CLng, and copy exactly LenB of the allocated UTF-16 string. The portable check covers the source pattern only. Rebuild in a fresh directory, confirm EngineSmoke and InspectionSmoke under both decimal separators, and verify the final dist/EngTools.xlam. Excel retest PENDING.
+
+## Windows x64 fix 2 — diagnose sample report interruptions
+
+Owner evidence for Fix 1 confirms engine smoke passed for the point separator. The process was interrupted (^C) after announcing sample creation, with no exception identifying the blocked step. No report or final add-in result can be inferred. Fix 2 shows the owned Excel smoke window, prints step codes as the inspection runs and reminds users to check for modal prompts. It retains all original acceptance checks. Excel report validation and the comma separator remain pending.

@@ -37,3 +37,7 @@ Portable tests require Python 3.11 or later, openpyxl 3.1.5 and Node 18 or later
 - `python tools/package.py` recreates the source ZIP using only the named source trees.
 - `python tools/check_xlam.py dist/EngTools.xlam` inspects the genuine package. `python tests/portable.py --xlam dist/EngTools.xlam` also tests broken copies in memory.
 - After owner testing, `python tools/package.py --release SHA256` with the 64-character digest of the tested binary verifies and packages that binary plus notices and guides. This does not publish anything.
+
+### Windows diagnostic build (Fix 2)
+
+Extract the complete kit to a fresh writable local folder. Keep the CMD window open. The dedicated Excel window appears during smoke tests. Leave it for the builder and use Alt+Tab to check for pending dialogs if progress pauses. The log shows each sample report stage. If an error appears, capture the message and highlighted line before dismissing it. Only a BUILD PASSED line and the final dist/EngTools.xlam indicate a successful build. An interrupted run ending with ^C provides no final result.

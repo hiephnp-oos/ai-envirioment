@@ -1,5 +1,6 @@
 import sys,tempfile,base64,json,gc,hashlib
 from contextlib import contextmanager
+from progress import status, follow
 from check_xlam import ROOT,need,check,embed
 out=ROOT/'dist'
 def payloads():
@@ -8,7 +9,7 @@ def payloads():
     for p in sorted((ROOT/'templates').glob('*.xlsx')):
         yield p.stem,base64.b64encode(p.read_bytes()).decode()
 @contextmanager
-def excel():
+def excel(*, interactive=False):
     import win32process,win32com.client
     old=set(win32process.EnumProcesses())
     app=win32com.client.DispatchEx('Excel.Application')
@@ -18,10 +19,15 @@ def excel():
     print('Owned Excel',pid,app.Version,app.Build)
     try:yield app
     finally:
-        try:
-            for i in range(app.Workbooks.Count,0,-1):
-                app.Workbooks(i).Close(False)
-        finally:app.Quit()
+        if interactive and app.Workbooks.Count:
+            # A user may have opened a personal workbook while the UI was visible.
+            app.Visible=True
+            status("Excel has an open workbook. Leaving the session open for manual review.")
+        else:
+            try:
+                for i in range(app.Workbooks.Count,0,-1):
+                    app.Workbooks(i).Close(False)
+            finally:app.Quit()
 def lines(s):return s.replace('\r','').replace('\n','\r\n')
 def install_code(component,path):
     code=component.CodeModule
@@ -59,15 +65,25 @@ def create(app,path):
         sheet.Visible=2
     book.IsAddin=True;book.SaveAs(str(path),55);book.Close(False)
 def inspection(app,book,target):
+    status('Opening the five-row test workbook')
     src=app.Workbooks.Open(str(ROOT/'tests/fixtures/n5.xlsx'),UpdateLinks=0,ReadOnly=True,AddToMru=False)
     try:
+        status('Writing synthetic text identifiers')
         probes=('00123','=1+2','+2','-5','@example')
         cells=src.Worksheets(1).Range("A2:A6")
         cells.NumberFormat='@'
         cells.Value2=tuple((v,) for v in probes)
-        result=app.Run("'"+book.Name+"'!InspectionSmoke",src.Name,str(target))
+        trace = target.with_suffix('.steps')
+        with trace.open('xb') as f:
+            f.write(b'begin-inspection\n')
+        status('Running InspectionSmoke. Check the Excel window if a dialog appears.')
+        with follow(trace):
+            result=app.Run("'"+book.Name+"'!InspectionSmoke",src.Name,str(target))
         need(result=='OK','VBA inspection '+str(result))
-    finally:src.Close(False)
+    finally:
+        status('Closing sample input')
+        src.Close(False)
+    status('Reopening the saved report for validation')
     output=app.Workbooks.Open(str(target),UpdateLinks=0,ReadOnly=True,AddToMru=False)
     try:
         n,mean,sd,lo,hi=output.Worksheets("Results").Range("B2:F2").Value2[0]
@@ -78,19 +94,28 @@ def inspection(app,book,target):
             c=output.Worksheets("Original").Cells(j,2)
             need(c.Value2==text and not c.HasFormula,'text safety row '+str(j))
         need(not output.LinkSources(1),'external links')
-        print('Excel n=5 report, chart, text and reopen passed')
+        status('Excel n=5 report, chart, text and reopen passed')
     finally:output.Close(False)
 def smoke(app,path):
+    status('Opening the candidate in the dedicated Excel test window. Leave it open.')
+    previous = app.Visible
+    try:
+        app.Visible = True
+        smoke_visible(app,path)
+    finally:
+        if not app.Workbooks.Count:app.Visible = previous
+
+def smoke_visible(app,path):
     book=app.Workbooks.Open(str(path),UpdateLinks=0,ReadOnly=True,AddToMru=False)
     need(book.IsAddin and book.Worksheets('_Strings').Visible==2,'reopen')
     old=(app.UseSystemSeparators,app.DecimalSeparator,app.ThousandsSeparator)
     try:
         for d,t in [('.',','),(',','.')]:
             app.UseSystemSeparators=False;app.ThousandsSeparator=' ';app.DecimalSeparator=d;app.ThousandsSeparator=t
-            print('Checking VBA and engine, decimal mark',d,flush=True)
+            status('Checking VBA and engine, decimal mark '+d)
             answer=app.Run("'"+book.Name+"'!EngineSmoke")
             need(answer=='OK','VBA / Chakra smoke '+d+' '+str(answer))
-            print("Engine smoke passed, creating sample Excel report",flush=True)
+            status("Engine smoke passed, creating sample Excel report")
             inspection(app,book,path.parent/('dot.xlsx' if d=='.' else 'comma.xlsx'))
     finally:
         try:
@@ -108,10 +133,13 @@ def main():
     with tempfile.TemporaryDirectory(dir=out) as temp:
         work=out.__class__(temp).resolve();need(work.parent==out and not list(work.iterdir()),'scratch')
         raw=work/'raw.xlam';candidate=work/dest.name
+        status('Starting dedicated Excel instance to build VBA and forms')
         with excel() as app:create(app,raw)
+        status('Embedding and checking the Ribbon')
         del app;gc.collect();embed(raw,candidate)
-        with excel() as app:smoke(app,candidate)
+        with excel(interactive=True) as app:smoke(app,candidate)
         del app;gc.collect();check(candidate)
         candidate.rename(dest)
+    status('BUILD PASSED - dist/EngTools.xlam')
     print(dest,hashlib.sha256(dest.read_bytes()).hexdigest())
 if __name__=='__main__':main()

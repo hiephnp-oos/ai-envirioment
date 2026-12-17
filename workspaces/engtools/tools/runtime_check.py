@@ -5,6 +5,7 @@ from pathlib import Path
 
 import win32process
 import build
+from progress import status
 from check_xlam import ROOT, need, ribbon, source, ET
 
 runtime = ROOT / 'runtime'
@@ -17,4 +18,4 @@ for path in ('win32com/client/__init__.py','pythoncom313.dll','pywintypes313.dll
     need((runtime / path).is_file(), path)
 need(len(list(build.payloads())) == 21, 'Missing add-in assets')
 ribbon(ET.parse(ROOT / 'src/ribbon/customUI14.xml').getroot(), source())
-print('Offline x64 Python, pywin32 module paths and builder assets OK. Excel not started.')
+status('Offline x64 Python, pywin32 module paths and builder assets OK. Excel not started.')
