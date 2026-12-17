@@ -3128,5 +3128,135 @@
     "en": "The calculation engine returned an invalid string length or address.",
     "vi": "",
     "zh-Hans": ""
+  },
+  "Group|Stage|n|Mean|s|Ppk|Cpk|Signals|Status|Chart|Method|Flagged points": {
+    "en": "Group|Stage|n|Mean|s|Ppk|Cpk|Signals|Status|Chart|Method|Flagged points",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid 6M category at row ": {
+    "en": "Invalid 6M category at row ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Save settings": {
+    "en": "Save settings",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Settings saved": {
+    "en": "Settings saved",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use a different preset name.": {
+    "en": "Use a different preset name.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Settings are invalid. Back up and move this file before retrying: ": {
+    "en": "Settings are invalid. Back up and move this file before retrying: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use one key=value per line. Separate lists with |.": {
+    "en": "Use one key=value per line. Separate lists with |.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Reset fields": {
+    "en": "Reset fields",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Analysis defaults": {
+    "en": "Analysis defaults",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Study design and limits": {
+    "en": "Study design and limits",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use a dot for thresholds. Decimal mark applies to imported measurements.": {
+    "en": "Use a dot for thresholds. Decimal mark applies to imported measurements.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_decimal": {
+    "en": "Decimal mark",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_thousands": {
+    "en": "Thousands separator",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_rules": {
+    "en": "Nelson rules (1-8)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_limit": {
+    "en": "Chart limit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_cpk": {
+    "en": "Cpk threshold",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_ppk": {
+    "en": "Ppk threshold",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_confidence": {
+    "en": "Confidence (0-1)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_alpha": {
+    "en": "Alpha (0-1)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_good": {
+    "en": "Good GRR (%)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_conditional": {
+    "en": "Conditional GRR (%)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_ndc": {
+    "en": "Minimum ndc",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_bars": {
+    "en": "Pareto bars",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_parts": {
+    "en": "Parts (min 5)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_operators": {
+    "en": "Operators (min 2)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_trials": {
+    "en": "Trials (min 2)",
+    "vi": "",
+    "zh-Hans": ""
   }
 }

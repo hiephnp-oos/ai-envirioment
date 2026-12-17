@@ -56,6 +56,7 @@ function fish(a){
  var cat=a.c("6M"),cause=a.c("Cause"),status=a.c("Status"),proof=a.c("Evidence or reason");
  var p=sheet("Fishbone","6M|Cause|Status|Evidence or reason");p.fish=true;
  a.r.forEach(function(r){if(empty(r[cause]))return;
+ guard(rowLabels("People|Machine|Material|Method|Measurement|Environment").indexOf(r[cat])>=0,T("Invalid 6M category at row ")+r.id);
  guard(["Suspected","Verified","Rejected"].indexOf(r[status])>=0&&(r[status]==="Suspected"||!empty(r[proof])),T("Enter status and supporting evidence or reason."));
  p.rows.push([r[cat],r[cause],r[status],r[proof]]);
  });

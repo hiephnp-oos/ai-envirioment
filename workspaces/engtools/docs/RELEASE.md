@@ -1,3 +1,5 @@
+> Historical baseline before the Settings audit. See [current findings](AUDIT-VI.md) for updated behavior.
+
 # EngTools 1.0 source release notes
 
 This package is for Windows build and acceptance. It contains editable VBA, form and Ribbon definitions, embedded-runtime JavaScript sources, 20 standalone template workbooks, generated tests, notices and build and release tools. No compiled XLAM, fabricated VBA payload or fabricated Excel evidence is included.

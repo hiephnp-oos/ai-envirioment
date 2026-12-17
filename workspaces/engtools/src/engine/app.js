@@ -19,6 +19,7 @@ function validate(mode,options,partial){
  if(values.offset!==undefined)guard(/^\d+$/.test(values.offset),T("Use a nonnegative chart offset"));
  if(values.type!==undefined)guard(/^(measurement|defectives|defects)$/.test(values.type)&&/^(sequence|timestamp)$/.test(values.orderType),T("Check data type and order."));
  if(values.study!==undefined)guard(/^(ongoing|preliminary)$/.test(values.study),T("Unknown study type"));
+ if(mode==="settings")guard(+values.parts>=5&&+values.operators>=2&&+values.trials>=2&&values.parts*values.operators*values.trials<1048576,T("Require balanced crossed study, minimum 5 x 2 x 2."));
  if(mode==="workflow")guard(/^folder\|combine(\|clean)?\|preset(\|spc)?(\|capability)?(\|dashboard)?(\|pdf)?$/.test(values.steps)&&/^[\w -]{1,48}$/.test(values.preset),T("Unsupported workflow sequence or preset."));
  return values;
 }
@@ -42,12 +43,12 @@ function configure(q){
  }
  
  if(q.edit!==undefined){
-  var edit=dict();q.edit.split(/[\r\n]+/).forEach(function(line){
+  var edit=dict();q.edit.split(q.nativeForm?/[\r\n]+/:/ ; |[\r\n]+/).forEach(function(line){
    if(!line)return;var j=line.indexOf("="),k=line.slice(0,j);
    guard(j>0&&!(k in edit),T("Use one key=value per line."));edit[k]=line.slice(j+1);
   });
   // Only live form edits can inherit omitted options. Stored v2 presets stay strict.
-  var live=!q.saved&&/^(spc|capability|dashboard|pareto)$/.test(mode);
+  var live=!q.saved&&/^(spc|capability|dashboard|pareto|settings)$/.test(mode);
   if(live){
    guard(Object.keys(edit).length>0,T("Use one key=value per line."));
    Object.keys(edit).forEach(function(k){
@@ -57,7 +58,7 @@ function configure(q){
   config=validate(mode,live?copy(config,edit):edit,false);
  }
  // VBA-JSON expands each escaped LF to CRLF. Sending CRLF would add a second CR.
- return {mode:mode,options:config,edit:Object.keys(config).map(function(k){return k+"="+config[k];}).join("\n")};
+ return {mode:mode,options:config,edit:Object.keys(config).map(function(k){return k+"="+config[k];}).join(q.nativeForm?"\n":" ; \n")};
 }
 function workflow(files,saved){
  var wf=cfg,pr=readPreset(saved);guard(pr.mode==="inspect"&&pr.name===wf.preset,T("Choose a versioned inspection preset."));
@@ -101,8 +102,8 @@ function run(q){
  var info=sheet("Run Info","Parameter|Value");
  note("EngTools","1.0");note("Schema",2);note("Preset",q.name||"");note("Source",q.source||"");note("Time",new Date().toISOString());note("Command",mode);
  Object.keys(cfg).forEach(function(k){note(k,cfg[k]);});info.rows=info.rows.concat(notes);
- var preview=promptText+"\r\n"+notes.slice(0,10).map(function(v){return v.join(" = ");}).join("\r\n");
- return {preview:preview+"\r\n"+reports.map(function(p){return p.name+" ("+(p.rows.length-1)+")";}).join(", ")+"\r\n"+JSON.stringify(reports[0].rows.slice(0,4)),sheets:reports.map(function(p){return {name:p.name,count:p.rows.length,width:p.rows[0].length,charts:p.charts,file:p.file||"",fish:!!p.fish};})};
+ var preview=promptText+"\n"+notes.slice(0,10).map(function(v){return v.join(" = ");}).join("\n");
+ return {preview:preview+"\n"+reports.map(function(p){return p.name+" ("+(p.rows.length-1)+")";}).join(", ")+"\n"+JSON.stringify(reports[0].rows.slice(0,4)),sheets:reports.map(function(p){return {name:p.name,count:p.rows.length,width:p.rows[0].length,charts:p.charts,file:p.file||"",fish:!!p.fish};})};
 }
 function block(q){
  function atom(x){
@@ -124,7 +125,9 @@ function bridge(text){
    case "preset":return JSON.stringify(readPreset(q.text));
    case "config":return JSON.stringify(configure(q));
    case "block":return block(q);
-   case "csv":return JSON.stringify(encodeCSV(q.rows));
+   case "csv":
+    // Keep literal backslashes intact. Unicode escapes avoid VBA-JSON expanding LF to CRLF.
+    return JSON.stringify(encodeCSV(q.rows)).replace(/\\(\\|n)/g,function(m,c){return c==="n"?"\\u000a":m;});
    case "file":return JSON.stringify(readFileData(q));
    case "run":return JSON.stringify(run(q));
   }

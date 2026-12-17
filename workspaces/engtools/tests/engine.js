@@ -120,7 +120,7 @@ console.log('Independent attribute and Xbar limits passed');
  const [lengths,defects]=[[["Sequence","Measurement"],[1,100],[2,101],[3,99],[4,100],[5,102],[6,100],[7,99],[8,101],[9,100],[10,98],[11,101],[12,100],[13,99],[14,100],[15,101],[16,102],[17,99],[18,100],[19,101],[20,100],[21,98],[22,100],[23,101],[24,99],[25,100],[26,101],[27,100],[28,99],[29,100],[30,110]],[["Category","Count"],["Bavia",20],["Tray xuoc",42],["Bien dang",8],["Sai kich thuoc",18],["Nut",7],["Khac",5]]];
  for(const mode of ['capability','spc','dashboard','pareto']){
   const rowsIn=mode==='pareto'?defects:lengths;
-  const q={op:'config',mode,headers:rowsIn[0].map(x=>x.toLowerCase())};
+  const q={op:'config',nativeForm:true,mode,headers:rowsIn[0].map(x=>x.toLowerCase())};
   const form=JSON.parse(ctx.bridge(JSON.stringify(q)));
   assert(!form.edit.includes('\r')&&form.edit.includes('\n'));
   const box=form.edit.replace(/\n/g,'\r\n');

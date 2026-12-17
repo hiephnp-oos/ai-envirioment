@@ -1,6 +1,6 @@
 # Commands and data contracts
 
-The RunForm is shared by settings, mappings, preset review, preview and help. Changes are local to a run until saved. Settings saves defaults under _defaults. Save Preset and Run Preset use schema 2 JSON. Schema 1 is migrated in memory by inserting current defaults. Unsupported keys or versions fail validation. Use simple ASCII preset names. Only select a verified source. Keep the data rectangle separate from titles, notes and subtotals. Selecting inside one table selects its entire header and data body. Filters prompt for all or visible rows. Dates read from Excel are recognized by date formatting.
+Settings uses a dedicated 15-field form. Reset changes only the displayed values until Save settings is confirmed. RunForm handles mappings, preset review, preview and help. Changes are local to a run until saved. Settings saves defaults under _defaults. Save Preset and Run Preset use schema 2 JSON. Schema 1 is migrated in memory by inserting current defaults. Unsupported keys or versions fail validation. Use simple ASCII preset names. Only select a verified source. Keep the data rectangle separate from titles, notes and subtotals. Selecting inside one table selects its entire header and data body. Filters prompt for all or visible rows. Dates read from Excel are recognized by date formatting.
 
 ## Inspection and cleaning
 

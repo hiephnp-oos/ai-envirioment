@@ -1,5 +1,7 @@
 # EngTools 1.0 source
 
+[Hướng dẫn cài đặt và kiểm toán Settings](docs/AUDIT-VI.md) · [52 commands](docs/COMMAND-AUDIT.csv)
+
 EngTools builds an offline Excel add-in. Start with synthetic data. Windows Fix 2 passed a limited smoke test. Full Excel acceptance and the new icons are pending. Read [status](docs/STATUS.md) and [release notes](docs/RELEASE.md) before using the results for decisions.
 
 ## Windows PC without Python

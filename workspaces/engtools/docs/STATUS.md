@@ -1,6 +1,6 @@
 # Session recovery — EngTools v1.0
 
-Source implementation spans M0–M6. Windows Fix 2 built successfully. Next verify the icon edition in desktop Excel and review docs/PLAN-REVIEW.md. Earlier handoff notes below are historical.
+Source implementation spans M0–M6. Windows Fix 2 built successfully. The owner screenshot confirms seven menu icons. Current Settings build needs desktop verification. See docs/AUDIT-VI.md. Earlier handoff notes below are historical.
 
 | Stage | Source | Portable evidence | Excel owner evidence |
 |---|---|---|---|
@@ -43,3 +43,10 @@ Added 7 menu images and 52 command images. Verified 14 negative package cases on
 
 ## Analysis form fix
 Owner screenshot confirms the seven large icons and a pre-chart Missing preset fields failure. VBA-JSON decodes escaped LF as CRLF, so the former CRLF JSON content produced CR CR LF. Emit LF, tolerate incoming newline variants, infer Sequence and Pareto Count and merge short live edits for SPC, Capability, Dashboard and Pareto. Saved v2 schemas remain strict. tests/engine.js checks form round trips and chart definitions with 30 readings including an excursion at sample 30. Portable checks passed. Desktop form behavior and actual chart rendering remain PENDING.
+
+## Settings and tool audit
+- M0 and M6. SettingsForm, 15 inputs, reserved settings path and read-back verification. Windows builder now runs FormSmoke and AnalysisSmoke inside its owned Excel session. Pending owner evidence.
+- M1 and M2. Explicit editor initialization, guarded form parsing, CSV newline transport and visible worksheet resolution. Portable regressions passed.
+- M3 and M4. Separate rule hits from flagged points. Validate fishbone categories. Regression checks passed.
+- M5. Reran engineering cases and template structure tests. No changes to Excel formulas.
+- See docs/COMMAND-AUDIT.csv and tests/evidence.txt for boundaries. New source requires rebuilding with the bundled runtime. No earlier binary contains the new SettingsForm.

@@ -97,7 +97,14 @@ function readFileData(q){
   if(xf)xf[1].replace(/<xf\b([^>]*)>/g,function(_,attrs){var id=/numFmtId="(\d+)"/.exec(attrs),k=id?+id[1]:0;dateStyles.push(!!custom[k]||k>=14&&k<=22||k>=45&&k<=47);});
  }
  if(types.indexOf("sharedStrings")>=0)read("xl/sharedStrings.xml").replace(/<si>([\s\S]*?)<\/si>/g,function(_,s){strings.push(texts(s));});
- var xml=read("xl/worksheets/sheet1.xml");
+ // Worksheet order comes from workbook.xml. Refuse external or ambiguous targets.
+ function attr(tag,name){var m=new RegExp('(?:^|\\s)'+name+'="([^"]*)"').exec(tag);return m?m[1]:"";}
+ var sheets=wb.match(/<sheet\s[^>]*>/g)||[],first=sheets.filter(function(tag){return !attr(tag,"state")||attr(tag,"state")==="visible";})[0];
+ var rid=first&&attr(first,"r:id"),links=(rels.match(/<Relationship\s[^>]*>/g)||[]).filter(function(tag){return attr(tag,"Id")===rid;});
+ guard(rid&&links.length===1&&/\/worksheet$/.test(attr(links[0],"Type"))&&attr(links[0],"TargetMode")!=="External","worksheet relationship");
+ var target=attr(links[0],"Target").replace(/^\/xl\//,"");
+ guard(/^worksheets\/[a-zA-Z0-9_-]+\.xml$/.test(target),"worksheet target");
+ var xml=read("xl/"+target);
  guard(/<sheetData[ >]/.test(xml),"worksheet");
  xml.replace(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,function(_,attrs,body){
   if(!body)return;

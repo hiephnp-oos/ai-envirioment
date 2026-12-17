@@ -40,7 +40,8 @@ function model(points,kind){
   guard(spread.length,T("No usable ranges."));
   sigma=kind==="Xbar-S"?(sample.every(function(p){return p.n===n;})?stats(spread).m/c4(n):Math.sqrt(ss/df)/c4(df+1)):stats(spread).m/rangeD[w?2:n][0];
  }
- var history=[],disp=[],signals=0;
+ function wordsOfRule(v){return v?v.split(",").length:0;}
+ var history=[],disp=[],signals=0,flagged=0;
  function test(hist,v,mu,sd){hist.push(sd?(v-mu)/sd:v===mu?0:(v>mu?1:-1)*1e12);return nelson(hist,cfg.rules);}
  points.forEach(function(p){
   var denom=p.n,sd;
@@ -56,9 +57,9 @@ function model(points,kind){
   p.mid=mid;p.low=mid-3*sd;p.high=mid+3*sd;
   if(attr&&p.low<0){p.low=0;clipped=true;}
   p.rules=p.out?T("Excluded"):test(history,p.v,mid,sd);
-  if(!p.out&&(p.rules||p.dr))signals++;
+  if(!p.out&&(p.rules||p.dr)){flagged++;signals+=wordsOfRule(p.rules)+wordsOfRule(p.dr);}
  });
- return {sigma:sigma,signals:signals,pre:sample.length<(w?100:25),clipped:clipped};
+ return {sigma:sigma,flagged:flagged,signals:signals,pre:sample.length<(w?100:25),clipped:clipped};
 }
 function specValue(s){return empty(s)?null:required(s);}
 function capability(x,w,result,label,p,draw){
@@ -97,7 +98,7 @@ function control(a,mode,base,history){
  }
  guard(a.r.length,T("Empty study"));
  var pts=sheet("Control","Group|Stage|Point|n|Phase|Value|Center|LCL|UCL|Rules|Spread|Spread center|Spread LCL|Spread UCL|Spread rules|Status|Source row"),
- dash=sheet("Dashboard","Group|Stage|n|Mean|s|Ppk|Cpk|Signals|Status|Chart|Method"),
+ dash=sheet("Dashboard","Group|Stage|n|Mean|s|Ppk|Cpk|Signals|Status|Chart|Method|Flagged points"),
  cap=mode==="capability"||cfg.usl||cfg.lsl?sheet("Capability","Group|Verdict|Within|Overall|Cp|Cpk|Cpu|Cpl|Pp|Ppk|Ppu|Ppl|Cpm|AD|p|OOS fraction|Observed low ppm|Observed high ppm|Observed ppm|Within low ppm|Within high ppm|Within ppm|Overall low ppm|Overall high ppm|Overall ppm|Pp lower|Pp upper|Ppk lower|Ppk upper|Ppk lower one-sided"):null;
  var frozen=cfg.freeze==="yes"||base,models=[],chartCount=0,excluded=cfg.exclude?integer(cfg.exclude,1):0,found=false;
  if(excluded)guard(trim(cfg.cause),T("Document an assignable cause."));
@@ -145,7 +146,7 @@ function control(a,mode,base,history){
    if(pts.rows.length+1>first)breaks.push(pts.rows.length+2-first);
    points.forEach(function(p,i){pts.rows.push([run.key,segment.key,i+1,p.n,p.next?"II":"I",p.v,p.mid,p.low,p.high,p.rules,p.d,p.dc,p.dl,p.du,p.dr,m.pre?T("Preliminary"):status,p.id]);});
    var st=stats(x),v=cap&&!attr?capability(x,m.sigma,m,run.key+" "+segment.key,cap,draw&&mode!=="dashboard"):null;
-   dash.rows.push([run.key,segment.key,x.length,st.m,st.s,v?v.p.k:null,v?v.c.k:null,m.signals,status,draw?T("Included"):T("Omitted"),kind]);
+   dash.rows.push([run.key,segment.key,x.length,st.m,st.s,v?v.p.k:null,v?v.c.k:null,m.signals,status,draw?T("Included"):T("Omitted"),kind,m.flagged]);
   });
   if(draw){
    var end=pts.rows.length+1;

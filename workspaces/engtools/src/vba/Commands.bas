@@ -10,7 +10,7 @@ Public Sub ButtonLabel(ByVal ctl As Office.IRibbonControl, ByRef result As Varia
 End Sub
 Public Sub Enabled(ByVal ctl As Office.IRibbonControl, ByRef result As Variant)
     result = Not busy
-    If ctl.Id = "save" Then result = Not lastConfig Is Nothing
+    If ctl.Id = "save" Then result = Not busy And Not lastConfig Is Nothing
 End Sub
 Public Sub Click(ByVal ctl As Office.IRibbonControl)
     Dispatch ctl.Id
@@ -19,7 +19,7 @@ Private Function Dialog(ByVal heading As String, ByVal hint As String, ByVal con
     Dim f As New RunForm
     f.Caption = heading
     f.Hint.Caption = hint
-    f.OptionsBox.Text = content
+    PrepareEditor f, content
     f.OptionsBox.Locked = Not editable
     f.Confirm.Caption = Tr("Continue")
     f.Dismiss.Caption = Tr("Cancel")
@@ -30,15 +30,36 @@ Private Function Dialog(ByVal heading As String, ByVal hint As String, ByVal con
         Unload f
         Err.Raise 18
     End If
-    Dialog = f.OptionsBox.Text
+    Dialog = CStr(f.OptionsBox.Value)
     Unload f
 End Function
+Public Sub PrepareEditor(ByVal f As RunForm, ByVal content As String)
+    content = Replace(Replace(content, vbCrLf, vbLf), vbCr, vbLf)
+    With f.OptionsBox
+        .MultiLine = True
+        .EnterKeyBehavior = True
+        .WordWrap = False
+        .ScrollBars = 3
+        .Value = Replace(content, vbLf, vbCrLf)
+        .SelStart = 0
+        .SelLength = 0
+    End With
+End Sub
 Private Function Configure(ByRef action As String, ByVal saved As String, ByVal src As Range) As Dictionary
     Dim q As New Dictionary, config As Dictionary, hint As String, path As String, c As Long
     q.Add "op", "config"
     q.Add "mode", action
+    q.Add "nativeForm", True
     path = PresetPath("_defaults")
-    If FS.FileExists(path) Then q.Add "settings", ReadText(path)
+    If FS.FileExists(path) Then
+        Dim defaultsText As String, stored As Dictionary
+        defaultsText = ReadText(path)
+        On Error GoTo badDefaults
+        Set stored = ValidPreset(defaultsText)
+        Require stored("mode") = "settings", Tr("Invalid settings")
+        On Error GoTo 0
+        q.Add "settings", defaultsText
+    End If
     If Len(saved) Then q.Add "saved", saved
     Dim headers As New Collection
     If Not src Is Nothing Then
@@ -50,7 +71,20 @@ Private Function Configure(ByRef action As String, ByVal saved As String, ByVal 
     End If
     Set config = Answer(q)
     action = config("mode")
-    hint = Tr("Map exact headers. Separate lists with |. Use yes or no. See Help for methods. ")
+    If action = "settings" Then
+        Dim panel As New SettingsForm
+        panel.Populate config("options")
+        panel.Show vbModal
+        If Not panel.Accepted Then
+            Unload panel
+            Err.Raise 18
+        End If
+        q.Add "edit", panel.EditText()
+        Unload panel
+        Set Configure = Answer(q)
+        Exit Function
+    End If
+    hint = Tr("Use one key=value per line. Separate lists with |.") & " "
     If Not src Is Nothing Then
         For c = 1 To Application.Min(12, src.Columns.Count)
             hint = hint & src.Cells(1, c).Text & " | "
@@ -58,11 +92,14 @@ Private Function Configure(ByRef action As String, ByVal saved As String, ByVal 
     End If
     q.Add "edit", Dialog(Tr(action), hint, config("edit"), action <> "update")
     Set Configure = Answer(q)
+    Exit Function
+badDefaults:
+    Err.Raise vbObjectError + 710, "EngTools", Tr("Settings are invalid. Back up and move this file before retrying: ") & path
 End Function
 Private Function ChoosePreset() As String
     Dim f As Object, list As String
     For Each f In FS.GetFolder(Home("Presets")).Files
-        If f.Name Like "P_*.json" Then list = list & Mid$(f.Name, 3, Len(f.Name) - 7) & vbCrLf
+        If f.Name Like "P_*.json" And LCase$(f.Name) <> "p__defaults.json" Then list = list & Mid$(f.Name, 3, Len(f.Name) - 7) & vbCrLf
     Next
     ChoosePreset = InputBox(Tr("Enter a preset name") & vbCrLf & Left$(list, 800))
     If Not Len(ChoosePreset) Then Err.Raise 18
@@ -107,7 +144,7 @@ Private Sub Dispatch(ByVal action As String)
         GoTo cleanup
     Case "save"
         label = InputBox(Tr("Enter a preset name"))
-        If label = "_defaults" Then Err.Raise 5
+        Require LCase$(label) <> "_defaults", Tr("Use a different preset name.")
         If Len(label) Then SaveConfig label, lastConfig
         GoTo cleanup
     Case "newrun"
@@ -118,8 +155,10 @@ Private Sub Dispatch(ByVal action As String)
         End Select
     Case "preset"
         label = ChoosePreset()
+        Require LCase$(label) <> "_defaults", Tr("Use a different preset name.")
         saved = ReadText(PresetPath(label))
         action = ValidPreset(saved)("mode")
+        Require action <> "settings", Tr("Invalid preset schema")
     End Select
     Select Case action
     Case "design", "workflow", "settings", "combine", "combineOpen"

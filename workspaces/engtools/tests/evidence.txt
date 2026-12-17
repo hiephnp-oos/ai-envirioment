@@ -1,9 +1,23 @@
 Regeneration matched byte for byte
+Stage reporting, sanitization and interruption checks passed
+VBA string bridge static regression check passed
+52 command IDs resolved to VBA routes, templates or engine configuration
+All seven menus and 52 commands mapped to icons
 VBA inventory, dependency hashes, form, callback, label and 20 XLSX structure checks passed
 47 fixture hashes passed
+Four icon rejection checks passed
 OPC positive and 10 negative inspections passed synthetic only
+PASS Settings survives loss of every line break
+PASS Partial settings, round trip and strict stored presets
+PASS All 25 legacy editors preserve boundaries
+PASS Fishbone rejects unknown 6M
+PASS Shift reports individual rule hits and flagged points
+PASS First sheet resolved through workbook relationships
+PASS CSV exported over VBA-JSON has exactly one CRLF per record
+PASS Compare, combineOpen and clean run on synthetic inputs
 M1/M2 data cases including 50k rows passed
 M3 limits, distributions, estimates and signals passed
 M4-M6 study, manufacturing, workflow and schema cases passed
 Simulation of production JS engine 200 200 of 200
 Independent attribute and Xbar limits passed
+Analysis form round trips and chart specifications passed

@@ -1,3 +1,5 @@
+> Historical baseline before the Settings audit. See [current findings](AUDIT-VI.md) for updated behavior.
+
 # EngTools v1.0 · Đối chiếu kế hoạch M0–M6
 
 **Kết luận** — Có thể thử bản Ribbon mới trên dữ liệu mẫu. Chưa đủ bằng chứng nghiệm thu toàn bộ v1.0. Ma trận MATRIX.csv có 51 yêu cầu và 15 tình huống. Các dòng nghiệm thu Excel vẫn PENDING. Log Fix 2 chỉ xác nhận phạm vi kiểm tra nhanh.

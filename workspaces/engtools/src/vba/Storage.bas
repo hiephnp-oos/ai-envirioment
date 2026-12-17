@@ -92,6 +92,8 @@ Public Sub SaveConfig(ByVal label As String, ByVal config As Dictionary)
     WriteText tmp, s
     Require ReadText(tmp) = s, Tr("Preset verification failed")
     Require MoveFileExW(StrPtr(tmp), StrPtr(path), flags Or 8) <> 0, Tr("Preset save failed")
+    Require ReadText(path) = s, Tr("Preset verification failed")
+    If label = "_defaults" Then MsgBox Tr("Settings saved"), vbInformation, Tr("EngTools")
 End Sub
 Public Function PickFolder() As String
     With Application.FileDialog(msoFileDialogFolderPicker)

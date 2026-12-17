@@ -55,7 +55,7 @@ def create(app,path):
         for typ,name,x,y,w,h in spec['controls']:
             c=designer.Controls.Add('Forms.'+typ+'.1',name,True)
             c.Left=x;c.Top=y;c.Width=w;c.Height=h;c.Font.Name='Segoe UI'
-            if typ=='TextBox':c.MultiLine=True;c.EnterKeyBehavior=True;c.ScrollBars=3;c.WordWrap=False
+            if name=='OptionsBox':c.MultiLine=True;c.EnterKeyBehavior=True;c.ScrollBars=3;c.WordWrap=False
         install_code(form,p.with_suffix('.vba'))
     strings=json.loads((ROOT/'src/i18n/strings.json').read_text('utf8'))
     for name,rows in [('_Strings',[(k,*[v[t] for t in ('en','vi','zh-Hans')]) for k,v in strings.items()]),('_Assets',[(k,s[i:i+12000]) for k,s in payloads() for i in range(0,len(s),12000)])]:
@@ -115,6 +115,12 @@ def smoke_visible(app,path):
             status('Checking VBA and engine, decimal mark '+d)
             answer=app.Run("'"+book.Name+"'!EngineSmoke")
             need(answer=='OK','VBA / Chakra smoke '+d+' '+str(answer))
+            status("Checking Settings fields and RunForm text round trip")
+            answer=app.Run("'"+book.Name+"'!FormSmoke")
+            need(answer=='OK','Settings / form smoke '+d+' '+str(answer))
+            status("Checking native I-MR and dashboard charts")
+            answer=app.Run("'"+book.Name+"'!AnalysisSmoke")
+            need(answer=='OK','Analysis charts '+d+' '+str(answer))
             status("Engine smoke passed, creating sample Excel report")
             inspection(app,book,path.parent/('dot.xlsx' if d=='.' else 'comma.xlsx'))
     finally:
