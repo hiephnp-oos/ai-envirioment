@@ -1,3 +1,5 @@
+> Phiên bản trước. Xem [hướng dẫn mới nhất](QUICK-VI.md) cho SPC và Sample Data.
+
 # EngTools v1.0 · Kiểm toán bản Settings
 
 ## Cách dùng trên máy chưa cài Python

@@ -27,6 +27,7 @@
   <button id="design" image="ico_design" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
   <button id="gage" image="ico_gage" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
   <button id="pareto" image="ico_pareto" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="samples" image="ico_samples" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
 </menu>
 <menu id="menuQuality" image="ico_menuQuality" getLabel="ButtonLabel" size="large">
   <button id="T17" image="ico_T17" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>

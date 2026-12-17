@@ -26,7 +26,11 @@ Public Sub Setup(ByVal req As Dictionary, ByVal config As Dictionary, ByVal src 
     If Not src Is Nothing Then
         TitleText.Caption = Tr(modeName) & "     /     " & src.Parent.Name & "   " & src.Address(False, False)
         For c = 1 To src.Columns.Count
-            columnNames.Add CStr(src.Cells(1, c).Value2)
+            If VarType(src.Cells(1, c).Value2) = vbString Then
+                columnNames.Add CStr(src.Cells(1, c).Value2)
+            Else
+                columnNames.Add Tr("Measurement")
+            End If
         Next
     End If
     GoBack.Caption = Tr("Back")
@@ -36,7 +40,7 @@ Public Sub Setup(ByVal req As Dictionary, ByVal config As Dictionary, ByVal src 
     Confirm.Default = True
     Confirm.Caption = Tr("Continue")
     If modeName = "pareto" Then Confirm.Caption = Tr("Create chart")
-    If modeName = "spc" Or modeName = "capability" Or modeName = "dashboard" Then Confirm.Caption = Tr("Review")
+    If modeName = "spc" Or modeName = "capability" Or modeName = "dashboard" Then Confirm.Caption = Tr("Create chart")
     RenderPage
 End Sub
 Private Function Choices(ByVal k As String) As String
@@ -154,6 +158,9 @@ End Function
 Private Sub Confirm_Click()
     On Error GoTo failed
     Set Result = Resolve()
+    If modeName = "capability" Then
+        Require Len(opts("lsl")) + Len(opts("usl")) > 0, Tr("Enter one or both specification limits in the same unit as the readings.")
+    End If
     Accepted = True
     Me.Hide
     Exit Sub

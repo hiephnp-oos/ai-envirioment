@@ -21,7 +21,7 @@ function chartPages(mode){
   p.charts.forEach(function(spec,i){
    var info=spec.extra;
    if(info.source)return; // KPI dashboard owns its own small charts
-   pages.push({name:p.name,number:i+1,kind:spec.type,summary:info.summary||""});
+   pages.push({panel:info.panel||{},diagnostic:mode==="capability"&&spec.type!=="fit",name:p.name,number:i+1,kind:spec.type,summary:info.summary||""});
   });
  });
  if(mode==="capability"){

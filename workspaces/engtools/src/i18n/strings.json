@@ -1410,7 +1410,7 @@
     "zh-Hans": ""
   },
   "guide": {
-    "en": "Select headers and records. Choose New Run, map the measurement, declare the unit, then review exceptions. Save Preset after preview. Use | for key lists. For SPC select the data type, then choose a column under Order by or explicitly select Worksheet order. Use More options for additional fields. Charts open on the first sheet. Use a period for settings thresholds. Use separate lots and suppliers. Read README.md for file layouts and acceptance tests.",
+    "en": "Choose Sample Data for a practice sheet. SPC / Xbar-R creates linked charts next to the selected sheet. For attribute charts, staged studies or frozen limits use Advanced SPC. Hold Shift to choose columns manually. Include constant LSL and USL columns for automatic Capability.",
     "vi": "",
     "zh-Hans": ""
   },
@@ -1510,7 +1510,7 @@
     "zh-Hans": ""
   },
   "spc": {
-    "en": "SPC Wizard",
+    "en": "SPC / Xbar-R",
     "vi": "",
     "zh-Hans": ""
   },
@@ -3751,6 +3751,296 @@
   },
   "Recommended chart": {
     "en": "Recommended chart",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Diagnostics": {
+    "en": "Diagnostics",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unspecified": {
+    "en": "Unspecified",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Multiple specification values in ": {
+    "en": "Multiple specification values in ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "At least two readings are required.": {
+    "en": "At least two readings are required.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select numeric readings without blanks.": {
+    "en": "Select numeric readings without blanks.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Distribution": {
+    "en": "Distribution",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered|Reference": {
+    "en": "Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered|Reference",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group|Left|Right|Count|Center|Overall|Within": {
+    "en": "Group|Left|Right|Count|Center|Overall|Within",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Cpk": {
+    "en": "Cpk",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Ppk": {
+    "en": "Ppk",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Cp": {
+    "en": "Cp",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Pp": {
+    "en": "Pp",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Study details": {
+    "en": "Study details",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Sample size": {
+    "en": "Sample size",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Mean": {
+    "en": "Mean",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Within SD": {
+    "en": "Within SD",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Overall SD": {
+    "en": "Overall SD",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "LSL": {
+    "en": "LSL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "USL": {
+    "en": "USL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Out of spec": {
+    "en": "Out of spec",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Outside plot": {
+    "en": "Outside plot",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use a writable workbook with unprotected structure.": {
+    "en": "Use a writable workbook with unprotected structure.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Random seed": {
+    "en": "Random seed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select one rectangle with readings.": {
+    "en": "Select one rectangle with readings.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Live SPC": {
+    "en": "Live SPC",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check the subgroup size and row count.": {
+    "en": "Check the subgroup size and row count.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "The number of readings must be divisible by the subgroup size.": {
+    "en": "The number of readings must be divisible by the subgroup size.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "The selection contains hidden rows. Include all rows?": {
+    "en": "The selection contains hidden rows. Include all rows?",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Copied readings   /   Edit values below": {
+    "en": "Copied readings   /   Edit values below",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Only the first n columns are used. One row per group.": {
+    "en": "Only the first n columns are used. One row per group.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "First n readings": {
+    "en": "First n readings",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Sigma multiplier": {
+    "en": "Sigma multiplier",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Center": {
+    "en": "Center",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Mean range": {
+    "en": "Mean range",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "R1 beyond limits   /   R2 nine on one side   /   Edit green cells to recalculate": {
+    "en": "R1 beyond limits   /   R2 nine on one side   /   Edit green cells to recalculate",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Xbar": {
+    "en": "Xbar",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Rule X": {
+    "en": "Rule X",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Rule R": {
+    "en": "Rule R",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_": {
+    "en": "opt_",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "samples": {
+    "en": "Sample Data",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose a study. A new sheet will be added next to your current sheet.": {
+    "en": "Choose a study. A new sheet will be added next to your current sheet.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Create sample": {
+    "en": "Create sample",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use an integer seed from 1 to 2147483646.": {
+    "en": "Use an integer seed from 1 to 2147483646.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select readings. Each row can be a subgroup, or split one column into consecutive groups.": {
+    "en": "Select readings. Each row can be a subgroup, or split one column into consecutive groups.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select": {
+    "en": "Select",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "First row contains headers": {
+    "en": "First row contains headers",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Readings per group": {
+    "en": "Readings per group",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Each row is a subgroup": {
+    "en": "Each row is a subgroup",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Each row except the first column": {
+    "en": "Each row except the first column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Advanced SPC": {
+    "en": "Advanced SPC",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Xbar-R by row": {
+    "en": "Xbar-R by row",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose the measurement column.": {
+    "en": "Choose the measurement column.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Xbar-R / 30 x 5": {
+    "en": "Xbar-R / 30 x 5",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "I-MR / 100": {
+    "en": "I-MR / 100",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Gage R&R / 10 x 3 x 3": {
+    "en": "Gage R&R / 10 x 3 x 3",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Capability / 125": {
+    "en": "Capability / 125",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Pareto / 6": {
+    "en": "Pareto / 6",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "OEE / 20": {
+    "en": "OEE / 20",
     "vi": "",
     "zh-Hans": ""
   }

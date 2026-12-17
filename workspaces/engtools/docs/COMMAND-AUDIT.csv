@@ -15,13 +15,14 @@ Data,Range to PDF,rangePdf,VBA route only,PENDING
 Data,Range to CSV,rangeCsv,Route and CSV encoder,PENDING
 Data,Export PDF,pdf,VBA route only,PENDING
 Data,Export CSV,csv,Route and CSV encoder,PENDING
-Analysis,SPC Wizard,spc,Route and configuration round trip,PENDING
+Analysis,SPC / Xbar-R,spc,"Linked sheet formulas, subgroup bounds and advanced engine",PENDING
 Analysis,Update Chart,update,Route and configuration round trip,PENDING
 Analysis,Capability,capability,Route and configuration round trip,PENDING
 Analysis,Dashboard,dashboard,Route and configuration round trip,PENDING
 Analysis,MSA Design,design,Route and configuration round trip,PENDING
 Analysis,MSA ANOVA,gage,Route and configuration round trip,PENDING
 Analysis,Pareto,pareto,Route and configuration round trip,PENDING
+Analysis,Sample Data,samples,Six seeded data generators and downstream checks,PENDING
 Quality,5 Why,T17,Route and template structure,PENDING
 Quality,Fishbone,T18,Route and template structure,PENDING
 Quality,Redraw Fishbone,fish,Route and configuration round trip,PENDING

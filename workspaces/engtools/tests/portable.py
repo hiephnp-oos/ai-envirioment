@@ -106,19 +106,19 @@ def static():
         if elem.get('id'):assert elem.get('id') in labels
     menus=tree.findall('.//{*}menu')
     buttons=tree.findall('.//{*}button')
-    assert len(menus)==7 and len(buttons)==52
+    assert len(menus)==7 and len(buttons)==53
     assert {node.get('image') for node in menus+buttons}=={'ico_'+p.stem for p in Path('src/ribbon/icons').glob('*.png')}
     assert all(m.get('size')=='large' for m in menus)
     ids={b.get("id") for b in buttons}
     template_ids={'T%02d'%i for i in range(1,21)}
-    direct={'newrun','save','preset','help','rangePdf','rangeCsv','pdf','csv'}
+    direct={'samples','newrun','save','preset','help','rangePdf','rangeCsv','pdf','csv'}
     cmd=Path("src/vba/Commands.bas").read_text()
     assert all('"'+k+'"' in cmd for k in direct) and 'Like "T##"' in cmd
     assert {p.stem for p in Path("templates").glob("*.xlsx")}==template_ids
     modes=json.loads(subprocess.check_output(['node','-e',"""const fs=require('fs'),vm=require('vm'),ctx=vm.createContext({});vm.runInContext(fs.readFileSync('src/engine/app.js','utf8'),ctx);console.log(JSON.stringify(Object.keys(ctx.schema)))"""]))
-    assert ids==template_ids|direct|(set(modes)-{'inspect'}) and len(ids)==52
-    print('52 command IDs resolved to VBA routes, templates or engine configuration')
-    print('All seven menus and 52 commands mapped to icons')
+    assert ids==template_ids|direct|(set(modes)-{'inspect'}) and len(ids)==53
+    print('53 command IDs resolved to VBA routes, templates or engine configuration')
+    print('All seven menus and 53 commands mapped to icons')
     engine,*assets=list(payloads());assert len(assets)==20
     for key in re.findall(r'\b(?:Tr|T|rowLabels|note|sheet)\("([^"]+)"',s+engine[1]):
         assert key in labels,key

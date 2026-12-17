@@ -63,6 +63,12 @@ Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Lo
         Exit Sub
     End If
     If kind = "scatter" Then
+        If seq = 2 Then
+            s.ChartType = xlXYScatterLinesNoMarkers
+            s.Format.Line.ForeColor.RGB = RGB(0, 130, 113)
+            s.Format.Line.Weight = 1.5
+            Exit Sub
+        End If
         s.MarkerStyle = xlMarkerStyleCircle
         s.MarkerSize = 5
         s.MarkerBackgroundColor = ink
@@ -73,6 +79,7 @@ Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Lo
         ink = RGB(193, 57, 48)
         If (kind = "control" And seq = 2) Or s.Name = Tr("Target") Then ink = RGB(0, 130, 113)
     End If
+    If kind = "fit" And seq = 3 Then ink = RGB(208, 109, 29)
     With s.Format.Line
         .Visible = msoTrue
         .ForeColor.RGB = ink
@@ -103,7 +110,7 @@ Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Lo
         s.Name = keyText
     End If
 End Sub
-Private Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
+Public Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
     With ch.ChartArea
         .Format.Fill.Solid
         .Format.Fill.ForeColor.RGB = vbWhite
@@ -125,6 +132,7 @@ Private Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
         .MajorGridlines.Format.Line.Weight = 0.65
         .TickLabels.Font.Color = RGB(61, 81, 102)
         .Format.Line.Visible = msoFalse
+        .TickLabelPosition = xlTickLabelPositionLow
         If kind = "pareto" Or kind = "bar" Or kind = "fit" Then .MinimumScale = 0
     End With
     With ch.Axes(xlCategory, xlPrimary)
@@ -186,6 +194,7 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
             ch.Axes(xlValue, xlSecondary).TickLabels.NumberFormat = "0%"
         ElseIf kind = "fit" Then
             s.ChartType = xlLine
+            If n >= 3 Then s.Smooth = True
         End If
         If seq > 1 Then StyleSeries s, kind, seq, src.Cells(first, k).Resize(n, 1)
     Next
@@ -194,6 +203,27 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
     ch.ChartTitle.Text = Left$(CStr(spec("title")), 200)
     ch.HasLegend = (seq > 1)
     StyleChart ch, kind, n
+    If kind = "line" Or kind = "control" Or kind = "scatter" Then
+        Dim lo As Double, hi As Double, margin As Double, yRange As Range
+        For Each k In spec("y")
+            Set yRange = src.Cells(first, k).Resize(n, 1)
+            If Application.Count(yRange) > 0 Then
+                If margin = 0 Then
+                    lo = Application.Min(yRange)
+                    hi = Application.Max(yRange)
+                    margin = 1
+                Else
+                    lo = Application.Min(lo, Application.Min(yRange))
+                    hi = Application.Max(hi, Application.Max(yRange))
+                End If
+            End If
+        Next
+        If hi > lo Then
+            margin = (hi - lo) * 0.12
+            ch.Axes(xlValue).MaximumScale = hi + margin
+            ch.Axes(xlValue).MinimumScale = lo - margin
+        End If
+    End If
     If kind = "control" Then
         Set s = ch.SeriesCollection(1)
         For j = 1 To n
@@ -222,7 +252,7 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
         For Each lim In extra("limits")
             j = j + 1
             If Not IsNull(lim) And high > low Then
-                Vertical ch, (lim - low) / (high - low), Choose(j, "LSL", "USL", Tr("Target")) & " " & CStr(lim)
+                If lim >= low And lim <= high Then Vertical ch, (lim - low) / (high - low), Choose(j, "LSL", "USL", Tr("Target")) & " " & CStr(lim)
             End If
         Next
     End If
@@ -237,7 +267,8 @@ Private Sub Vertical(ByVal ch As Chart, ByVal ratio As Double, ByVal caption As 
         y = .InsideTop
         Set obj = ch.Shapes.AddLine(x, y, x, y + .InsideHeight)
     End With
-    obj.Line.ForeColor.RGB = vbRed
+    obj.Line.ForeColor.RGB = RGB(184, 70, 53)
+    obj.Line.DashStyle = msoLineDash
     Set obj = ch.Shapes.AddTextbox(msoTextOrientationHorizontal, Application.Min(x, ch.ChartArea.Width - 88), y, 80, 16)
     obj.TextFrame.Characters.Text = caption
 End Sub
@@ -258,8 +289,50 @@ Private Sub DrawFish(ByVal ws As Worksheet, ByVal n As Long)
         i = i + 1
     Next
 End Sub
+Private Sub ReportCell(ByVal dest As Range, ByVal label As String, ByVal fg As Long, ByVal bg As Long, ByVal fontSize As Long, ByVal strong As Boolean)
+    With dest
+        .Merge
+        .NumberFormat = "@"
+        .Cells(1, 1).Value2 = label
+        .Interior.Color = bg
+        .Font.Color = fg
+        .Font.Size = fontSize
+        .Font.Bold = strong
+        .VerticalAlignment = xlCenter
+        .HorizontalAlignment = xlLeft
+        .IndentLevel = 1
+    End With
+End Sub
+Private Sub CapabilityCard(ByVal host As Worksheet, ByVal topRow As Long, ByVal info As Dictionary)
+    Dim i As Long, col As Long, tint As Long, ink As Long, colorText As Long
+    Dim metrics As Variant, fields As Variant, headings As Variant, r As Long, msg As String
+    metrics = Array("cpk", "ppk", "cp", "pp")
+    fields = Array("count", "average", "within", "overall", "low", "target", "high", "miss")
+    headings = Array("Sample size", "Mean", "Within SD", "Overall SD", "LSL", "Target", "USL", "Out of spec")
+    ink = RGB(19, 51, 79)
+    host.Cells(topRow, 1).Resize(27, 1).RowHeight = 15
+    host.Cells(topRow, 1).RowHeight = 28
+    ReportCell host.Cells(topRow, 1).Resize(1, 12), Tr("Capability") & "    /    " & info("tag"), vbWhite, ink, 13, True
+    For i = 0 To 3
+        col = 1 + 3 * i
+        tint = IIf(i = 0, RGB(221, 244, 240), RGB(241, 246, 250))
+        colorText = IIf(i = 0, RGB(0, 100, 92), ink)
+        ReportCell host.Cells(topRow + 1, col).Resize(1, 3), Tr(Choose(i + 1, "Cpk", "Ppk", "Cp", "Pp")), colorText, tint, 10, True
+        ReportCell host.Cells(topRow + 2, col).Resize(2, 3), CStr(info(metrics(i))), colorText, tint, 19, True
+    Next
+    ReportCell host.Cells(topRow + 5, 9).Resize(2, 4), Tr("Study details"), vbWhite, ink, 11, True
+    For i = 0 To 7
+        r = topRow + 7 + i * 2
+        tint = IIf(i Mod 2 = 0, RGB(239, 245, 249), RGB(249, 251, 253))
+        ReportCell host.Cells(r, 9).Resize(2, 2), Tr(CStr(headings(i))), ink, tint, 10, False
+        ReportCell host.Cells(r, 11).Resize(2, 2), CStr(info(fields(i))), ink, tint, 10, True
+    Next
+    msg = CStr(info("verdict"))
+    If Len(info("offScale")) Then msg = msg & "     /     " & Tr("Outside plot") & "   " & info("offScale")
+    ReportCell host.Cells(topRow + 24, 1).Resize(2, 12), msg, RGB(81, 64, 32), RGB(255, 246, 222), 10, True
+End Sub
 Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
-    Dim gallery As Worksheet, dataSheet As Worksheet, page As Variant, spec As Dictionary
+    Dim front As Worksheet, details As Worksheet, gallery As Worksheet, dataSheet As Worksheet, page As Variant, spec As Dictionary
     Dim panel As Dictionary, caption As String, band As Range, rowNo As Long, height As Long
     If result("pages").Count = 0 Then Exit Sub
     Set gallery = book.Worksheets.Add(Before:=book.Worksheets(1))
@@ -269,8 +342,18 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
     gallery.Columns("A:L").Font.Name = "Segoe UI"
     gallery.Activate
     book.Windows(1).DisplayGridlines = False
+    Set front = gallery
     rowNo = 1
     For Each page In result("pages")
+        If page("diagnostic") And details Is Nothing Then
+            Set details = book.Worksheets.Add(After:=front)
+            details.Name = Tr("Diagnostics")
+            details.Columns("A:L").ColumnWidth = 11
+            details.Columns("A:L").Font.Name = "Segoe UI"
+            book.Windows(1).DisplayGridlines = False
+            Set gallery = details
+            rowNo = 1
+        End If
         Set dataSheet = book.Worksheets(page("name"))
         Set panel = Nothing
         For Each spec In result("sheets")
@@ -280,6 +363,12 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
             End If
         Next
         Set spec = panel("charts")(page("number"))
+        If page("kind") = "fit" Then
+            CapabilityCard gallery, rowNo, page("panel")
+            DrawChart dataSheet, spec, panel("width"), gallery, gallery.Cells(rowNo + 5, 1).Top, gallery.Cells(rowNo, 1).Resize(1, 8).Width - 8, 270
+            rowNo = rowNo + 27
+            GoTo nextPage
+        End If
         caption = CStr(page("summary"))
         If Len(caption) = 0 Then caption = dataSheet.Name
         Set band = gallery.Cells(rowNo, 1).Resize(1, 12)
@@ -296,7 +385,13 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
         gallery.Cells(rowNo + 1, 1).Resize(height, 1).RowHeight = 15
         DrawChart dataSheet, spec, panel("width"), gallery, band.Top + band.Height, band.Width, height * 15
         rowNo = rowNo + height + 2
+nextPage:
     Next
+    If Not details Is Nothing Then
+        Set gallery = front
+        rowNo = gallery.Cells(gallery.Rows.Count, 1).End(xlUp).Row + 2
+        front.Activate
+    End If
     ' Page setup can require a printer driver. Chart generation does not.
     On Error Resume Next
     With gallery.PageSetup

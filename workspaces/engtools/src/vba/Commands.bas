@@ -1,4 +1,5 @@
 Option Explicit
+Private Declare PtrSafe Function GetKeyState Lib "user32" (ByVal keyCode As Long) As Integer
 Private lastConfig As Dictionary
 Private busy As Boolean
 Private ribbonUI As Office.IRibbonUI
@@ -45,7 +46,7 @@ Public Sub PrepareEditor(ByVal f As RunForm, ByVal content As String)
         .SelLength = 0
     End With
 End Sub
-Private Function Configure(ByRef action As String, ByVal saved As String, ByVal src As Range) As Dictionary
+Private Function Configure(ByRef action As String, ByVal saved As String, ByVal src As Range, ByVal chartData As Dictionary, ByVal manual As Boolean) As Dictionary
     Dim q As New Dictionary, config As Dictionary, hint As String, path As String, c As Long
     q.Add "op", "config"
     q.Add "mode", action
@@ -62,7 +63,11 @@ Private Function Configure(ByRef action As String, ByVal saved As String, ByVal 
     End If
     If Len(saved) Then q.Add "saved", saved
     Dim headers As New Collection
-    If Not src Is Nothing Then
+    If Not chartData Is Nothing Then
+        q.Add "headers", chartData("keys")
+        q.Add "selection", chartData
+        q.Add "manual", manual
+    ElseIf Not src Is Nothing Then
         For c = 1 To src.Columns.Count
             Require VarType(src.Cells(1, c).Value2) = vbString, Tr("Headers must be text.")
             headers.Add HeaderKey(src.Cells(1, c).Value2)
@@ -70,7 +75,12 @@ Private Function Configure(ByRef action As String, ByVal saved As String, ByVal 
         q.Add "headers", headers
     End If
     Set config = Answer(q)
+    If q.Exists("selection") Then q.Remove "selection"
     action = config("mode")
+    If config("direct") Then
+        Set Configure = config
+        Exit Function
+    End If
     If action = "settings" Then
         Dim panel As New SettingsForm
         panel.Populate config("options")
@@ -115,7 +125,9 @@ Private Sub Dispatch(ByVal action As String)
     Dim saved As String, label As String, text As String, folder As String, measure As String, desc As String
     Dim code As Long, origin As String, oldScreen As Boolean, oldEvents As Boolean, oldCancel As Long, acquired As Boolean
     Dim visible As Boolean, flag As Variant, item As Variant, info As String, srcName As String, logPath As String
+    Dim chartData As Dictionary, manual As Boolean
     If busy Then Exit Sub
+    manual = GetKeyState(vbKeyShift) < 0
     busy = True
     On Error GoTo failed
     RunID = Format$(Now, "yyyymmddhhnnss") & "-" & CStr(CLng(Timer * 100))
@@ -136,6 +148,28 @@ Private Sub Dispatch(ByVal action As String)
     End If
     StartEngine
     Select Case action
+    Case "samples"
+        Require Not sourceBook Is Nothing, Tr("Open a source workbook.")
+        Require TypeName(Application.ActiveSheet) = "Worksheet", Tr("Choose a data workbook.")
+        Dim samplePanel As New SampleForm, sampleCode As String, seedValue As Long, sampleAnchor As Worksheet
+        Set sampleAnchor = Application.ActiveSheet
+        samplePanel.Show vbModal
+        If Not samplePanel.Accepted Then
+            Unload samplePanel
+            Err.Raise 18
+        End If
+        sampleCode = samplePanel.Kind
+        seedValue = samplePanel.Seed
+        Unload samplePanel
+        MakeSample sampleAnchor, sampleCode, seedValue
+        GoTo cleanup
+    Case "spc"
+        Require Not sourceBook Is Nothing, Tr("Open a source workbook.")
+        If Not manual Then
+            If LiveDialog(src) Then GoTo cleanup
+            manual = True
+            Set sourceBook = src.Parent.Parent
+        End If
     Case "rangePdf", "rangeCsv"
         Require Not src Is Nothing, Tr("Select a table with headers first.")
         Require src.Areas.Count = 1, Tr("Select a single rectangular range.")
@@ -183,16 +217,6 @@ Private Sub Dispatch(ByVal action As String)
         Set history = oldBook.Worksheets(Tr("History")).Range("A1").Resize(CLng(frozen.Range("C2").Value2) + 1, src.Columns.Count)
         firstRow = CLng(frozen.Range("D2").Value2)
     End If
-    Set config = Configure(action, saved, src)
-    Set options = config("options")
-    If action = "settings" Then
-        SaveConfig "_defaults", config
-        GoTo cleanup
-    End If
-    q.Add "op", "run"
-    q.Add "mode", action
-    q.Add "name", label
-    q.Add "options", options
     If Not src Is Nothing Then
         srcName = sourceBook.Name & " / " & src.Parent.Name & "!" & src.Address
         flag = src.EntireRow.Hidden
@@ -203,8 +227,29 @@ Private Sub Dispatch(ByVal action As String)
             End Select
         End If
         srcName = srcName & IIf(visible, Tr(" visible only"), Tr(" all rows"))
-        If options.Exists("measure") Then measure = options("measure")
-        q.Add "a", Capture(src, visible, measure)
+        If Len(saved) = 0 Then
+            Select Case action
+            Case "spc", "dashboard", "capability", "pareto", "gage"
+                Set chartData = ChartSelection(src, visible, action)
+            End Select
+        End If
+    End If
+    Set config = Configure(action, saved, src, chartData, manual)
+    Set options = config("options")
+    If action = "settings" Then
+        SaveConfig "_defaults", config
+        GoTo cleanup
+    End If
+    q.Add "op", "run"
+    q.Add "mode", action
+    q.Add "name", label
+    q.Add "options", options
+    If Not src Is Nothing Then
+        If chartData Is Nothing Then
+            If options.Exists("measure") Then measure = options("measure")
+            Set chartData = Capture(src, visible, measure)
+        End If
+        q.Add "a", chartData
         q.Add "source", srcName
     End If
     Select Case action
@@ -248,9 +293,9 @@ Private Sub Dispatch(ByVal action As String)
     Set result = Answer(q)
     If action <> "update" Then Set lastConfig = config
     Select Case action
-    Case "pareto", "design", "gage", "fish", "oee", "tolerance", "convert", "spec"
+    Case "spc", "capability", "dashboard", "pareto", "design", "gage", "fish", "oee", "tolerance", "convert", "spec"
         ' These actions generate a new workbook and do not write files.
-    Case "spc", "capability", "dashboard", "update"
+    Case "update"
         If MsgBox(srcName & vbCrLf & result("preview"), vbOKCancel Or vbInformation, Tr("Chart review")) <> vbOK Then Err.Raise 18
     Case Else
         text = Dialog(Tr("Preview"), Tr("Review proposed output. Continue to generate or Cancel to keep only the validated configuration."), srcName & vbCrLf & result("preview"), False)

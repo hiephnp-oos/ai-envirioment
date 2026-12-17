@@ -165,3 +165,37 @@ Public Sub BatchExport(ByVal sheets As Object, ByVal pdf As Boolean, Optional By
         Audit "export", "saved", 0, 1
     Next
 End Sub
+
+Public Function ChartSelection(ByVal area As Range, ByVal onlyVisible As Boolean, ByVal action As String) As Dictionary
+    Dim raw As Variant, typedData As Variant, data() As Variant, ids As New Collection, names As New Collection
+    Dim r As Long, n As Long, i As Long
+    ' A numeric-only single column has no header. Preserve its first reading.
+    If area.Columns.Count = 1 And VarType(area.Cells(1, 1).Value) = vbDouble And action <> "gage" And action <> "pareto" Then
+        raw = area.Value2
+        typedData = area.Value
+        For r = 1 To UBound(raw, 1)
+            If onlyVisible Then
+                If area.Rows(r).EntireRow.Hidden Then GoTo nextRow
+            End If
+            ids.Add area.Row + r - 1
+nextRow:
+        Next
+        n = ids.Count
+        Require n >= 2, Tr("At least two readings are required.")
+        ReDim data(1 To n + 1, 1 To 1)
+        data(1, 1) = Tr("Measurement")
+        names.Add HeaderKey(CStr(data(1, 1)))
+        For i = 1 To n
+            r = ids(i) - area.Row + 1
+            Require VarType(raw(r, 1)) = vbDouble And VarType(typedData(r, 1)) <> vbDate, Tr("Select numeric readings without blanks.")
+            data(i + 1, 1) = raw(r, 1)
+        Next
+        Set ChartSelection = New Dictionary
+        ChartSelection.Add "rows", data
+        ChartSelection.Add "keys", names
+        ChartSelection.Add "ids", ids
+        ChartSelection.Add "epoch", area.Parent.Parent.Date1904
+    Else
+        Set ChartSelection = Capture(area, onlyVisible, "")
+    End If
+End Function

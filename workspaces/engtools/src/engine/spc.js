@@ -70,17 +70,26 @@ function capability(x,w,result,label,p,draw){
  p.rows.push([label,verdict,w,st.s,v.c.width,v.c.k,v.c.high,v.c.low,v.p.width,v.p.k,v.p.high,v.p.low,v.cpm,v.ad[0],v.ad[1],v.oos].concat(v.observed,[v.c.ppm[0],v.c.ppm[1],v.c.ppm[2],v.p.ppm[0],v.p.ppm[1],v.p.ppm[2],x.length<25?T("Not shown (n < 25)"):v.ci[0],v.ci[1]],v.pkci));
  if(l===null||h===null)note("One-sided specification, no two-sided indices",label);
  if(!draw)return v;
- var plots=sheet("Plot "+reports.length,"Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered");
- x.forEach(function(val,i){plots.rows.push([i+1,val,l,h,target,quantile((i+.5)/x.length),v.sorted[i]]);});
- var ys=[2];if(l!==null)ys.push(3);if(h!==null)ys.push(4);if(target!==null)ys.push(5);
- chart(plots,"line",2,x.length+2,1,ys,T("Measurements and specifications")+"   "+readableGroup(label));
- chart(plots,"scatter",2,x.length+2,6,[7],T("Normal probability"));
- var hist=sheet("Fit "+reports.length,"Group|Left|Right|Count|Center|Normal");
+ var tag=cfg.measure+(unit(cfg.unit)===T("Unspecified")?"":" ("+showUnit(unit(cfg.unit))+")")+"   "+readableGroup(label.replace(/ I$/,""));
+ var span=st.max-st.min||Math.max(Math.abs(st.m)*.01,1);
+ function nearby(z){return z!==null&&z>=st.min-.35*span&&z<=st.max+.35*span;}
+ var plots=sheet("Plot "+reports.length,"Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered|Reference");
+ x.forEach(function(val,i){var z=quantile((i+.5)/x.length);plots.rows.push([i+1,val,l,h,target,z,v.sorted[i],st.m+z*st.s]);});
+ var ys=[2];if(nearby(l))ys.push(3);if(nearby(h))ys.push(4);if(nearby(target))ys.push(5);
+ var off=[];
+ [l,h,target].forEach(function(z,i){if(z!==null&&(z<st.min||z>st.max))off.push(["LSL","USL",T("Target")][i]+" "+z);});
+ chart(plots,"line",2,x.length+2,1,ys,T("Readings")+"   /   "+tag,{summary:["LSL "+cfg.lsl,"USL "+cfg.usl,T("Target")+" "+cfg.target].filter(function(t){return !/ $/.test(t);}).join("     ")});
+ chart(plots,"scatter",2,x.length+2,6,[7,8],T("Normal probability")+"   /   "+tag,{summary:T("Normal probability")});
+ var hist=sheet("Fit "+reports.length,"Group|Left|Right|Count|Center|Overall|Within");
  var bins=histogram(x,hist,label,false),width=bins.edges[1]-bins.edges[0];
- hist.rows.slice(1).forEach(function(r){var center=(r[1]+r[2])/2;r.push(center,st.s?x.length*width*Math.exp(-.5*Math.pow((center-st.m)/st.s,2))/(st.s*Math.sqrt(2*Math.PI)):null);});
+ function density(center,sd){return sd?x.length*width*Math.exp(-.5*Math.pow((center-st.m)/sd,2))/(sd*Math.sqrt(2*Math.PI)):null;}
+ hist.rows.slice(1).forEach(function(r){var center=(r[1]+r[2])/2;r.push(center,density(center,st.s),density(center,w));});
  function metric(value){return typeof value==="number"&&isFinite(value)?value.toFixed(3):"—";}
  var summary="n = "+x.length+"     Cp "+metric(v.c.width)+"     Cpk "+metric(v.c.k)+"     Pp "+metric(v.p.width)+"     Ppk "+metric(v.p.k)+"     "+verdict;
- chart(hist,"fit",2,hist.rows.length+1,5,[4,6],T("Capability")+"   /   "+cfg.measure+"   "+readableGroup(label),{summary:summary,limits:[l,h,target],edges:[st.min,st.max]});return v;
+ var panel={low:cfg.lsl||"—",high:cfg.usl||"—",target:cfg.target||"—",average:metric(st.m),within:metric(w),overall:metric(st.s),
+  count:x.length,miss:Math.round(v.oos*x.length),cp:metric(v.c.width),cpk:metric(v.c.k),pp:metric(v.p.width),ppk:metric(v.p.k),
+  offScale:off.join("     "),verdict:verdict,tag:tag};
+ chart(hist,"fit",2,hist.rows.length+1,5,st.s&&w?[4,6,7]:[4],T("Distribution")+"   /   "+tag,{panel:panel,summary:summary,limits:[l,h,target],edges:[st.min,st.max]});return v;
 }
 function control(a,mode,base,history){
  var attr=cfg.type!=="measurement",measure=a.c(cfg.measure),order=cfg.order?a.c(cfg.order):-1,tie=cfg.tie?a.c(cfg.tie):-1;
@@ -152,7 +161,7 @@ function control(a,mode,base,history){
   });
   if(draw){
    var end=pts.rows.length+1;
-   var tag=cfg.measure+(attr?"":" ("+showUnit(unit(cfg.unit))+")")+"   "+readableGroup(run.key);
+   var tag=cfg.measure+(attr||unit(cfg.unit)===T("Unspecified")?"":" ("+showUnit(unit(cfg.unit))+")")+"   "+readableGroup(run.key);
    var count=pts.rows.slice(first-1).filter(function(r){return (r[9]&&r[9]!==T("Excluded"))||r[14];}).length;
    var summary=method+"     "+(end-first)+" "+T("points")+"     "+count+" "+T("flagged")+"     "+T("Active rules")+" "+cfg.rules.split("").join(", ");
    chart(pts,"control",first,end,3,[6,7,8,9],(method==="I-MR"?T("Individuals"):method)+"   /   "+tag,{summary:summary,mark:10,breaks:breaks});

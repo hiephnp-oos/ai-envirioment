@@ -59,7 +59,7 @@ Object.assign(icons,{
  pdf:paper(red,rose)+badge(down,red),csv:paper(teal,mint)+badge(down),
  spc:line('M3 5H29M3 27H29',red,2)+line('M2 19L10 11L17 20L24 9L30 15',blue,2.8)+dot(17,20,3,blue),
  update:refresh,capability:line('M2 26C11 26 9 6 16 6S21 26 30 26',teal,3)+line('M5 4V28M27 4V28',ink,2),
- dashboard:cells,design:cycle,gage:gauge,pareto:rect(3,10,7,19,blue)+rect(13,17,7,12,blue)+rect(23,22,6,7,blue)+line('M5 19L16 8L28 4',orange,3),
+ samples:rect(3,3,26,26,indigo,6)+[[10,10],[22,10],[16,16],[10,22],[22,22]].map(([x,y])=>dot(x,y,2.4,white)).join(""),dashboard:cells,design:cycle,gage:gauge,pareto:rect(3,10,7,19,blue)+rect(13,17,7,12,blue)+rect(23,22,6,7,blue)+line('M5 19L16 8L28 4',orange,3),
  T17:question,T18:bones,fish:bones+badge(arrow),T19:paper(indigo,lilac)+badge(tick(10,16)),T20:shield+badge(plus),
  bom:box+badge(arrow,blue),tolerance:line('M3 9H29V23H3Z',ink,2.4,sand)+line('M9 10V16M16 10V19M23 10V16',ink,2.5),
  convert:arrows+dot(6,10,3,blue),spec:clip,oee:gauge+badge(plus,orange),

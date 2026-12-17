@@ -59,7 +59,8 @@ function configure(q){
  }
  // VBA-JSON expands each escaped LF to CRLF. Sending CRLF would add a second CR.
  var view=picker(mode,config);
- return {primary:view.primary,more:view.more,mode:mode,options:config,edit:Object.keys(config).map(function(k){return k+"="+config[k];}).join(q.nativeForm?"\n":" ; \n")};
+ var direct=autoChart(q,config,view)&&!q.manual;
+ return {direct:direct,primary:view.primary,more:view.more,mode:mode,options:config,edit:Object.keys(config).map(function(k){return k+"="+config[k];}).join(q.nativeForm?"\n":" ; \n")};
 }
 function workflow(files,saved){
  var wf=cfg,pr=readPreset(saved);guard(pr.mode==="inspect"&&pr.name===wf.preset,T("Choose a versioned inspection preset."));
@@ -120,6 +121,8 @@ function bridge(text){
  try{
   var q=JSON.parse(text);
   switch(q.op){
+   case "sample":return JSON.stringify(sampleData(q.kind,q.seed));
+   case "live":return JSON.stringify(liveSpec(q.size,q.count));
    case "init":labels=q.labels;return "OK";
    case "smoke":cfg={decimal:",",thousands:"no"};var comma=number("1,5")===1.5;cfg.decimal=".";return comma&&number("1.5")===1.5&&number("1,234")===null&&parseCSV('a,"b,c"')[0][1]==="b,c"&&norm("A")==="a"?"OK":"FAIL";
    case "preset":return JSON.stringify(readPreset(q.text));

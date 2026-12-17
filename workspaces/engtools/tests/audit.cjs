@@ -51,7 +51,6 @@ test('Compare, combineOpen and clean run on synthetic inputs',()=>{
  ctx.run({mode:'clean',a,options:{}})
  assert.equal(ctx.reports[0].rows.length,2)
 })
-process.exitCode=failures?1:0
 test('Compact picker preserves advanced settings and routes chart pages',()=>{
  const head=['sequence','measurement']
  for(const mode of modes){
@@ -80,5 +79,58 @@ test('Compact picker preserves advanced settings and routes chart pages',()=>{
  const pareto=ctx.run({mode:'pareto',options:{count:'Count'},a:{rows:[['Category','Count'],['A',80],['B',20]]}})
  assert.equal(pareto.pages[0].kind,'pareto')
  assert(pareto.pages[0].summary.includes('80%'))
+})
+test('Direct charts only for unambiguous mappings, constant specifications and explicit attribute types',()=>{
+ const quick=(mode,rows)=>config({mode,nativeForm:true,headers:rows[0].map(x=>x.toLowerCase()),selection:{rows}})
+ const a=[['Sequence','Measurement'],[1,99],[2,100],[3,101],[4,100]]
+ for(const mode of ['spc','dashboard'])assert.equal(quick(mode,a).direct,true)
+ const missing=quick('capability',a)
+ assert.equal(missing.direct,false);assert.deepEqual(missing.primary,['lsl','usl','target'])
+ assert.equal(quick('spc',[['Length'],[1],[2],[3]]).options.rowOrder,'yes')
+ assert.equal(quick('spc',[['A','B'],[1,2],[2,3]]).direct,false)
+ assert.equal(quick('spc',[['Measurement','Length'],[1,2],[2,3]]).direct,false)
+ assert.equal(quick('spc',[['Count','Size'],[1,2],[2,3]]).direct,false)
+ assert.equal(quick('spc',[['Defects','Size'],[1,2],[2,3]]).options.type,'defects')
+ assert.equal(quick('spc',[['Defectives','Size'],[1,2],[2,3]]).options.type,'defectives')
+ assert.equal(quick('pareto',[['Category','Count'],['A',3],['B',1]]).direct,true)
+ assert.equal(quick('pareto',[['Category'],['A'],['B']]).direct,true)
+ assert.equal(quick('gage',[['Part','Operator','Trial','Measurement'],[1,1,1,10],[2,1,1,11]]).direct,true)
+ const data=a.map((r,i)=>r.concat(i?[50,150,100]:['LSL','USL','Target']))
+ const q=quick('capability',data)
+ assert.equal(q.direct,true);assert.equal(q.options.usl,'150')
+ const out=ctx.run({mode:'capability',a:{rows:data},options:q.options})
+ assert.equal(out.pages[0].kind,'fit')
+ assert.equal(out.pages[0].panel.low,'50')
+ assert(out.pages[0].panel.offScale.includes('LSL'))
+ assert(out.pages[0].panel.offScale.includes('USL'))
+ assert(out.pages.slice(1).every(p=>p.diagnostic))
+ data[2][2]=60;assert.throws(()=>quick('capability',data))
+})
+test('Seeded demos work with production analysis, repeat or change seed',()=>{
+ const make=(kind,seed)=>JSON.parse(ctx.bridge(JSON.stringify({op:'sample',kind,seed}))).rows
+ for(const kind of ['xr','imr','gage','capability','pareto','oee']){
+  const rows=make(kind,121)
+  assert.deepEqual(rows,make(kind,121));assert.notDeepEqual(rows,make(kind,99))
+  assert(rows.slice(1).every(row=>row.length===rows[0].length))
+  if(kind==='xr'){assert.equal(rows.length,31);assert.equal(rows[0].length,5);continue}
+  const mode=kind==='imr'?'spc':kind
+  const options=mode==='oee'?{}:config({mode,nativeForm:true,headers:rows[0].map(x=>x.toLowerCase()),selection:{rows}}).options
+  const out=ctx.run({mode,a:{rows},options})
+  assert(out.sheets.length>=2)
+  if(kind==='gage'){assert.equal(rows.length,91);assert.equal(out.sheets[0].name,'ANOVA')}
+  if(kind==='imr')assert.equal(ctx.reports[0].rows[100][9],'1')
+ }
+ assert.throws(()=>make('unknown',1))
+})
+test('Live sheet formulas and subgroup bounds',()=>{
+ for(let n=1;n<=10;n++){
+  let t=ctx.liveSpec(n,30)
+  assert.equal(t.formulas.length,11)
+  assert.equal(t.center,'=AVERAGE(B38:B67)')
+  assert.equal(t.range,n===1?'=AVERAGE(F39:F67)':'=AVERAGE(F38:F67)')
+  assert(t.formulas[5].includes(n===1?'ABS':'MAX'))
+  for(let f of t.formulas)assert.equal(f.split('(').length,f.split(')').length)
+ }
+ for(let n of [0,11,2.1,'2'])assert.throws(()=>ctx.liveSpec(n,25))
 })
 process.exitCode=failures?1:0

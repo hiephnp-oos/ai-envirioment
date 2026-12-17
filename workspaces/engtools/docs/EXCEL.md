@@ -14,7 +14,5 @@ Record evidence in a **copy** of tests/Excel-validation.xlsx. All Excel rows sta
 
 Report failures with the file name, command, options, expected and actual result, SHA-256, Office version and a redacted diagnostic excerpt. Leave unobserved checks pending.
 
-### Chart and picker regression
-Open tests/Analysis-Test.xlsx and select SPC!A1:B31. Check that the SPC picker initially shows only Values, Order by, Subgroup, Data type and Unit. Test More options, Back, cancel, then Review and confirm the I-MR recommendation. Verify the first sheet Charts contains two native charts linked to Control, with 30 readings, 29 ranges, upper limits 104.951 and 5.632, and R1 at point 30. Check the original numbers on Control and chart on Dashboard. With arbitrary headers, select columns manually and explicitly choose Worksheet order if no sequence exists.
-
-Repeat for Capability with limits 95 and 105. Expect the distribution first, Cpk near 1.0108 and a preliminary verdict. On Pareto!A1:B7 check the category and frequency choices, 80% after category three and lighter bars after the cutoff. Check multiple groups, stages, very long names and 100/125/150 percent Windows scaling. Verify preview cancellation and preset round trips. Capture version, screenshots and outcomes.
+### Linked SPC and direct analysis acceptance
+Use docs/QUICK-VI.md and tests/EngTools-Live-SPC.xlsx. Check the six samples, replay seed 121, select a new range or cancel, compare vertical and row-wise groups, edit D3 and N5, verify chart links and source values, duplicate sheet names, hidden rows, protected workbook rejection, and save/reopen without the add-in. Check Advanced SPC, Shift overrides, ambiguous columns, constant and conflicting limits, limits 50/150 and 95/105. Confirm one main Cpk panel and a separate Diagnostics sheet. Record actual Windows results before release.

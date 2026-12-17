@@ -129,7 +129,10 @@ Public Function AnalysisSmoke() As String
     pickerReq.Add "nativeForm", True
     pickerReq.Add "mode", "spc"
     pickerReq.Add "headers", req("a")("keys")
+    pickerReq.Add "selection", req("a")
     Set chosen = Answer(pickerReq)
+    If Not chosen("direct") Then Err.Raise 5, , "Automatic SPC detection"
+    pickerReq.Remove "selection"
     Set picker = New PickerForm
     Load picker
     picker.Setup pickerReq, chosen, inputBook.Worksheets(1).Range("A1:B31")
@@ -148,6 +151,56 @@ Public Function AnalysisSmoke() As String
         If CStr(.Range("J31").Value2) <> "1" Then Err.Raise 5, , "Rule 1 at sample 30"
     End With
     If report.Worksheets("Dashboard").ChartObjects.Count <> 1 Then Err.Raise 5, , "Dashboard chart count"
+    stepName = "automatic capability"
+    report.Close False
+    Set report = Nothing
+    Dim specs(1 To 31, 1 To 3) As Variant
+    specs(1, 1) = "LSL"
+    specs(1, 2) = "USL"
+    specs(1, 3) = "Target"
+    For i = 2 To 31
+        specs(i, 1) = 50
+        specs(i, 2) = 150
+        specs(i, 3) = 100
+    Next
+    inputBook.Worksheets(1).Range("C1:E31").Value2 = specs
+    Set pickerReq = New Dictionary
+    pickerReq.Add "op", "config"
+    pickerReq.Add "mode", "capability"
+    pickerReq.Add "nativeForm", True
+    pickerReq.Add "selection", ChartSelection(inputBook.Worksheets(1).Range("A1:E31"), False, "capability")
+    pickerReq.Add "headers", pickerReq("selection")("keys")
+    Set chosen = Answer(pickerReq)
+    If Not chosen("direct") Then Err.Raise 5, , "Automatic capability detection"
+    Set req = New Dictionary
+    req.Add "op", "run"
+    req.Add "mode", "capability"
+    req.Add "options", chosen("options")
+    req.Add "a", pickerReq("selection")
+    Set data = Answer(req)
+    Set report = Application.Workbooks.Add(xlWBATWorksheet)
+    stepName = "capability layout"
+    Render data, report, ""
+    If report.Worksheets("Charts").ChartObjects.Count <> 1 Then Err.Raise 5, , "Capability chart count"
+    If report.Worksheets("Diagnostics").ChartObjects.Count <> 4 Then Err.Raise 5, , "Diagnostics count"
+    If CStr(report.Worksheets("Charts").Range("A2").Value2) <> "Cpk" Then Err.Raise 5, , "Missing Cpk"
+    stepName = "live Xbar-R"
+    inputBook.Activate
+    Dim demo As Worksheet, linked As Worksheet, previousLimit As Double, previousMean As Double
+    MakeSample inputBook.Worksheets(1), "xr", 121
+    Set demo = inputBook.Worksheets(2)
+    BuildLive demo.Range("A1:E31"), 0, 5, True
+    Set linked = inputBook.Worksheets(3)
+    If linked.ChartObjects.Count <> 2 Then Err.Raise 5, , "Live SPC chart count"
+    previousLimit = linked.Range("E38").Value2
+    previousMean = linked.Range("B38").Value2
+    linked.Range("D3").Value2 = 2
+    linked.Calculate
+    If linked.Range("E38").Value2 >= previousLimit Then Err.Raise 5, , "Live SPC sigma edit"
+    linked.Range("N5").Value2 = linked.Range("N5").Value2 + 5
+    linked.Calculate
+    If Abs(linked.Range("B38").Value2 - previousMean - 1) > 0.000001 Then Err.Raise 5, , "Live SPC data edit"
+    If Abs(linked.Range("N5").Value2 - demo.Range("A2").Value2 - 5) > 0.000001 Then Err.Raise 5, , "Source data changed"
     AnalysisSmoke = "OK"
     GoTo cleanup
 failed:
