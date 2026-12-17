@@ -1,68 +1,68 @@
 <customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Loaded"><ribbon><tabs><tab id="engTab" getLabel="ButtonLabel"><group id="engGroup" getLabel="ButtonLabel">
-<menu id="menuRun" getLabel="ButtonLabel" size="large">
-  <button id="newrun" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="save" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="preset" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="clean" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+<menu id="menuRun" image="ico_menuRun" getLabel="ButtonLabel" size="large">
+  <button id="newrun" image="ico_newrun" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="save" image="ico_save" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="preset" image="ico_preset" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="clean" image="ico_clean" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
 </menu>
-<menu id="menuData" getLabel="ButtonLabel" size="large">
-  <button id="combine" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="combineOpen" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="split" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="compare" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="merge" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="stack" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="unstack" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="fill" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="rangePdf" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="rangeCsv" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="pdf" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="csv" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+<menu id="menuData" image="ico_menuData" getLabel="ButtonLabel" size="large">
+  <button id="combine" image="ico_combine" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="combineOpen" image="ico_combineOpen" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="split" image="ico_split" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="compare" image="ico_compare" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="merge" image="ico_merge" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="stack" image="ico_stack" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="unstack" image="ico_unstack" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="fill" image="ico_fill" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="rangePdf" image="ico_rangePdf" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="rangeCsv" image="ico_rangeCsv" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="pdf" image="ico_pdf" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="csv" image="ico_csv" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
 </menu>
-<menu id="menuAnalysis" getLabel="ButtonLabel" size="large">
-  <button id="spc" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="update" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="capability" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="dashboard" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="design" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="gage" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="pareto" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+<menu id="menuAnalysis" image="ico_menuAnalysis" getLabel="ButtonLabel" size="large">
+  <button id="spc" image="ico_spc" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="update" image="ico_update" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="capability" image="ico_capability" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="dashboard" image="ico_dashboard" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="design" image="ico_design" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="gage" image="ico_gage" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="pareto" image="ico_pareto" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
 </menu>
-<menu id="menuQuality" getLabel="ButtonLabel" size="large">
-  <button id="T17" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T18" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="fish" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T19" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T20" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+<menu id="menuQuality" image="ico_menuQuality" getLabel="ButtonLabel" size="large">
+  <button id="T17" image="ico_T17" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T18" image="ico_T18" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="fish" image="ico_fish" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T19" image="ico_T19" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T20" image="ico_T20" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
 </menu>
-<menu id="menuEngineering" getLabel="ButtonLabel" size="large">
-  <button id="bom" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="tolerance" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="convert" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="spec" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="oee" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+<menu id="menuEngineering" image="ico_menuEngineering" getLabel="ButtonLabel" size="large">
+  <button id="bom" image="ico_bom" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="tolerance" image="ico_tolerance" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="convert" image="ico_convert" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="spec" image="ico_spec" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="oee" image="ico_oee" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
 </menu>
-<menu id="menuTemplates" getLabel="ButtonLabel" size="large">
-  <button id="T01" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T02" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T03" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T04" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T05" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T06" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T07" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T08" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T09" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T10" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T11" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T12" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T13" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T14" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T15" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="T16" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+<menu id="menuTemplates" image="ico_menuTemplates" getLabel="ButtonLabel" size="large">
+  <button id="T01" image="ico_T01" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T02" image="ico_T02" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T03" image="ico_T03" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T04" image="ico_T04" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T05" image="ico_T05" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T06" image="ico_T06" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T07" image="ico_T07" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T08" image="ico_T08" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T09" image="ico_T09" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T10" image="ico_T10" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T11" image="ico_T11" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T12" image="ico_T12" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T13" image="ico_T13" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T14" image="ico_T14" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T15" image="ico_T15" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="T16" image="ico_T16" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
 </menu>
-<menu id="menuTools" getLabel="ButtonLabel" size="large">
-  <button id="workflow" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="settings" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
-  <button id="help" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+<menu id="menuTools" image="ico_menuTools" getLabel="ButtonLabel" size="large">
+  <button id="workflow" image="ico_workflow" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="settings" image="ico_settings" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
+  <button id="help" image="ico_help" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled"/>
 </menu>
 </group></tab></tabs></ribbon></customUI>

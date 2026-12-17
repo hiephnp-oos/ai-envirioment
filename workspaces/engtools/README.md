@@ -1,6 +1,6 @@
 # EngTools 1.0 source
 
-EngTools builds an offline Excel add-in. Start with synthetic data. Windows compilation, Excel numerical results, native charts and UI acceptance are pending. Read [status](docs/STATUS.md) and [release notes](docs/RELEASE.md) before using the results for decisions.
+EngTools builds an offline Excel add-in. Start with synthetic data. Windows Fix 2 passed a limited smoke test. Full Excel acceptance and the new icons are pending. Read [status](docs/STATUS.md) and [release notes](docs/RELEASE.md) before using the results for decisions.
 
 ## Windows PC without Python
 
@@ -41,3 +41,6 @@ Portable tests require Python 3.11 or later, openpyxl 3.1.5 and Node 18 or later
 ### Windows diagnostic build (Fix 2)
 
 Extract the complete kit to a fresh writable local folder. Keep the CMD window open. The dedicated Excel window appears during smoke tests. Leave it for the builder and use Alt+Tab to check for pending dialogs if progress pauses. The log shows each sample report stage. If an error appears, capture the message and highlighted line before dismissing it. Only a BUILD PASSED line and the final dist/EngTools.xlam indicate a successful build. An interrupted run ending with ^C provides no final result.
+
+## Native Ribbon icons
+See [plan review in Vietnamese](docs/PLAN-REVIEW.md). PNGs are checked in, so Windows builds need no image tools. For design work only, redraw with Node 24 and sharp 0.35.5 using `node tools/icons.cjs`. For an unsigned Fix 2 copy with identical commands use `python tools/refresh_ribbon.py original.xlam new/EngTools.xlam ORIGINAL_SHA256` in a fresh existing directory. Generate a standalone interface simulation with `python tools/preview.py new/EngTools.xlam Ribbon.html`. This does not execute VBA.

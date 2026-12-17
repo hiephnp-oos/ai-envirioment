@@ -1,11 +1,11 @@
 # Session recovery — EngTools v1.0
 
-Source implementation spans M0–M6. The owner’s next action is to run Build-EngTools.cmd on a supported Windows test PC. This workspace is an extracted source tree without a writable Git repository. No vendor macros, installers, Windows COM or Excel UI were executed in the cloud. Retain docs/RELEASE.md with the release.
+Source implementation spans M0–M6. Windows Fix 2 built successfully. Next verify the icon edition in desktop Excel and review docs/PLAN-REVIEW.md. Earlier handoff notes below are historical.
 
 | Stage | Source | Portable evidence | Excel owner evidence |
 |---|---|---|---|
-| M0 | tools/build.py, check_xlam.py, CMD and source packaging | Synthetic OPC positive and 10 rejection cases, vendor hashes and callback checks | PENDING genuine build, negative copies and smoke |
-| M1 | Runtime, Commands, Storage, InputData, Reports, RunForm, core.js | Seeded row counts, Unicode collisions, inspection, locale and histogram checks | PENDING capture, rendering, restart and timing |
+| M0 | tools/build.py, check_xlam.py, CMD and source packaging | Synthetic OPC positive and 10 rejection cases, vendor hashes and callback checks | Fix 2 build and smoke passed. Icons pending |
+| M1 | Runtime, Commands, Storage, InputData, Reports, RunForm, core.js | Seeded row counts, Unicode collisions, inspection, locale and histogram checks | Fix 2 n=5 smoke passed. Full UI and timing pending |
 | M2 | files.js, intake.js, VBA exports | Read-only ZIP, CSV, stack, joins, fill, split and combine cases | PENDING actual files, locks, collisions and PDF |
 | M3 | math.js and spc.js | Independent estimates, confidence intervals, constants, seven chart types, Nelson rules, staged and repeated updates | PENDING numerical run and chart review |
 | M4 | quality.js and T17–T20 | Two statsmodels ANOVAs, Pareto grouping, cause and design checks | PENDING native diagrams, colors and controls |
@@ -33,3 +33,10 @@ An owner build reached the XLAM smoke stage and stopped in Runtime.Query at Stri
 ## Windows x64 fix 2 — diagnose sample report interruptions
 
 Owner evidence for Fix 1 confirms engine smoke passed for the point separator. The process was interrupted (^C) after announcing sample creation, with no exception identifying the blocked step. No report or final add-in result can be inferred. Fix 2 shows the owned Excel smoke window, prints step codes as the inspection runs and reminds users to check for modal prompts. It retains all original acceptance checks. Excel report validation and the comma separator remain pending.
+
+## Owner build evidence for Fix 2
+
+Excel 16.0 build 20625, owner build log, reports BUILD PASSED. The n=5 inspection, chart, formula-safe text and reopen checks passed for dot and comma. SHA-256 of the uploaded XLAM matched the final log entry. The genuine package passed positive and ten negative checks. Ribbon XML, embedded engine, 20 template payloads and 626 English strings match source. The screenshot shows the Ribbon. Another screenshot shows a Protected View rejection. Installation after restart, full feature acceptance and Excel timing remain pending. No owner binary or raw log published.
+
+## Ribbon icon edition
+Added 7 menu images and 52 command images. Verified 14 negative package cases on both a synthetic archive and the refreshed owner package. All xl/ bytes match Fix 2. HTML preview checked in 28 menu, theme and width combinations. No desktop confirmation yet for this edition. See PLAN-REVIEW.md for open dashboard, category, intake and interaction findings.

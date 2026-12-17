@@ -31,11 +31,18 @@ def package_tests(real=None):
             with zipfile.ZipFile(dest) as z:parts={k:z.read(k) for k in z.namelist()}
     check(archive(parts));check_negative(archive(parts,True))
     ui='customUI/customUI14.xml'
-    for k,old,new in [('[Content_Types].xml',MAIN,'application/vnd.ms-excel.sheet.macroEnabled.main+xml'),('_rels/.rels',ui,'missing.xml'),(ui,'ButtonLabel','BogusCallback'),(ui,'id="save"','id="newrun"'),(ui,'id="save"','id="save" image="missing"'),('xl/_rels/workbook.xml.rels','vbaProject.bin','gone.bin')]:
+    for k,old,new in [('[Content_Types].xml',MAIN,'application/vnd.ms-excel.sheet.macroEnabled.main+xml'),('_rels/.rels',ui,'missing.xml'),(ui,'ButtonLabel','BogusCallback'),(ui,'id="save"','id="newrun"'),(ui,'image="ico_save"','image="missing"') if b'ico_save' in parts[ui] else (ui,'id="save"','id="save" image="missing"'),('xl/_rels/workbook.xml.rels','vbaProject.bin','gone.bin')]:
         assert old.encode() in parts[k],old
         check_negative(archive({**parts,k:parts[k].replace(old.encode(),new.encode())}))
     check_negative(archive({**parts,ui:b'<'}));check_negative(archive({**parts,'xl/vbaProject.bin':b''}))
     check_negative(archive({k:v for k,v in parts.items() if k!='xl/vbaProject.bin'}))
+    if b'ico_menuRun' in parts[ui]:
+        png='customUI/images/menuRun.png'
+        check_negative(archive({k:v for k,v in parts.items() if k!=png}))
+        check_negative(archive({**parts,png:parts['customUI/images/newrun.png']}))
+        check_negative(archive({**parts,png:b'broken image'}))
+        check_negative(archive({**parts,'[Content_Types].xml':parts['[Content_Types].xml'].replace(b'image/png',b'image/svg')}))
+        print('Four icon rejection checks passed')
     print('OPC positive and 10 negative inspections passed', 'Excel candidate' if real else 'synthetic only')
 def check_string_bridge(module):
     # Regression for the 64-bit VBA compile failure on String$(size, vbNullChar).
@@ -84,6 +91,12 @@ def static():
     tree=ET.parse('src/ribbon/customUI14.xml').getroot();ribbon(tree,s)
     for elem in tree.iter():
         if elem.get('id'):assert elem.get('id') in labels
+    menus=tree.findall('.//{*}menu')
+    buttons=tree.findall('.//{*}button')
+    assert len(menus)==7 and len(buttons)==52
+    assert {node.get('image') for node in menus+buttons}=={'ico_'+p.stem for p in Path('src/ribbon/icons').glob('*.png')}
+    assert all(m.get('size')=='large' for m in menus)
+    print('All seven menus and 52 commands mapped to icons')
     engine,*assets=list(payloads());assert len(assets)==20
     for key in re.findall(r'\b(?:Tr|T|rowLabels|note|sheet)\("([^"]+)"',s+engine[1]):
         assert key in labels,key
