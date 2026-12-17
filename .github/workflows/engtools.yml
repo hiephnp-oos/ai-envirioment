@@ -14,13 +14,13 @@ jobs:
       run:
         working-directory: workspaces/engtools
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Check host repository
@@ -41,7 +41,7 @@ jobs:
           cd "$RUNNER_TEMP/check"
           sha256sum --check --quiet SHA256SUMS.txt
           python -u tests/portable.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: EngTools-v1.0-source
           path: workspaces/engtools/dist/EngTools-v1.0-source.zip*
