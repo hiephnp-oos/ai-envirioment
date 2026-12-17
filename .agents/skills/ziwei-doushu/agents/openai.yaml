@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zi Wei Dou Shu"
+  short_description: "Generate Tử Vi and BaZi JSON charts"
+  default_prompt: "Use $ziwei-doushu to calculate a chart from my birth details."
