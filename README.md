@@ -20,6 +20,7 @@ The offline router prints the mode, instruction paths and draft. An agent reads 
 
 | Path | Purpose |
 | --- | --- |
+| `.agents/skills/` | Repository-scoped Codex skills |
 | [skills](skills/prompt-master/SKILL.md) | Reusable agent instructions |
 | [scripts](scripts/route.py) | Local tools |
 | [templates](templates/task.md) | Reusable task briefs and [evidence records](templates/evidence.md) |
@@ -28,6 +29,15 @@ The offline router prints the mode, instruction paths and draft. An agent reads 
 | [tests](tests/test_route.py) | Offline regression checks |
 
 Second-Brain owns durable knowledge, decisions and user context. Keep execution assets here. This repository is public. Read only authorized context needed for a task and keep it outside this checkout. Send durable findings to Second-Brain through a separate reviewed PR when authorized. Never mirror private content here.
+
+## EngTools review and verification
+
+Open a new Codex session at the repository root. Use [Ponytail](.agents/skills/ponytail/SKILL.md) to keep coding and review changes small, [Verification Before Completion](.agents/skills/verification-before-completion/SKILL.md) to check claims against fresh evidence, and [Excel VBA Add-in](.agents/skills/excel-vba-addin/SKILL.md) for changes to an Excel VBA `.xlam`.
+
+| Vendored skill | Upstream commit | License |
+| --- | --- | --- |
+| Ponytail | [`c01848810e995f356b91dfcf5d1d24fa8c5dda67`](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail) | [MIT](.agents/skills/ponytail/LICENSE) |
+| Verification Before Completion | [`522986dabe61efd8bee711a6ffe30df679cf6195`](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion) | [MIT](.agents/skills/verification-before-completion/LICENSE) |
 
 ## Design references
 
