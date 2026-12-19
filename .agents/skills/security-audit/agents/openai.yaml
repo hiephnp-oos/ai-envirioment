@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Audit"
+  short_description: "Threat modeling, security review and release QA"
+  default_prompt: "Audit the exact build and evidence, report risks, and consolidate confirmed functional and security fixes without modifying the target."
