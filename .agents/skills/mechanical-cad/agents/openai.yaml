@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanical CAD"
+  short_description: "Build and verify parametric parts and STEP assemblies"
+  default_prompt: "Use $mechanical-cad to implement the approved design, check the exported STEP and return compact review evidence."
