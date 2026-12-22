@@ -9,7 +9,9 @@ Execute an approved design. ChatGPT owns concept selection, requirements, archit
 
 ## Setup
 
-From this directory use an isolated Linux x86-64 CPython 3.12 environment. The lock targets the Cloud wheels. Review [sources](references/sources.md) before changing it.
+Reuse the existing qualified environment. Activate it and export PYTHONPATH from this skill directory. Run the installation below only for a new environment or a changed lock. Run full qualification only on first setup or after runtime, dependency or validator changes. Retain the passing report with Python, platform, package versions and lock and validator hashes outside the repository. During normal edits run only affected tests and product acceptance checks.
+
+For first setup use an isolated Linux x86-64 CPython 3.12 environment. The lock targets the Cloud wheels. Review [sources](references/sources.md) before changing it.
 
 ```sh
 export PIP_DISABLE_PIP_VERSION_CHECK=1 MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1
@@ -30,7 +32,7 @@ Use a trusted wheelhouse with --no-index --find-links for disconnected installat
 - G2 — Follow [modeling](references/modeling.md). Write reproducible named Python parameters. Check every solid, topology, feature locations and dimensions against independent targets.
 - G3/G4 — For interfaces, edits or motion load [assembly](references/assembly-and-mechanisms.md). Evaluate exact clashes, fits, clearance, retention, passages and immutable geometry as applicable.
 - G5 — Apply [DFM/DFA](references/dfm-dfa.md) to the specified process. Record unresolved manufacturing and physical risks.
-- G6 — Generate one compact packet with views.packet. Inspect it, including relevant sections and exploded assemblies. Convert concerns to checks. Image generation alone cannot satisfy visual review.
+- G6 — Use views.review_views then views.packet for one compact packet. See [camera settings](references/validation.md). Inspect it, including relevant sections and exploded assemblies. Convert concerns to checks. Image generation alone cannot satisfy visual review.
 - G7 — Use [validation](references/validation.md). Export named STEP, read back and compare. Verify artifacts and return the handoff package. Native SolidWorks acceptance remains separate.
 
-Cache imports by input hash, units and runtime. Reuse evidence only when source, geometry, contract, dependencies and validator hashes match. Rebuild changed parts and dependent assemblies, rerun failed checks first, then all acceptance checks. Return only affected results on revisions.
+Cache imports by input hash, units and runtime. Reuse evidence only when source, geometry, contract, dependencies and validator hashes match. Rebuild changed parts and dependent assemblies, rerun failed checks first, then affected product acceptance checks. Return only affected results on revisions.

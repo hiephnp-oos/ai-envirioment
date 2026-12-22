@@ -72,6 +72,27 @@ def roundtrip(shape, path, limit):
     return copy, compare(shape, copy)
 
 
+def accepts(actual, nominal, tolerance):
+    if (
+        not all(
+            type(x) in (int, float) and isfinite(x)
+            for x in (actual, nominal, tolerance)
+        )
+        or tolerance < 0
+    ):
+        raise ValueError("expected finite measurements and nonnegative tolerance")
+    return abs(actual - nominal) <= tolerance
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key: {key}")
+        result[key] = value
+    return result
+
+
 class Evidence:
     def __init__(self, required):
         self.required = list(required)
@@ -83,19 +104,24 @@ class Evidence:
         if key not in self.required or key in self.rows:
             raise ValueError(key)
         status = "PASS" if ok is True else "FAIL" if ok is False else "NOT CHECKED"
-        self.rows[key] = dict(status=status, value=measured)
+        json.dumps(measured, allow_nan=False)
+        self.rows[key] = dict(
+            status=status, value=measured, passed=ok, kind="predicate"
+        )
 
     def within(self, key, actual, nominal, tolerance):
         self.record(
             key,
-            bool(isfinite(actual) and abs(actual - nominal) <= tolerance),
+            accepts(actual, nominal, tolerance),
             [actual, nominal, tolerance],
         )
+
+        self.rows[key]["kind"] = "numeric"
 
     def report(self, paths):
         rows = {k: self.rows.get(k, dict(status="NOT CHECKED")) for k in self.required}
         states = {v["status"] for v in rows.values()}
-        files = {Path(p).name: digest(p) for p in paths}
+        files = unique((Path(p).name, digest(p)) for p in paths)
         status = (
             "FAIL"
             if "FAIL" in states
@@ -113,22 +139,49 @@ if __name__ == "__main__":
         print(json.dumps(dict(sha256=digest(path), mm=inspect(b.import_step(path)))))
 
 
-def verify(directory, required, artifacts):
-    """Check against an independently supplied contract, not just report keys."""
+def verify(directory, contract, artifacts):
+    """Map each required ID to (nominal, tolerance) or None for predicates."""
     directory = Path(directory)
-    data = json.loads((directory / "validation.json").read_text())
-    rows, hashes = data["checks"], data["sha256"]
-    return bool(
-        required
-        and artifacts
-        and data["status"] == "PASS"
-        and set(required) == set(rows)
-        and set(artifacts) == set(hashes)
-        and all(row["status"] == "PASS" for row in rows.values())
-        and all(
+    try:
+        data = json.loads(
+            (directory / "validation.json").read_text(), object_pairs_hook=unique
+        )
+        json.dumps(data, allow_nan=False)
+        rows, hashes = data["checks"], data["sha256"]
+        if not (
+            contract
+            and artifacts
+            and data["status"] == "PASS"
+            and all(ok is True for ok in data.get("negative", {}).values())
+            and isinstance(rows, dict)
+            and isinstance(hashes, dict)
+            and set(contract) == set(rows)
+            and len(artifacts) == len(hashes)
+            and set(artifacts) == set(hashes)
+        ):
+            return False
+        for key, limit in contract.items():
+            row = rows[key]
+            if row["status"] != "PASS" or row["passed"] is not True:
+                return False
+            if limit is None:
+                if row["kind"] != "predicate":
+                    return False
+                continue
+            nominal, tol = limit
+            actual, n, t = row["value"]
+            if (
+                row["kind"] != "numeric"
+                or (n, t) != (nominal, tol)
+                or not accepts(actual, n, t)
+                or not accepts(actual, nominal, tol)
+            ):
+                return False
+        return all(
             Path(name).name == name
             and (directory / name).is_file()
             and digest(directory / name) == hashes[name]
             for name in artifacts
         )
-    )
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError, OSError):
+        return False

@@ -17,7 +17,7 @@ here = Path(__file__).resolve().parent
 root = here if (here / "checks.py").exists() else here.parent
 sys.path.insert(0, str(root / "scripts"))
 from checks import b, valid, volume, delta, pair, digest, verify, Evidence, roundtrip
-from views import packet
+from views import packet, review_views
 
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
@@ -26,10 +26,27 @@ if any(out.iterdir()):
 eps = 1e-5  # mm³ numerical budget for these fixtures only
 names = ["Shaft", "Housing", "Adapter", "Plate", "Valve"]
 required = [n + "." + k for n in names for k in ("solid", "step")]
-e = Evidence(
-    required
-    + "length shoulder chamfer groove mate envelope thread_land bore seal original immutable hole states colors views".split()
+contract = dict.fromkeys(
+    required + "groove bore seal original hole states colors views".split()
 )
+contract.update(
+    length=(35, 0.001),
+    shoulder=(12, 0.001),
+    chamfer=(pi * 5.5**2, 0.001),
+    mate=(0.1, 0.001),
+    envelope=(20.955, 0.001),
+    thread_land=(196 / 25.4, 0.001),
+    immutable=(0, eps),
+)
+artifacts = [n + ".step" for n in names] + [
+    "Original.step",
+    "review.png",
+    "bench.py",
+    "requirements.txt",
+    "checks.py",
+    "views.py",
+]
+e = Evidence(contract)
 images = []
 files = []
 
@@ -47,12 +64,11 @@ def model(name, shape):
     files.append(path)
     e.record(name + ".step", ok)
     parts = list(s.children) or [s]
-    half = b.Pos(0, -50, 0) * b.Box(100, 100, 150)
-    views = [("Isometric", parts), ("Section Y = 0", [p - half for p in parts])]
-    if s.children:
-        views.append(
-            ("Exploded", [b.Pos(0, 0, i * 6) * p for i, p in enumerate(parts)])
-        )
+    views = review_views(
+        parts,
+        transverse={"Valve": 3, "Adapter": 5}.get(name, s.bounding_box().center().Z),
+        explode=6 if s.children else None,
+    )
     images.append((name, views))
     return c
 
@@ -192,7 +208,7 @@ with TemporaryDirectory() as temp:
     probe.record("control", True)
     (folder / "validation.json").write_text(json.dumps(probe.report([artifact])))
     artifact.write_text("changed")
-    controls["tampered"] = not verify(folder, probe.required, [artifact.name])
+    controls["tampered"] = not verify(folder, {"control": None}, [artifact.name])
 packet(images, out / "review.png")
 files.append(out / "review.png")
 e.record("views", files[-1].stat().st_size > 0)
@@ -210,7 +226,7 @@ report.update(negative=controls, physical="NOT CHECKED", thread_profile="NOT CHE
 if not all(controls.values()):
     report["status"] = "FAIL"
 (out / "validation.json").write_text(json.dumps(report, indent=2, allow_nan=False))
-if report["status"] == "PASS" and not verify(out, e.required, [p.name for p in files]):
+if report["status"] == "PASS" and not verify(out, contract, artifacts):
     raise RuntimeError("artifact verification failed")
 print(
     report["status"],
