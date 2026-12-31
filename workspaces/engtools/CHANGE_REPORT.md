@@ -1,11 +1,8 @@
-# EngTools v1.0 · Hình thức biểu đồ và chẩn đoán F10 · HOLD
+# EngTools v1.0 · Chẩn đoán F10, sửa nhãn trục histogram · HOLD
 
-- Biểu đồ vẫn là chart native của Excel. Không đổi ribbon, không thêm engine hay thư viện.
-- Control chart (I-MR, Xbar, p, np, c, u): nhãn CL, UCL, LCL kèm giá trị ở cuối đường, thay cho chú giải. Điểm dữ liệu hình tròn.
-- Histogram: cột xanh dịu viền trắng, đường LSL/USL/target/mean có nhãn.
-- Chung: khung mảnh, lưới nhạt hơn, tiêu đề canh trái, bảng màu thống nhất.
-- Nếu Excel từ chối một thuộc tính làm đẹp, báo cáo vẫn được tạo (mốc `polish-skipped`).
-- F10 (lỗi 1004): CHƯA sửa. Thông báo lỗi nay ghi bước gây lỗi, dạng `[BuildLive <bước>]`.
+- Bỏ toàn bộ thay đổi hình thức biểu đồ của bản trước theo phản hồi của chủ sở hữu.
+- Trục X histogram trở lại định dạng 0.00. Định dạng 0.000 hiển thị sai (91 thành 0.091) trên máy dùng dấu phẩy thập phân.
+- F10 (lỗi 1004): CHƯA sửa. Thông báo lỗi ghi bước gây lỗi, dạng `[BuildLive <bước>]`.
 - Chưa build/test trên Excel.
 
 # EngTools v1.0 · Ribbon 5 tab · HOLD

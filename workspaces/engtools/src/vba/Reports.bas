@@ -48,11 +48,11 @@ Private Sub PasteBlock(ByVal ws As Worksheet, ByVal ix As Long, ByVal offset As 
 End Sub
 Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Long, ByVal seriesData As Range, Optional ByVal linkedSeries As Boolean = False)
     Dim ink As Long, keyText As String, sampled As Boolean
-    ink = RGB(31, 78, 121)
+    ink = RGB(26, 83, 158)
     sampled = seriesData.Rows.Count <= 80
     If (kind = "fit" Or kind = "bar" Or kind = "pareto") And seq = 1 Then
         s.Format.Fill.Solid
-        s.Format.Fill.ForeColor.RGB = RGB(91, 139, 190)
+        s.Format.Fill.ForeColor.RGB = RGB(24, 140, 141)
         s.Format.Line.ForeColor.RGB = vbWhite
         s.Format.Line.Weight = 0.75
         If kind = "pareto" And seriesData.Rows.Count <= 15 Then
@@ -93,7 +93,7 @@ Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Lo
     End With
     s.MarkerStyle = xlMarkerStyleNone
     If sampled And (seq = 1 Or (kind = "pareto" And seq = 2)) Then
-        s.MarkerStyle = xlMarkerStyleCircle
+        s.MarkerStyle = xlMarkerStyleSquare
         s.MarkerSize = 5
         s.MarkerForegroundColor = ink
         s.MarkerBackgroundColor = ink
@@ -116,9 +116,7 @@ Public Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
     With ch.ChartArea
         .Format.Fill.Solid
         .Format.Fill.ForeColor.RGB = vbWhite
-        .Format.Line.Visible = msoTrue
-        .Format.Line.ForeColor.RGB = RGB(214, 220, 228)
-        .Format.Line.Weight = 0.75
+        .Format.Line.Visible = msoFalse
         .Font.Name = "Segoe UI"
         .Font.Size = 9
     End With
@@ -132,8 +130,8 @@ Public Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
     If ch.HasLegend Then ch.Legend.Position = xlLegendPositionBottom
     With ch.Axes(xlValue, xlPrimary)
         .HasMajorGridlines = True
-        .MajorGridlines.Format.Line.ForeColor.RGB = RGB(234, 238, 242)
-        .MajorGridlines.Format.Line.Weight = 0.5
+        .MajorGridlines.Format.Line.ForeColor.RGB = RGB(224, 232, 239)
+        .MajorGridlines.Format.Line.Weight = 0.65
         .TickLabels.Font.Color = RGB(61, 81, 102)
         .Format.Line.Visible = msoFalse
         .TickLabelPosition = xlTickLabelPositionLow
@@ -145,55 +143,7 @@ Public Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
         .Format.Line.ForeColor.RGB = RGB(174, 193, 207)
         If kind = "control" Or kind = "line" Then .TickLabelSpacing = Application.Min(31999, Application.Max(1, (n + 19) \ 20))
         If kind = "bar" Then .TickLabels.NumberFormat = "General"
-        If kind = "fit" Then .TickLabels.NumberFormat = "0.000"
-    End With
-    PolishChart ch, kind
-End Sub
-' Cosmetic only. A property refused by Excel must never fail a finished report.
-Private Sub PolishChart(ByVal ch As Chart, ByVal kind As String)
-    Dim i As Long, room As Double
-    On Error GoTo skipped
-    If ch.HasTitle Then ch.ChartTitle.Left = 6
-    If kind <> "control" Then Exit Sub
-    If ch.SeriesCollection.Count < 4 Then Exit Sub
-    room = ch.ChartArea.Width - ch.PlotArea.Left - 82
-    If room < 150 Then Exit Sub
-    ch.PlotArea.Width = room
-    For i = 2 To 4
-        EndLabel ch.SeriesCollection(i), ch.SeriesCollection(i).Name, True
-    Next
-    ch.HasLegend = False
-    Exit Sub
-skipped:
-    SmokeStep "polish-skipped"
-End Sub
-Private Sub LineLabel(ByVal s As Series)
-    On Error GoTo skipped
-    EndLabel s, s.Name, False
-    Exit Sub
-skipped:
-    SmokeStep "polish-skipped"
-End Sub
-' Native data label on the last point, so it follows linked values.
-Private Sub EndLabel(ByVal s As Series, ByVal caption As String, ByVal withValue As Boolean)
-    Dim data As Variant, last As Long
-    data = s.Values
-    last = UBound(data)
-    Require Not IsError(data(last)) And Not IsEmpty(data(last)), Tr("Invalid settings")
-    With s.Points(last)
-        .HasDataLabel = True
-        With .DataLabel
-            .ShowSeriesName = True
-            .ShowCategoryName = False
-            .ShowLegendKey = False
-            .ShowValue = withValue And InStr(caption, "  ") = 0
-            .Separator = " "
-            .NumberFormat = IIf(Abs(CDbl(data(last))) < 1, "0.0000", "0.000")
-            .Position = xlLabelPositionRight
-            .Font.Size = 9
-            .Font.Bold = True
-            .Font.Color = s.Format.Line.ForeColor.RGB
-        End With
+        If kind = "fit" Then .TickLabels.NumberFormat = "0.00"
     End With
 End Sub
 Private Sub FitTraces(ByVal ch As Chart, ByVal src As Range, ByVal extra As Dictionary)
@@ -216,8 +166,8 @@ Private Sub FitTraces(ByVal ch As Chart, ByVal src As Range, ByVal extra As Dict
             ch.ChartGroups(1).GapWidth = 0
             With seriesItem.Format
                 .Fill.Solid
-                .Fill.ForeColor.RGB = RGB(91, 139, 190)
-                .Line.ForeColor.RGB = vbWhite
+                .Fill.ForeColor.RGB = RGB(23, 151, 145)
+                .Line.ForeColor.RGB = RGB(6, 96, 99)
                 .Line.Weight = 0.75
             End With
         Else
@@ -233,7 +183,6 @@ Private Sub FitTraces(ByVal ch As Chart, ByVal src As Range, ByVal extra As Dict
                 .Weight = IIf(item("style") = "overall", 2.2, 1.35)
                 If item("style") = "mean" Or item("style") = "target" Then .DashStyle = msoLineDash
             End With
-            If n = 2 Then LineLabel seriesItem
         End If
     Next
     If extra.Exists("linked") Then
@@ -438,7 +387,7 @@ seriesReady:
     StyleChart ch, kind, n
     If kind = "fit" And extra.Exists("traces") Then
         If extra.Exists("linked") Then
-            ch.Axes(xlCategory, xlPrimary).TickLabels.NumberFormat = "0.000"
+            ch.Axes(xlCategory, xlPrimary).TickLabels.NumberFormat = "0.00"
         Else
             ch.Axes(xlCategory, xlPrimary).TickLabelPosition = xlTickLabelPositionNone
         End If

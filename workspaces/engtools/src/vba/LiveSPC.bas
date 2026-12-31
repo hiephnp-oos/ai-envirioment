@@ -130,7 +130,7 @@ Private Sub AddTrace(ByVal ch As Chart, ByVal label As String, ByVal x As Range,
     lineSeries.Name = label
     lineSeries.XValues = x
     lineSeries.Values = y
-    ink = Choose(role, RGB(31, 78, 121), RGB(0, 130, 113), RGB(193, 57, 48), RGB(193, 57, 48), RGB(193, 57, 48))
+    ink = Choose(role, RGB(26, 83, 158), RGB(0, 130, 113), RGB(193, 57, 48), RGB(193, 57, 48), RGB(193, 57, 48))
     With lineSeries
         .Format.Line.ForeColor.RGB = ink
         .Format.Line.Weight = 1.5
@@ -138,7 +138,7 @@ Private Sub AddTrace(ByVal ch As Chart, ByVal label As String, ByVal x As Range,
         If role = 5 Then .Format.Line.Visible = msoFalse
         .MarkerStyle = xlMarkerStyleNone
         If role = 5 Or (role = 1 And x.Rows.Count <= 100) Then
-            .MarkerStyle = xlMarkerStyleCircle
+            .MarkerStyle = IIf(role = 5, xlMarkerStyleCircle, xlMarkerStyleSquare)
             .MarkerSize = IIf(role = 5, 8, 4)
             .MarkerForegroundColor = ink
             .MarkerBackgroundColor = ink
