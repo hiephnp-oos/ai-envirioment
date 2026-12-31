@@ -1,0 +1,4072 @@
+{
+  " all rows": {
+    "en": " all rows",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  " visible only": {
+    "en": " visible only",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "6M|Cause|Status|Evidence or reason": {
+    "en": "6M|Cause|Status|Evidence or reason",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "ANOVA": {
+    "en": "ANOVA",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Acceptable": {
+    "en": "Acceptable",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Active rules": {
+    "en": "Active rules",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Added": {
+    "en": "Added",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Affected rows": {
+    "en": "Affected rows",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "At least two baseline points required.": {
+    "en": "At least two baseline points required.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Baseline": {
+    "en": "Baseline",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Baseline schema mismatch": {
+    "en": "Baseline schema mismatch",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Below threshold": {
+    "en": "Below threshold",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Blank": {
+    "en": "Blank",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Blank key at row ": {
+    "en": "Blank key at row ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Blocked by mixed units": {
+    "en": "Blocked by mixed units",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Cancel": {
+    "en": "Cancel",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Capability": {
+    "en": "Capability",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Capability requires measurements.": {
+    "en": "Capability requires measurements.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Category|Count|Cumulative|80%|Priority|Group": {
+    "en": "Category|Count|Cumulative|80%|Priority|Group",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Cell exceeds Excel text limit.": {
+    "en": "Cell exceeds Excel text limit.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Changed": {
+    "en": "Changed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check data type and order.": {
+    "en": "Check data type and order.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check decimal mark and Nelson rule numbers.": {
+    "en": "Check decimal mark and Nelson rule numbers.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check design size and seed.": {
+    "en": "Check design size and seed.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check limits.": {
+    "en": "Check limits.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check selected sheet bounds.": {
+    "en": "Check selected sheet bounds.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check signs, tolerance and unit.": {
+    "en": "Check signs, tolerance and unit.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check specification limits.": {
+    "en": "Check specification limits.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose Xbar-S for unequal or large groups.": {
+    "en": "Choose Xbar-S for unequal or large groups.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose a data workbook.": {
+    "en": "Choose a data workbook.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose a versioned inspection preset.": {
+    "en": "Choose a versioned inspection preset.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose distinct non-key value columns.": {
+    "en": "Choose distinct non-key value columns.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Combined": {
+    "en": "Combined",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Command": {
+    "en": "Command",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Conditionally acceptable": {
+    "en": "Conditionally acceptable",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Configuration|Baseline rows|History rows|Origin": {
+    "en": "Configuration|Baseline rows|History rows|Origin",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Confirm this rectangle includes one header row.": {
+    "en": "Confirm this rectangle includes one header row.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Continue": {
+    "en": "Continue",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Control": {
+    "en": "Control",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Could not write diagnostic log.": {
+    "en": "Could not write diagnostic log.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Dashboard": {
+    "en": "Dashboard",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Declare one characteristic.": {
+    "en": "Declare one characteristic.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Declare the characteristic and unit.": {
+    "en": "Declare the characteristic and unit.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Declare the expected unit.": {
+    "en": "Declare the expected unit.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Defectives exceed sample.": {
+    "en": "Defectives exceed sample.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Deleted": {
+    "en": "Deleted",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Document an assignable cause.": {
+    "en": "Document an assignable cause.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Duplicate key": {
+    "en": "Duplicate key",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Duplicate keys and source rows: ": {
+    "en": "Duplicate keys and source rows: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Each subgroup needs at least two readings.": {
+    "en": "Each subgroup needs at least two readings.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Empty or duplicate header. Rename it and retry. ": {
+    "en": "Empty or duplicate header. Rename it and retry. ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Empty study": {
+    "en": "Empty study",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "EngTools": {
+    "en": "EngTools",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "EngTools 1.0 - copy only sanitized diagnostics when reporting a problem.": {
+    "en": "EngTools 1.0 - copy only sanitized diagnostics when reporting a problem.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Engine error ": {
+    "en": "Engine error ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Enter a finite decimal using the selected separator.": {
+    "en": "Enter a finite decimal using the selected separator.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Enter a preset name": {
+    "en": "Enter a preset name",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Enter status and supporting evidence or reason.": {
+    "en": "Enter status and supporting evidence or reason.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Enter the stack components and unit.": {
+    "en": "Enter the stack components and unit.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Excel error": {
+    "en": "Excel error",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Exceptions": {
+    "en": "Exceptions",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Excluded": {
+    "en": "Excluded",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Excluded row must start a baseline point.": {
+    "en": "Excluded row must start a baseline point.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Export": {
+    "en": "Export",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Export to ": {
+    "en": "Export to ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "FAIL": {
+    "en": "FAIL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Factor": {
+    "en": "Factor",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "File log": {
+    "en": "File log",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "File too large": {
+    "en": "File too large",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "File|Rows|Missing|Extra|Result": {
+    "en": "File|Rows|Missing|Extra|Result",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Fill log": {
+    "en": "Fill log",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Filled": {
+    "en": "Filled",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Fishbone": {
+    "en": "Fishbone",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Fit ": {
+    "en": "Fit ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Formula-like text will receive an apostrophe. Cancel and save as XLSX to preserve exact text. Count: ": {
+    "en": "Formula-like text will receive an apostrophe. Cancel and save as XLSX to preserve exact text. Count: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Freeze separate studies for different chart types.": {
+    "en": "Freeze separate studies for different chart types.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Frequency mismatch": {
+    "en": "Frequency mismatch",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Frozen": {
+    "en": "Frozen",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group|Left|Right|Count": {
+    "en": "Group|Left|Right|Count",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group|Stage|Point|n|Phase|Value|Center|LCL|UCL|Rules|Spread|Spread center|Spread LCL|Spread UCL|Spread rules|Status|Source row": {
+    "en": "Group|Stage|Point|n|Phase|Value|Center|LCL|UCL|Rules|Spread|Spread center|Spread LCL|Spread UCL|Spread rules|Status|Source row",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group|Stage|n|Mean|s|Ppk|Cpk|Signals|Status|Chart|Method": {
+    "en": "Group|Stage|n|Mean|s|Ppk|Cpk|Signals|Status|Chart|Method",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group|Verdict|Within|Overall|Cp|Cpk|Cpu|Cpl|Pp|Ppk|Ppu|Ppl|Cpm|AD|p|OOS fraction|Observed low ppm|Observed high ppm|Observed ppm|Within low ppm|Within high ppm|Within ppm|Overall low ppm|Overall high ppm|Overall ppm|Pp lower|Pp upper|Ppk lower|Ppk upper|Ppk lower one-sided": {
+    "en": "Group|Verdict|Within|Overall|Cp|Cpk|Cpu|Cpl|Pp|Ppk|Ppu|Ppl|Cpm|AD|p|OOS fraction|Observed low ppm|Observed high ppm|Observed ppm|Within low ppm|Within high ppm|Within ppm|Overall low ppm|Overall high ppm|Overall ppm|Pp lower|Pp upper|Ppk lower|Ppk upper|Ppk lower one-sided",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group|n|Mean|Sample SD|Minimum|Maximum|Chart": {
+    "en": "Group|n|Mean|Sample SD|Minimum|Maximum|Chart",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Headers must be text.": {
+    "en": "Headers must be text.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Hidden rows detected. Yes includes all, No selects visible rows only.": {
+    "en": "Hidden rows detected. Yes includes all, No selects visible rows only.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Histogram": {
+    "en": "Histogram",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Histogram precision collapsed. Rescale the input.": {
+    "en": "Histogram precision collapsed. Rescale the input.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "History": {
+    "en": "Phase History",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "History baseline changed.": {
+    "en": "History baseline changed.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Include a header and select at most 3 million cells.": {
+    "en": "Include a header and select at most 3 million cells.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Included": {
+    "en": "Included",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Incompatible chart. Recommended: ": {
+    "en": "Incompatible chart. Recommended: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Incompatible unit pair": {
+    "en": "Incompatible unit pair",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Input": {
+    "en": "Input",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Input error above 100%": {
+    "en": "Input error above 100%",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Insufficient data": {
+    "en": "Insufficient data",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Interaction pooled": {
+    "en": "Interaction pooled",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid count or subgroup size.": {
+    "en": "Invalid count or subgroup size.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid date": {
+    "en": "Invalid date",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid defaults": {
+    "en": "Invalid defaults",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid header": {
+    "en": "Invalid header",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid inputs": {
+    "en": "Invalid inputs",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid number": {
+    "en": "Invalid number",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid operation": {
+    "en": "Invalid operation",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid or ambiguous measurement": {
+    "en": "Invalid or ambiguous measurement",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid preset name": {
+    "en": "Invalid preset name",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid preset schema": {
+    "en": "Invalid preset schema",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid setting: ": {
+    "en": "Invalid setting: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid settings": {
+    "en": "Invalid settings",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid thresholds.": {
+    "en": "Invalid thresholds.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid timestamp": {
+    "en": "Invalid timestamp",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Issues": {
+    "en": "Issues",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Junk after quoted field": {
+    "en": "Junk after quoted field",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "K": {
+    "en": "K",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Keep each subgroup contiguous within a phase.": {
+    "en": "Keep each subgroup contiguous within a phase.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Key|Field|Before|After|Row A|Row B": {
+    "en": "Key|Field|Before|After|Row A|Row B",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Local application data unavailable": {
+    "en": "Local application data unavailable",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Map exact headers. Separate lists with |. Use yes or no. See Help for methods. ": {
+    "en": "Map exact headers. Separate lists with |. Use yes or no. See Help for methods. ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Map the missing column: ": {
+    "en": "Map the missing column: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Matched": {
+    "en": "Matched",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Measurement": {
+    "en": "Measurement",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Meets threshold": {
+    "en": "Meets threshold",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Merge": {
+    "en": "Merge",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Missing BOM field: ": {
+    "en": "Missing BOM field: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Missing category": {
+    "en": "Missing category",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Missing grouping key": {
+    "en": "Missing grouping key",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Missing identifier": {
+    "en": "Missing identifier",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Missing preset fields": {
+    "en": "Missing preset fields",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Mixed units": {
+    "en": "Mixed units",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Mixed units. Separate before analysis.": {
+    "en": "Mixed units. Separate before analysis.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Negative estimate set to zero": {
+    "en": "Negative estimate set to zero",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Negative lower limits set to zero": {
+    "en": "Negative lower limits set to zero",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Negative quantity": {
+    "en": "Negative quantity",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "No counts.": {
+    "en": "No counts.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "No readable files.": {
+    "en": "No readable files.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "No usable ranges.": {
+    "en": "No usable ranges.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Nominal|Worst case|RSS|Minimum|Maximum|Unit": {
+    "en": "Nominal|Worst case|RSS|Minimum|Maximum|Unit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Normal probability": {
+    "en": "Normal probability",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Normality unresolved or rejected": {
+    "en": "Normality unresolved or rejected",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Not shown (n < 25)": {
+    "en": "Not shown (n < 25)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Numeric ID may have lost leading zeros": {
+    "en": "Numeric ID may have lost leading zeros",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Numeric overflow": {
+    "en": "Numeric overflow",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "OK": {
+    "en": "OK",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Omitted": {
+    "en": "Omitted",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "One-sided specification, no two-sided indices": {
+    "en": "One-sided specification, no two-sided indices",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Open a source workbook.": {
+    "en": "Open a source workbook.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Order must increase. Resolve ties and sort explicitly.": {
+    "en": "Order must increase. Resolve ties and sort explicitly.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Original": {
+    "en": "Original",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Other": {
+    "en": "Other",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Other characteristic": {
+    "en": "Other characteristic",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Output file already exists": {
+    "en": "Output file already exists",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "PASS": {
+    "en": "PASS",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Parameter|Value": {
+    "en": "Parameter|Value",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Pareto": {
+    "en": "Pareto",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Part ID": {
+    "en": "Part ID",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Part|Operator|Interaction|Repeatability": {
+    "en": "Part|Operator|Interaction|Repeatability",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Part|Operator|Trial|Measurement": {
+    "en": "Part|Operator|Trial|Measurement",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "People|Machine|Material|Method|Measurement|Environment": {
+    "en": "People|Machine|Material|Method|Measurement|Environment",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Plot ": {
+    "en": "Plot ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Pooled error": {
+    "en": "Pooled error",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Positive denominator required.": {
+    "en": "Positive denominator required.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Positive tolerance required.": {
+    "en": "Positive tolerance required.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Prefill from selected Control Plan columns Characteristic through Plus, without headers?": {
+    "en": "Prefill from selected Control Plan columns Characteristic through Plus, without headers?",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Preliminary": {
+    "en": "Preliminary",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Preliminary limits cannot be frozen.": {
+    "en": "Preliminary limits cannot be frozen.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Preset": {
+    "en": "Preset",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Preset save failed": {
+    "en": "Preset save failed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Preset verification failed": {
+    "en": "Preset verification failed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Preview": {
+    "en": "Preview",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Production": {
+    "en": "Production",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Provide an order column or confirm row order for one file.": {
+    "en": "Provide an order column or confirm row order for one file.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Ragged input row ": {
+    "en": "Ragged input row ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Renamed": {
+    "en": "Renamed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Repeatability|Operator|Interaction|Part|GRR|Total": {
+    "en": "Repeatability|Operator|Interaction|Part|GRR|Total",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Replace preset? ": {
+    "en": "Replace preset? ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Report exceeds worksheet capacity": {
+    "en": "Report exceeds worksheet capacity",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Require balanced crossed study, minimum 5 x 2 x 2.": {
+    "en": "Require balanced crossed study, minimum 5 x 2 x 2.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Reserve _File and _Row for source references.": {
+    "en": "Reserve _File and _Row for source references.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Resolve mixed units or missing measurements.": {
+    "en": "Resolve mixed units or missing measurements.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Results": {
+    "en": "Results",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Review": {
+    "en": "Review",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Review proposed output. Continue to generate or Cancel to keep only the validated configuration.": {
+    "en": "Review proposed output. Continue to generate or Cancel to keep only the validated configuration.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Review unit": {
+    "en": "Review unit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Right only": {
+    "en": "Right only",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Row": {
+    "en": "Row",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Row|Availability|Performance|Quality yield|OEE|Scrap|Capacity|Status": {
+    "en": "Row|Availability|Performance|Quality yield|OEE|Scrap|Capacity|Status",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Row|Column|Source row": {
+    "en": "Row|Column|Source row",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Row|Field|Original|Reason|Disposition": {
+    "en": "Row|Field|Original|Reason|Disposition",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Row|Original|Unit|Result|Output unit": {
+    "en": "Row|Original|Unit|Result|Output unit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Row|Part ID|Group|Measurement|Unit": {
+    "en": "Row|Part ID|Group|Measurement|Unit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Run Info": {
+    "en": "Run Info",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Schema": {
+    "en": "Schema",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select a frozen EngTools report.": {
+    "en": "Select a frozen EngTools report.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select a rectangle including headers.": {
+    "en": "Select a rectangle including headers.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select a single rectangular range.": {
+    "en": "Select a single rectangular range.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select a smaller sheet.": {
+    "en": "Select a smaller sheet.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select a table with headers first.": {
+    "en": "Select a table with headers first.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select five columns and up to 100 rows.": {
+    "en": "Select five columns and up to 100 rows.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select key fields separated by |": {
+    "en": "Select key fields separated by |",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select numeric specifications.": {
+    "en": "Select numeric specifications.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select second table with headers.": {
+    "en": "Select second table with headers.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select the sheets to combine first.": {
+    "en": "Select the sheets to combine first.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Selection crosses table boundary.": {
+    "en": "Selection crosses table boundary.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Separate unknown or mixed units.": {
+    "en": "Separate unknown or mixed units.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Show table headers.": {
+    "en": "Show table headers.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Signals": {
+    "en": "Signals",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Skipped": {
+    "en": "Skipped",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Small study": {
+    "en": "Small study",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Source": {
+    "en": "Source",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Source|Variance|SD|Study 6s|Study %|Tolerance %": {
+    "en": "Source|Variance|SD|Study 6s|Study %|Tolerance %",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Source|df|SS|MS|F|p": {
+    "en": "Source|df|SS|MS|F|p",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Spread ": {
+    "en": "Spread ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Stable": {
+    "en": "Stable",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Stack": {
+    "en": "Stack",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Stage": {
+    "en": "Stage",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Stage must be contiguous.": {
+    "en": "Stage must be contiguous.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Status": {
+    "en": "Status",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Study": {
+    "en": "Study",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T01": {
+    "en": "Receiving",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T02": {
+    "en": "First Article",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T03": {
+    "en": "NCR",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T04": {
+    "en": "Complaint",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T05": {
+    "en": "Calibration",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T06": {
+    "en": "Supplier",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T07": {
+    "en": "SCAR",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T08": {
+    "en": "Audit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T09": {
+    "en": "Documents",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T10": {
+    "en": "APQP",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T11": {
+    "en": "PPAP",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T12": {
+    "en": "PFMEA",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T13": {
+    "en": "Control Plan",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T14": {
+    "en": "Quality Alert",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T15": {
+    "en": "Work Instruction",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T16": {
+    "en": "Inspection Check Sheet",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T17": {
+    "en": "5 Why",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T18": {
+    "en": "Fishbone",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T19": {
+    "en": "8D",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "T20": {
+    "en": "CAPA",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Target": {
+    "en": "Target",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "The table has no rows.": {
+    "en": "The table has no rows.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Time": {
+    "en": "Time",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Trial": {
+    "en": "Trial",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Two limits and positive sigma required": {
+    "en": "Two limits and positive sigma required",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unacceptable": {
+    "en": "Unacceptable",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unclosed field": {
+    "en": "Unclosed field",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unexpected formula in report": {
+    "en": "Unexpected formula in report",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unexpected quote": {
+    "en": "Unexpected quote",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unit": {
+    "en": "Unit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unknown study type": {
+    "en": "Unknown study type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unmatched": {
+    "en": "Unmatched",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unstack": {
+    "en": "Unstack",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unsupported command.": {
+    "en": "Unsupported command.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unsupported preset version": {
+    "en": "Unsupported preset version",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unsupported workflow sequence or preset.": {
+    "en": "Unsupported workflow sequence or preset.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unused": {
+    "en": "Unused",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use 1 to 48 letters, digits, spaces or hyphens.": {
+    "en": "Use 1 to 48 letters, digits, spaces or hyphens.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use a nonnegative chart offset": {
+    "en": "Use a nonnegative chart offset",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use old>new aliases": {
+    "en": "Use old>new aliases",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use one key=value per line.": {
+    "en": "Use one key=value per line.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use one to five key fields.": {
+    "en": "Use one to five key fields.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use p or u for varying opportunities.": {
+    "en": "Use p or u for varying opportunities.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Variable|Value": {
+    "en": "Variable|Value",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Variation": {
+    "en": "Variation",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Verdict withheld: ": {
+    "en": "Verdict withheld: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Vital few": {
+    "en": "Vital few",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Yes for Inspection Summary, No for Clean Data.": {
+    "en": "Yes for Inspection Summary, No for Clean Data.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Zero GRR, ndc undefined": {
+    "en": "Zero GRR, ndc undefined",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "bom": {
+    "en": "BOM Compare",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "capability": {
+    "en": "Capability",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "clean": {
+    "en": "Clean Data",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "combine": {
+    "en": "Combine Folder",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "combineOpen": {
+    "en": "Combine Sheets",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "compare": {
+    "en": "Compare",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "convert": {
+    "en": "Unit Conversion",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "csv": {
+    "en": "Export CSV",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "dashboard": {
+    "en": "Dashboard",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "design": {
+    "en": "MSA Design",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "engGroup": {
+    "en": "EngTools",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "engTab": {
+    "en": "EngTools",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "fill": {
+    "en": "Unmerge and Fill",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "fish": {
+    "en": "Redraw Fishbone",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "gage": {
+    "en": "MSA ANOVA",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "guide": {
+    "en": "Choose Sample Data for a practice sheet. SPC / Xbar-R creates linked charts next to the selected sheet. For attribute charts, staged studies or frozen limits use Advanced SPC. Hold Shift to choose columns manually. Include constant LSL and USL columns for automatic Capability.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "help": {
+    "en": "Help",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "inspect": {
+    "en": "Inspection Summary",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "menuAnalysis": {
+    "en": "Analysis",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "menuData": {
+    "en": "Data",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "menuEngineering": {
+    "en": "Engineering",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "menuQuality": {
+    "en": "Quality",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "menuRun": {
+    "en": "Run",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "menuTemplates": {
+    "en": "Templates",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "menuTools": {
+    "en": "Tools",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "merge": {
+    "en": "Merge by Key",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "newrun": {
+    "en": "New Run",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "oee": {
+    "en": "Yield and OEE",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "pareto": {
+    "en": "Pareto",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "pdf": {
+    "en": "Export PDF",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "preset": {
+    "en": "Run Preset",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "preset.": {
+    "en": "preset.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "save": {
+    "en": "Save Preset",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "settings": {
+    "en": "Settings",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "size range ": {
+    "en": "size range ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "spc": {
+    "en": "SPC / Xbar-R",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "spec": {
+    "en": "Spec Check and Trial",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "split": {
+    "en": "Split",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "stack": {
+    "en": "Stack",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tolerance": {
+    "en": "Tolerance Stack",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "unstack": {
+    "en": "Unstack",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "update": {
+    "en": "Update Chart",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "workflow": {
+    "en": "Saved Workflows",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d7d232144f945b6b": {
+    "en": "Part number",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0bab1e5b85f9a43b": {
+    "en": "Part name",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2e516d68f42f3e35": {
+    "en": "Revision",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_bf3763383aaf4306": {
+    "en": "Customer",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_72e2f03367f77cb2": {
+    "en": "Supplier",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_1bb8ca64720e8e80": {
+    "en": "Prepared by",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_99c40ab405926cb5": {
+    "en": "Date",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c2b727faa8d2a08b": {
+    "en": "10 APQP   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_631fd1aa223b2fd2": {
+    "en": "Complete Common Data first. Fill teal cells. Protected cells contain headings, prompts and formulas.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_6bdf63f6bd156572": {
+    "en": "Use a separate copy for each issue or submission. Record evidence references. Verify criteria with the customer.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8f4305eaf3f44eb5": {
+    "en": "Enter positive tolerance magnitudes. Blank readings stay unassessed. Review all results before release.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_57f240d9015056ce": {
+    "en": "Score inputs are 0–100. Weights are 50% quality, 30% delivery and 20% response. A ≥ 90, B ≥ 75.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2408d6cad2390b6f": {
+    "en": "Use approved S, O, D and AP criteria. This file contains no rating tables. Flags use a seven day warning.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c407f81e8b131974": {
+    "en": "Enter evidence or rejection reason before selecting Verified or Rejected. Use Redraw with the Causes table.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_6922848e249ae31a": {
+    "en": "Timing uses the earliest planned start. Insert pictures over shaded boxes. Save as a new .xlsx file.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_bded34e01b770d51": {
+    "en": "10 APQP   /   Phase checklist     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_46342ec1eec9d78d": {
+    "en": "Phase",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b8b36626982cd062": {
+    "en": "Deliverable",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4b1b8aa3608a26da": {
+    "en": "Owner",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9071738f145962a6": {
+    "en": "Due",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_920e413c7d411b61": {
+    "en": "Status",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_03867aea70acaf4c": {
+    "en": "Evidence",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_21cc305095786cd3": {
+    "en": "Planning",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_3f6183636b33a887": {
+    "en": "Product development",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_499cd3dde2ee5a06": {
+    "en": "Process development",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_68e1ca575295bb56": {
+    "en": "Validation",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_aac77df347205252": {
+    "en": "Feedback",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_3a7a8db71eae97f1": {
+    "en": "10 APQP   /   Timing plan     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_38da1505ca837328": {
+    "en": "Activity",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e4bb9f1ece9af926": {
+    "en": "Start",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a6c7a84baa6750fc": {
+    "en": "Finish",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4bb48e76f19de6eb": {
+    "en": "W1",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_1561686098292529": {
+    "en": "W2",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_21ae0589b723c614": {
+    "en": "W3",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d402e00bd58e4abf": {
+    "en": "W4",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_713aeb7f49249d88": {
+    "en": "W5",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9fc0213d9016fbe1": {
+    "en": "W6",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ecd4e1a16491e8c8": {
+    "en": "W7",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b0e1b004d766f661": {
+    "en": "W8",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c6e211936a6d191b": {
+    "en": "W9",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_79951fb8badf38a8": {
+    "en": "W10",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9b49a11e1ed9a797": {
+    "en": "W11",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_54d28c32a70fd24c": {
+    "en": "W12",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9cae44576612cbd2": {
+    "en": "W13",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8b23947626554fe1": {
+    "en": "W14",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0b0d87d4a9f4429c": {
+    "en": "W15",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f8d1035065908f10": {
+    "en": "W16",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4947a4413d4bf0f5": {
+    "en": "W17",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c78f6ce28a6a72fc": {
+    "en": "W18",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_840b0156cd6d372e": {
+    "en": "W19",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_cb84029698ce77ee": {
+    "en": "W20",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8e06c05c6d60de5c": {
+    "en": "W21",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_48fdd3aa4c192a6c": {
+    "en": "W22",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e97e6a7b7e3eda2f": {
+    "en": "W23",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f821c38a822a04c0": {
+    "en": "W24",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b9dbf72aefbace74": {
+    "en": "W25",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_50e47e2ec69f6e6b": {
+    "en": "W26",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c2840686bffe3dc8": {
+    "en": "17 Five Why   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4b61a3e490c772ad": {
+    "en": "17 Five Why   /   Five Why     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a1c5ae7bcb34bbf4": {
+    "en": "Problem",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8b67310b6b2decc2": {
+    "en": "Why level",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7ba6317aefb0fec5": {
+    "en": "Cause",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_274cb149fa76a0e4": {
+    "en": "Evidence or reason",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_64cff1319d2fd2cb": {
+    "en": "Action",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4e28c9de2e3959f0": {
+    "en": "17 Five Why   /   Three legs     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7c94ee113e1b5cd3": {
+    "en": "Leg",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_373a0cebbc9cdfac": {
+    "en": "Occurrence",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d790125e304e04ac": {
+    "en": "Non-detection",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_bc6f0a438dc92cd1": {
+    "en": "Systemic",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_91dc4c9f096f4a7b": {
+    "en": "12 PFMEA   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_cfbb340bc9e455ca": {
+    "en": "12 PFMEA   /   PFMEA     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_125dd7d7f1e3d786": {
+    "en": "Process ID",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7203c2b3dad364dc": {
+    "en": "Structure",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c803710302d5769d": {
+    "en": "Function",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_1c438c10f26f0455": {
+    "en": "Characteristic",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2252d5cf93767a43": {
+    "en": "Effect",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_5e23ec6a300dc60a": {
+    "en": "Mode",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9648191a0606526e": {
+    "en": "Prevention",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e3818c7886164dae": {
+    "en": "Detection",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8de0b3c47f112c59": {
+    "en": "S",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c4694f2e93d5c4e7": {
+    "en": "O",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_3f39d5c348e5b79d": {
+    "en": "D",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_84810bfea2375dab": {
+    "en": "AP",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_72244ea575fa305d": {
+    "en": "Optimization",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_dc609e3b9f1074a5": {
+    "en": "Residual AP",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f69615eecdc589ff": {
+    "en": "06 Supplier   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_752b32aa0d60073d": {
+    "en": "06 Supplier   /   Scorecard     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_1b2c08a8733d7ff1": {
+    "en": "Quality",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_52bfe584a5fc4505": {
+    "en": "Delivery",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_81c4ac5eed50fa4c": {
+    "en": "Responsiveness",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_38e5a46cbc5ad328": {
+    "en": "Score",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_839e20fb3599fc74": {
+    "en": "Grade",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_1c205cbb90e19abd": {
+    "en": "Review date",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2134ef968505b173": {
+    "en": "06 Supplier   /   Approved suppliers     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b073f6c68ef87211": {
+    "en": "Scope",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ba1658539fe1a7ed": {
+    "en": "Approval date",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_6956d81401b84d01": {
+    "en": "Expiry",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_bd4a0e8a5e6cbc02": {
+    "en": "16 Inspection Check Sheet   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7e57f65fc84ac9cf": {
+    "en": "16 Inspection Check Sheet   /   Inspection     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4e545960f1bffc13": {
+    "en": "Unit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_1b9ffa43806608e6": {
+    "en": "Nominal",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9befa3c6323990ca": {
+    "en": "Minus",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8a7843789f8d740a": {
+    "en": "Plus",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8316577de0372822": {
+    "en": "Sample 1",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ae8e4dd7da6473ba": {
+    "en": "Sample 2",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_dd5b8c47bc26837b": {
+    "en": "Sample 3",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d63134bb50d48712": {
+    "en": "Sample 4",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a0bec99d8dfd9372": {
+    "en": "Sample 5",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_beca1a764ebbc70c": {
+    "en": "Sample 6",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_36a1fa84f107a602": {
+    "en": "Sample 7",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_14e256139177ac0d": {
+    "en": "Sample 8",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_3c158a82a7eb2b4b": {
+    "en": "Sample 9",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d2bacc7e8380a4a5": {
+    "en": "Sample 10",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4a36f89dafb0a101": {
+    "en": "Verdict",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_cce27be6db170256": {
+    "en": "20 CAPA   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_10c94deda0ca4f57": {
+    "en": "20 CAPA   /   Register     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_3843971dcfdee508": {
+    "en": "ID",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0e570ca6fabe24f9": {
+    "en": "Source",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_48dc76dfa23ae03f": {
+    "en": "Issue",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_83b897b505d57404": {
+    "en": "Root cause",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ca2f55c8e8509ec0": {
+    "en": "Correction",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_552127973f8424e1": {
+    "en": "Flag",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2997a4da4107db02": {
+    "en": "Effectiveness",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d32420ddba8b8ecf": {
+    "en": "Closed date",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_37bac4952becf21a": {
+    "en": "Count",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ed077f3d8125d60d": {
+    "en": "Open",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c1f88e9d6c4145cf": {
+    "en": "In progress",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c21ead0614e7e1b7": {
+    "en": "Closed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ba7fe50304956938": {
+    "en": "OVERDUE",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_73c93f35e0315f5d": {
+    "en": "DUE SOON",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ef74d36282cf8573": {
+    "en": "13 Control Plan   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_3f7368c34127757e": {
+    "en": "13 Control Plan   /   Control Plan     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_52a0f9b65b278850": {
+    "en": "Method",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f6d8f4c86cebb44b": {
+    "en": "Gauge",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_12213271267f4b0b": {
+    "en": "Sample size",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_16b6668d9831a1b8": {
+    "en": "Frequency",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d8be728bfd055a85": {
+    "en": "Reaction",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a788af515bef9a6b": {
+    "en": "05 Calibration   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2210f1155c148fd4": {
+    "en": "05 Calibration   /   Register     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8ea0949377f7f900": {
+    "en": "Serial",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_15b61974b2707a7b": {
+    "en": "Location",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c982b23dfadd0a00": {
+    "en": "Last check",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e84989000f703ad0": {
+    "en": "Interval months",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0c91ad004023abe4": {
+    "en": "05 Calibration   /   History     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_5db7aa44afa593cf": {
+    "en": "As found",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_05ada43e3981e298": {
+    "en": "As left",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2a93a8a442e305e8": {
+    "en": "Certificate",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_6e7d50e84f4731ef": {
+    "en": "Result",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9041ccc41723dbc9": {
+    "en": "Technician",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c3a3699787c22ba5": {
+    "en": "19 Eight D   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_37577a0877e299a0": {
+    "en": "19 Eight D   /   Register     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4ef33b7d60354d4c": {
+    "en": "Customer ref",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_3f53871b0838bdf3": {
+    "en": "Leader",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f77ac453d959dbc6": {
+    "en": "Closure verification",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ebf95e746037051d": {
+    "en": "19 Eight D   /   Eight D     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a1b14db94434084b": {
+    "en": "Discipline",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9061383b8e228ef3": {
+    "en": "Response",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7140f4f19dec5259": {
+    "en": "Verification",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e5589f7401172380": {
+    "en": "D0 Prepare",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_5141065db8134b1f": {
+    "en": "D1 Team",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e6fbdeb3542cd860": {
+    "en": "D2 Problem",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a0c8d4ecf19afd08": {
+    "en": "D3 Containment",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ca20722336782fac": {
+    "en": "D4 Occurrence",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_db0cafeb423eb22f": {
+    "en": "D4 Non-detection",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e3785568e8f0a460": {
+    "en": "D5 Permanent action",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_823537a03dedb9ea": {
+    "en": "D6 Verify effectiveness",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4362a0eeada79619": {
+    "en": "D7 Prevent recurrence",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_5919501698275dd8": {
+    "en": "D8 Closure",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a6d8e82fc1937cf5": {
+    "en": "09 Documents   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_45ab051d4274f223": {
+    "en": "09 Documents   /   Register     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d6bd8c0aeee80fed": {
+    "en": "Document",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b72f883ae384dd16": {
+    "en": "Previous revision",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c0bf75bd78bf9572": {
+    "en": "Change",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a4068889867e0d25": {
+    "en": "Effective date",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8e838c460986340d": {
+    "en": "Approved by",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c69cdd11d0128740": {
+    "en": "09 Documents   /   History     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d95082a2ee57f3e4": {
+    "en": "Author",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_147fb813a2515718": {
+    "en": "Approval",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e63d313f8a1ae574": {
+    "en": "15 Work Instruction   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_bd123c3db69aa10e": {
+    "en": "15 Work Instruction   /   Steps     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8e6a6cca7aae1d1e": {
+    "en": "Step",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0f044feb6ca7d676": {
+    "en": "Operation",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_54131fffa7df0e94": {
+    "en": "Key point",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2e53bdcd0740867b": {
+    "en": "Tool",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d178b66a4601885b": {
+    "en": "Quality checkpoint",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d84eebada93efee1": {
+    "en": "Photo",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_6d1bc8fa0b931fac": {
+    "en": "15 Work Instruction   /   Revision history     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_11f9e11109feb8a4": {
+    "en": "18 Fishbone   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_de3952fc7735772d": {
+    "en": "18 Fishbone   /   Causes     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_fd3b2b0049d82d7f": {
+    "en": "6M",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7db20897053bb278": {
+    "en": "People",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8f1cc42d7c1ceb0c": {
+    "en": "Machine",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_616cb218a65b982f": {
+    "en": "Material",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_385165e2ff598045": {
+    "en": "Measurement",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9e471951a1b4106e": {
+    "en": "Environment",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ad8167b832a62a9f": {
+    "en": "18 Fishbone   /   Action log     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_bf7ec5083df2f63c": {
+    "en": "08 Audit   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7e151db3f65d969a": {
+    "en": "08 Audit   /   Register     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_024dc204d7ba77a8": {
+    "en": "Area",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_797021cd22bdd11b": {
+    "en": "Clause",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_59d032ea6dfc4496": {
+    "en": "Finding",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_a55d16b6804fc494": {
+    "en": "08 Audit   /   Schedule     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_37b3b31a9fbe0c8f": {
+    "en": "Planned date",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_465b5967e292896b": {
+    "en": "Auditor",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d7f9cbf17d024adc": {
+    "en": "Actual date",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_5fc2da063f752ca2": {
+    "en": "08 Audit   /   Checklist     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e083bd83e9d3e97e": {
+    "en": "Process",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_289aff12b04274cb": {
+    "en": "Question",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e47ef61763eb95ee": {
+    "en": "Finding ID",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_3d16d12861315ab3": {
+    "en": "How is the current revision identified?",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c1646ca1c565ac8a": {
+    "en": "Where are rejected parts isolated?",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_5a0c3acee2be9406": {
+    "en": "What confirms the gauge was in date?",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_1d15b9ec302d0b7c": {
+    "en": "How was the last action verified?",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_5ff5700a09f47af9": {
+    "en": "11 PPAP   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0890c7340fc82233": {
+    "en": "11 PPAP   /   Summary     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_06de214a3c38c973": {
+    "en": "Submission reason",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_1709305c9fa966d1": {
+    "en": "Level",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_98a3846626442b48": {
+    "en": "Part family",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ef855f795a7e2c74": {
+    "en": "Manufacturing location",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_640ae4baf96061fe": {
+    "en": "Decision",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d29f46772c4aaacb": {
+    "en": "Reviewer",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_30bd0cd5edbe68ea": {
+    "en": "11 PPAP   /   Elements     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4e5b548d6d61f000": {
+    "en": "Element",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4850b174b713d88c": {
+    "en": "Required",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_558dd534c26f789f": {
+    "en": "Design record",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_af0017fddbdcb84d": {
+    "en": "Engineering changes",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ab0b3094d03ecb4c": {
+    "en": "Technical authorization",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_868272eaa0f2de2f": {
+    "en": "Design risks",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9822fb48b29118cc": {
+    "en": "Process flow",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b2b4f94238e0dca9": {
+    "en": "Process risks",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ad0b42478954f3bd": {
+    "en": "Control plan",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4e54193598ba33e6": {
+    "en": "Measurement studies",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9c6e77ba989ab966": {
+    "en": "Dimensional evidence",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_327b0efc672d5481": {
+    "en": "Test reports",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_658334d9a5683d73": {
+    "en": "Initial studies",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_79b546e94ed8838a": {
+    "en": "Laboratory scope",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_fd9c23ff439cccf2": {
+    "en": "Appearance review",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c766bcbf962d00df": {
+    "en": "Product samples",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_fe69df89951d9707": {
+    "en": "Reference sample",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_20505e14f733c4a6": {
+    "en": "Checking aids",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_eefe9c73a0eadc7d": {
+    "en": "Customer additions",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_348c4c9dd4d80898": {
+    "en": "Submission declaration",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0046d643b4d9b592": {
+    "en": "11 PPAP   /   Dimensional     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_463816d07097e1a7": {
+    "en": "Reading",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f7186f6217856c09": {
+    "en": "11 PPAP   /   Material tests     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f5f5690b0ecc41d3": {
+    "en": "Requirement",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b6ce788d9786917c": {
+    "en": "Report",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4791ad619b662197": {
+    "en": "11 PPAP   /   Performance tests     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_532eaabd9574880d": {
+    "en": "Test",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_97d4be8960698f97": {
+    "en": "Conditions",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9fe35d7dc93f29b4": {
+    "en": "14 Quality Alert   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_6eae0b2951f04f6a": {
+    "en": "14 Quality Alert   /   Alert     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_68e6cf9102420831": {
+    "en": "Defect",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0711a8d636e4c068": {
+    "en": "Risk",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7077ae0db44b6341": {
+    "en": "Affected lots",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8011803c077c7457": {
+    "en": "Containment",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_edc82e8104e3ac27": {
+    "en": "Required check",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c592bc23bf9e6821": {
+    "en": "Defect photo",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2bb4fb71f5908c7b": {
+    "en": "OK photo",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_287df5caefa8ef62": {
+    "en": "14 Quality Alert   /   Acknowledgment     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_14014e6a57032789": {
+    "en": "Employee",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2e544a292f6979ed": {
+    "en": "Shift",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f1a73e2204a11407": {
+    "en": "Signature",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9f085ee951ec6ad8": {
+    "en": "Trainer",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_09bd637acbc36497": {
+    "en": "01 Receiving   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_493512704c665ca0": {
+    "en": "01 Receiving   /   Receiving     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_23ea1b1beb5529f4": {
+    "en": "Lot",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_72d549da2ec6691c": {
+    "en": "PO",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_822bab8d41bca8d7": {
+    "en": "Quantity",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f855b0a61e476e04": {
+    "en": "Inspected",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_aea4a04a80426ed8": {
+    "en": "Rejected",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_da188e3b1cefc8a7": {
+    "en": "Inspector",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b2f6f463b2f9b04d": {
+    "en": "01 Receiving   /   Lot checklist     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9d60841e0a7891df": {
+    "en": "Check",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_999f23fcd7bec707": {
+    "en": "Identity",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0d62bb01df4edd95": {
+    "en": "Packaging",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_914182d5e25f69e1": {
+    "en": "Dimensions",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_7e679137510b68f5": {
+    "en": "03 NCR   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_02bd34adc426ece7": {
+    "en": "03 NCR   /   Register     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b19fb8d1b395b333": {
+    "en": "Opened",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_9ead9fb8e774e573": {
+    "en": "Nonconformity",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_8881fc89a1e24959": {
+    "en": "Disposition",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_204a5eb2cd28bcfd": {
+    "en": "Cost",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_359472e528f1926c": {
+    "en": "Age days",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_f39a526e87604300": {
+    "en": "Total cost",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c32e042c43479aae": {
+    "en": "Mean age",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_912707a9fafdc4e9": {
+    "en": "Rework",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_6b0143d03864993f": {
+    "en": "Return",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c47d5f269809f5f6": {
+    "en": "Scrap",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2cbbfe890bb5de37": {
+    "en": "Concession",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4578ee02cf835ebb": {
+    "en": "03 NCR   /   NCR form     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_26b6af2ae1a5acea": {
+    "en": "NCR ID",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_526e0087cc3f254d": {
+    "en": "Description",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_2cbb87fa384a825d": {
+    "en": "07 SCAR   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c020a3403e34f5be": {
+    "en": "07 SCAR   /   Register     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0221e48751889912": {
+    "en": "Issued",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_35bffa661010efdf": {
+    "en": "07 SCAR   /   Request form     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_43dd2dc9e576e010": {
+    "en": "SCAR ID",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0224f0860b956f47": {
+    "en": "Observed gap",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_aafa11b9fc1d0c81": {
+    "en": "Containment due",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_0c07ea4f65411994": {
+    "en": "Cause evidence",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_583317a2bfb36c71": {
+    "en": "Permanent action",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_c779c6eb746c999c": {
+    "en": "Effectiveness evidence",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_d5ab7e5b8140443d": {
+    "en": "02 First Article   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_aa6473976073bb7c": {
+    "en": "02 First Article   /   Accountability     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_82d6260f699ad1ae": {
+    "en": "Drawing zone",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ec0808363d8709ee": {
+    "en": "04 Complaint   /   EngTools 1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_ef44f5268892074c": {
+    "en": "04 Complaint   /   Register     1.0",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_4ef3a9d7c883d254": {
+    "en": "Target hours",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_722b67b214eff94a": {
+    "en": "Response due",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_24ff6b6fd641dbb8": {
+    "en": "Response sent",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_b335ac5223ccc41a": {
+    "en": "Response flag",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "tpl_e49a6f7d3cd91071": {
+    "en": "CAPA or 8D",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "rangePdf": {
+    "en": "Range to PDF",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "rangeCsv": {
+    "en": "Range to CSV",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid engine string length": {
+    "en": "The calculation engine returned an invalid string length or address.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group|Stage|n|Mean|s|Ppk|Cpk|Signals|Status|Chart|Method|Flagged points": {
+    "en": "Group|Stage|n|Mean|s|Ppk|Cpk|Signals|Status|Chart|Method|Flagged points",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Invalid 6M category at row ": {
+    "en": "Invalid 6M category at row ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Save settings": {
+    "en": "Save settings",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Settings saved": {
+    "en": "Settings saved",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use a different preset name.": {
+    "en": "Use a different preset name.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Settings are invalid. Back up and move this file before retrying: ": {
+    "en": "Settings are invalid. Back up and move this file before retrying: ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use one key=value per line. Separate lists with |.": {
+    "en": "Use one key=value per line. Separate lists with |.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Reset fields": {
+    "en": "Reset fields",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Analysis defaults": {
+    "en": "Analysis defaults",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Study design and limits": {
+    "en": "Study design and limits",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use a dot for thresholds. Decimal mark applies to imported measurements.": {
+    "en": "Use a dot for thresholds. Decimal mark applies to imported measurements.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_decimal": {
+    "en": "Decimal mark",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_thousands": {
+    "en": "Thousands separator",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_rules": {
+    "en": "Nelson rules (1-8)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_limit": {
+    "en": "Chart limit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_cpk": {
+    "en": "Cpk threshold",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_ppk": {
+    "en": "Ppk threshold",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_confidence": {
+    "en": "Confidence (0-1)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_alpha": {
+    "en": "Alpha (0-1)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_good": {
+    "en": "Good GRR (%)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_conditional": {
+    "en": "Conditional GRR (%)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_ndc": {
+    "en": "Minimum ndc",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_bars": {
+    "en": "Pareto bars",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_parts": {
+    "en": "Parts (min 5)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_operators": {
+    "en": "Operators (min 2)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_trials": {
+    "en": "Trials (min 2)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_characteristicColumn": {
+    "en": "Characteristic column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_characteristic": {
+    "en": "Characteristic",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_id": {
+    "en": "Part ID",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_lot": {
+    "en": "Lot",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_measure": {
+    "en": "Values",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_unit": {
+    "en": "Unit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_unitColumn": {
+    "en": "Unit column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_machine": {
+    "en": "Machine",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_supplier": {
+    "en": "Supplier",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_product": {
+    "en": "Product",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_timestamp": {
+    "en": "Timestamp",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_poolLots": {
+    "en": "Pool lots",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_poolMachines": {
+    "en": "Pool machines",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_keys": {
+    "en": "Key columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_trim": {
+    "en": "Trim columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_offset": {
+    "en": "Skip first groups",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_type": {
+    "en": "Data type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_groups": {
+    "en": "Group by (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_order": {
+    "en": "Order by",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_orderType": {
+    "en": "Order format",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_tie": {
+    "en": "Break ties by",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_rowOrder": {
+    "en": "Use current row order",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_subgroup": {
+    "en": "Subgroup (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_size": {
+    "en": "Sample size column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_stage": {
+    "en": "Stage",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_chart": {
+    "en": "Chart type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_exclude": {
+    "en": "Exclude source row",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_cause": {
+    "en": "Reason for exclusion",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_freeze": {
+    "en": "Freeze baseline",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_lsl": {
+    "en": "Lower spec limit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_usl": {
+    "en": "Upper spec limit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_target": {
+    "en": "Target (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_study": {
+    "en": "Study type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_numeric": {
+    "en": "Numeric columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_dates": {
+    "en": "Date columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_aliases": {
+    "en": "Header aliases",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_recursive": {
+    "en": "Include subfolders",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_values": {
+    "en": "Value columns",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_variable": {
+    "en": "Variable column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_value": {
+    "en": "Value column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_files": {
+    "en": "Save separate files",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_seed": {
+    "en": "Seed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_part": {
+    "en": "Part",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_operator": {
+    "en": "Operator",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_trial": {
+    "en": "Trial",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_tolerance": {
+    "en": "Tolerance (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_category": {
+    "en": "Categories",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_count": {
+    "en": "Counts (optional)",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_to": {
+    "en": "Convert to",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_steps": {
+    "en": "Workflow steps",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_preset": {
+    "en": "Preset",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "rows": {
+    "en": "rows",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "points": {
+    "en": "points",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "flagged": {
+    "en": "flagged",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "total": {
+    "en": "total",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "categories reach 80%": {
+    "en": "categories reach 80%",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Measurements and specifications": {
+    "en": "Measurements and specifications",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Individuals": {
+    "en": "Individuals",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Moving range": {
+    "en": "Moving range",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Charts": {
+    "en": "Charts",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "More options": {
+    "en": "More options",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Back": {
+    "en": "Back",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Worksheet order": {
+    "en": "Worksheet order",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select columns from the highlighted data.": {
+    "en": "Select columns from the highlighted data.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose the columns to plot. Leave subgroup empty for individual readings.": {
+    "en": "Choose the columns to plot. Leave subgroup empty for individual readings.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Enter one or both specification limits in the same unit as the readings.": {
+    "en": "Enter one or both specification limits in the same unit as the readings.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Leave counts empty to count occurrences of each category.": {
+    "en": "Leave counts empty to count occurrences of each category.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "For multiple columns, separate names with |.": {
+    "en": "For multiple columns, separate names with |.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Create chart": {
+    "en": "Create chart",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Generate report": {
+    "en": "Generate report",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Observations": {
+    "en": "Observations",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Frequency": {
+    "en": "Frequency",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Sample": {
+    "en": "Sample",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Count": {
+    "en": "Count",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Range": {
+    "en": "Range",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "CL": {
+    "en": "CL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "LCL": {
+    "en": "LCL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "UCL": {
+    "en": "UCL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Analysis": {
+    "en": "Analysis",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check the selected columns.": {
+    "en": "Check the selected columns.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Data source": {
+    "en": "Data source",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Chart review": {
+    "en": "Chart review",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Reading": {
+    "en": "Reading",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Rule": {
+    "en": "Rule",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use the current row order": {
+    "en": "Use the current row order",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Control charts": {
+    "en": "Control charts",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Specification limits": {
+    "en": "Specification limits",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Plot": {
+    "en": "Plot",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "R": {
+    "en": "R",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Fit": {
+    "en": "Fit",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Record": {
+    "en": "Record",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Run": {
+    "en": "Run",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Readings": {
+    "en": "Readings",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Chart type": {
+    "en": "Chart type",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Values": {
+    "en": "Values",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Order by": {
+    "en": "Order by",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Subgroup": {
+    "en": "Subgroup",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group": {
+    "en": "Group",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Recommended chart": {
+    "en": "Recommended chart",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Diagnostics": {
+    "en": "Diagnostics",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Unspecified": {
+    "en": "Unspecified",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Multiple specification values in ": {
+    "en": "Multiple specification values in ",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "At least two readings are required.": {
+    "en": "At least two readings are required.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select numeric readings without blanks.": {
+    "en": "Select numeric readings without blanks.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Distribution": {
+    "en": "Distribution",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered|Reference": {
+    "en": "Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered|Reference",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Group|Left|Right|Count|Center|Overall|Within": {
+    "en": "Group|Left|Right|Count|Center|Overall|Within",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Cpk": {
+    "en": "Cpk",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Ppk": {
+    "en": "Ppk",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Cp": {
+    "en": "Cp",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Pp": {
+    "en": "Pp",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Study details": {
+    "en": "Study details",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Sample size": {
+    "en": "Sample size",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Mean": {
+    "en": "Mean",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Within SD": {
+    "en": "Within SD",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Overall SD": {
+    "en": "Overall SD",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "LSL": {
+    "en": "LSL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "USL": {
+    "en": "USL",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Out of spec": {
+    "en": "Out of spec",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Outside plot": {
+    "en": "Outside plot",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use a writable workbook with unprotected structure.": {
+    "en": "Use a writable workbook with unprotected structure.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Random seed": {
+    "en": "Random seed",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select one rectangle with readings.": {
+    "en": "Select one rectangle with readings.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Live SPC": {
+    "en": "Live SPC",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Check the subgroup size and row count.": {
+    "en": "Check the subgroup size and row count.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "The number of readings must be divisible by the subgroup size.": {
+    "en": "The number of readings must be divisible by the subgroup size.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "The selection contains hidden rows. Include all rows?": {
+    "en": "The selection contains hidden rows. Include all rows?",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Copied readings   /   Edit values below": {
+    "en": "Copied readings   /   Edit values below",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Only the first n columns are used. One row per group.": {
+    "en": "Only the first n columns are used. One row per group.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "First n readings": {
+    "en": "First n readings",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Sigma multiplier": {
+    "en": "Sigma multiplier",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Center": {
+    "en": "Center",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Mean range": {
+    "en": "Mean range",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "R1 beyond limits   /   R2 nine on one side   /   Edit green cells to recalculate": {
+    "en": "R1 beyond limits   /   R2 nine on one side   /   Edit green cells to recalculate",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Xbar": {
+    "en": "Xbar",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Rule X": {
+    "en": "Rule X",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Rule R": {
+    "en": "Rule R",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "opt_": {
+    "en": "opt_",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "samples": {
+    "en": "Sample Data",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose a study. A new sheet will be added next to your current sheet.": {
+    "en": "Choose a study. A new sheet will be added next to your current sheet.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Create sample": {
+    "en": "Create sample",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Use an integer seed from 1 to 2147483646.": {
+    "en": "Use an integer seed from 1 to 2147483646.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select readings. Each row can be a subgroup, or split one column into consecutive groups.": {
+    "en": "Select readings. Each row can be a subgroup, or split one column into consecutive groups.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select": {
+    "en": "Select",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "First row contains headers": {
+    "en": "First row contains headers",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Readings per group": {
+    "en": "Readings per group",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Each row is a subgroup": {
+    "en": "Each row is a subgroup",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Each row except the first column": {
+    "en": "Each row except the first column",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Advanced SPC": {
+    "en": "Advanced SPC",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Xbar-R by row": {
+    "en": "Xbar-R by row",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Choose the measurement column.": {
+    "en": "Choose the measurement column.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Xbar-R / 30 x 5": {
+    "en": "Xbar-R / 30 x 5",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "I-MR / 100": {
+    "en": "I-MR / 100",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Gage R&R / 10 x 3 x 3": {
+    "en": "Gage R&R / 10 x 3 x 3",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Capability / 125": {
+    "en": "Capability / 125",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Pareto / 6": {
+    "en": "Pareto / 6",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "OEE / 20": {
+    "en": "OEE / 20",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Select the data rectangle only, without entire columns or rows.": {
+    "en": "Select the data rectangle only, without entire columns or rows.",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Minimum": {
+    "en": "Minimum",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Maximum": {
+    "en": "Maximum",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Median": {
+    "en": "Median",
+    "vi": "",
+    "zh-Hans": ""
+  },
+  "Observed range": {
+    "en": "Observed range",
+    "vi": "",
+    "zh-Hans": ""
+  }
+}

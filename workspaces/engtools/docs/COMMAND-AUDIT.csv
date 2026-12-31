@@ -1,0 +1,54 @@
+﻿Menu,Command,ID,Portable scope,Windows acceptance
+Run,New Run,newrun,Route and configuration round trip,PENDING
+Run,Save Preset,save,VBA route only,PENDING
+Run,Run Preset,preset,VBA route only,PENDING
+Run,Clean Data,clean,Route and configuration round trip,PENDING
+Data,Combine Folder,combine,Route and configuration round trip,PENDING
+Data,Combine Sheets,combineOpen,Route and configuration round trip,PENDING
+Data,Split,split,Route and configuration round trip,PENDING
+Data,Compare,compare,Route and configuration round trip,PENDING
+Data,Merge by Key,merge,Route and configuration round trip,PENDING
+Data,Stack,stack,Route and configuration round trip,PENDING
+Data,Unstack,unstack,Route and configuration round trip,PENDING
+Data,Unmerge and Fill,fill,Route and configuration round trip,PENDING
+Data,Range to PDF,rangePdf,VBA route only,PENDING
+Data,Range to CSV,rangeCsv,Route and CSV encoder,PENDING
+Data,Export PDF,pdf,VBA route only,PENDING
+Data,Export CSV,csv,Route and CSV encoder,PENDING
+Analysis,SPC / Xbar-R,spc,"Linked sheet formulas, subgroup bounds and advanced engine",PENDING
+Analysis,Update Chart,update,Route and configuration round trip,PENDING
+Analysis,Capability,capability,Seeded indices + histogram counts + axis alignment + wide and near limits,PENDING
+Analysis,Dashboard,dashboard,Route and configuration round trip,PENDING
+Analysis,MSA Design,design,Route and configuration round trip,PENDING
+Analysis,MSA ANOVA,gage,Route and configuration round trip,PENDING
+Analysis,Pareto,pareto,Route and configuration round trip,PENDING
+Analysis,Sample Data,samples,Six seeded data generators and downstream checks,PENDING
+Quality,5 Why,T17,Route and template structure,PENDING
+Quality,Fishbone,T18,Route and template structure,PENDING
+Quality,Redraw Fishbone,fish,Route and configuration round trip,PENDING
+Quality,8D,T19,Route and template structure,PENDING
+Quality,CAPA,T20,Route and template structure,PENDING
+Engineering,BOM Compare,bom,Route and configuration round trip,PENDING
+Engineering,Tolerance Stack,tolerance,Route and configuration round trip,PENDING
+Engineering,Unit Conversion,convert,Route and configuration round trip,PENDING
+Engineering,Spec Check and Trial,spec,Route and configuration round trip,PENDING
+Engineering,Yield and OEE,oee,Route and configuration round trip,PENDING
+Templates,Receiving,T01,Route and template structure,PENDING
+Templates,First Article,T02,Route and template structure,PENDING
+Templates,NCR,T03,Route and template structure,PENDING
+Templates,Complaint,T04,Route and template structure,PENDING
+Templates,Calibration,T05,Route and template structure,PENDING
+Templates,Supplier,T06,Route and template structure,PENDING
+Templates,SCAR,T07,Route and template structure,PENDING
+Templates,Audit,T08,Route and template structure,PENDING
+Templates,Documents,T09,Route and template structure,PENDING
+Templates,APQP,T10,Route and template structure,PENDING
+Templates,PPAP,T11,Route and template structure,PENDING
+Templates,PFMEA,T12,Route and template structure,PENDING
+Templates,Control Plan,T13,Route and template structure,PENDING
+Templates,Quality Alert,T14,Route and template structure,PENDING
+Templates,Work Instruction,T15,Route and template structure,PENDING
+Templates,Inspection Check Sheet,T16,Route and template structure,PENDING
+Tools,Saved Workflows,workflow,Route and configuration round trip,PENDING
+Tools,Settings,settings,Route and configuration round trip,PENDING
+Tools,Help,help,VBA route only,PENDING

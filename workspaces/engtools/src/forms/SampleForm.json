@@ -1,0 +1,1 @@
+{"Width":345,"Height":202,"controls":[["Label","Hint",14,12,307,30],["ComboBox","Scenario",14,43,305,22],["Label","SeedLabel",14,82,120,18],["TextBox","SeedBox",137,78,182,21],["CommandButton","Dismiss",129,121,78,25],["CommandButton","Confirm",214,121,105,25]]}

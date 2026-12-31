@@ -1,0 +1,79 @@
+name: EngTools portable tests and source build
+on:
+  push:
+    branches: ['engtools/v1-build-test', main]
+    paths: ['workspaces/engtools/**', '.github/workflows/engtools.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: workspaces/engtools
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check host repository
+        working-directory: .
+        run: python -m unittest discover -s tests -v
+      - name: Install reference libraries
+        run: python -m pip install -r tests/requirements.txt
+      - name: Regenerate fixtures and run engine and package checks
+        run: python -u tests/portable.py --regenerate
+      - name: Build source twice and verify a clean extraction
+        run: |
+          set -euo pipefail
+          python tools/package.py
+          cp dist/*.zip "$RUNNER_TEMP/first.zip"
+          python tools/package.py
+          cmp "$RUNNER_TEMP/first.zip" dist/EngTools-v1.0-source.zip
+          unzip -q dist/EngTools-v1.0-source.zip -d "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          sha256sum --check --quiet SHA256SUMS.txt
+          python -u tests/portable.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: EngTools-v1.0-source
+          path: workspaces/engtools/dist/EngTools-v1.0-source.zip*
+          if-no-files-found: error
+          retention-days: 14
+  windows-kit:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Assemble verified standalone Windows kit
+        working-directory: workspaces/engtools
+        run: python tools/offline.py
+      - name: Exercise extracted CMD without Python on PATH
+        working-directory: workspaces/engtools
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP 'EngTools clean PC'
+          Expand-Archive dist/EngTools-Windows-x64-Offline.zip -DestinationPath $target
+          Set-Location $target
+          $env:PATH = "$env:SystemRoot\System32"
+          if ((Get-Command python,py -ErrorAction SilentlyContinue)) { throw "Non-isolated PATH" }
+          & .\Build-EngTools.cmd --check-runtime
+          if ($LASTEXITCODE -ne 0) { throw "Offline CMD failed" }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: EngTools-Windows-x64-Offline
+          path: workspaces/engtools/dist/EngTools-Windows-x64-Offline.zip*
+          if-no-files-found: error
+          retention-days: 14
