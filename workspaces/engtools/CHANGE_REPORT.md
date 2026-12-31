@@ -1,3 +1,13 @@
+# EngTools v1.0 · Hình thức biểu đồ và chẩn đoán F10 · HOLD
+
+- Biểu đồ vẫn là chart native của Excel. Không đổi ribbon, không thêm engine hay thư viện.
+- Control chart (I-MR, Xbar, p, np, c, u): nhãn CL, UCL, LCL kèm giá trị ở cuối đường, thay cho chú giải. Điểm dữ liệu hình tròn.
+- Histogram: cột xanh dịu viền trắng, đường LSL/USL/target/mean có nhãn.
+- Chung: khung mảnh, lưới nhạt hơn, tiêu đề canh trái, bảng màu thống nhất.
+- Nếu Excel từ chối một thuộc tính làm đẹp, báo cáo vẫn được tạo (mốc `polish-skipped`).
+- F10 (lỗi 1004): CHƯA sửa. Thông báo lỗi nay ghi bước gây lỗi, dạng `[BuildLive <bước>]`.
+- Chưa build/test trên Excel.
+
 # EngTools v1.0 · Ribbon 5 tab · HOLD
 
 - 4 tab phụ chia nhóm nhỏ, có dropdown More; đủ 163 công cụ (bổ sung 17 công cụ trước đây chỉ có ở tab chính).

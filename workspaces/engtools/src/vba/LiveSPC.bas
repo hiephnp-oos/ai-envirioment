@@ -130,7 +130,7 @@ Private Sub AddTrace(ByVal ch As Chart, ByVal label As String, ByVal x As Range,
     lineSeries.Name = label
     lineSeries.XValues = x
     lineSeries.Values = y
-    ink = Choose(role, RGB(26, 83, 158), RGB(0, 130, 113), RGB(193, 57, 48), RGB(193, 57, 48), RGB(193, 57, 48))
+    ink = Choose(role, RGB(31, 78, 121), RGB(0, 130, 113), RGB(193, 57, 48), RGB(193, 57, 48), RGB(193, 57, 48))
     With lineSeries
         .Format.Line.ForeColor.RGB = ink
         .Format.Line.Weight = 1.5
@@ -138,7 +138,7 @@ Private Sub AddTrace(ByVal ch As Chart, ByVal label As String, ByVal x As Range,
         If role = 5 Then .Format.Line.Visible = msoFalse
         .MarkerStyle = xlMarkerStyleNone
         If role = 5 Or (role = 1 And x.Rows.Count <= 100) Then
-            .MarkerStyle = IIf(role = 5, xlMarkerStyleCircle, xlMarkerStyleSquare)
+            .MarkerStyle = xlMarkerStyleCircle
             .MarkerSize = IIf(role = 5, 8, 4)
             .MarkerForegroundColor = ink
             .MarkerBackgroundColor = ink
@@ -192,6 +192,7 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
     Dim i As Long, j As Long, r As Long, c As Long, q As New Dictionary, spec As Dictionary
     Dim ws As Worksheet, anchor As Worksheet, labels As Variant, hdr As Variant, settingArea As Range, label As String
     Dim screen As Boolean, events As Boolean, code As Long, reason As String, origin As String, flag As Variant
+    Dim phase As String
     Set anchor = area.Parent
     Require Not (anchor.Parent Is ThisWorkbook), Tr("Choose a data workbook.")
     Require area.Areas.Count = 1 And area.CountLarge <= 1000000 And area.CountLarge > 1, Tr("Select one rectangle with readings.")
@@ -239,7 +240,9 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
     Application.EnableEvents = False
     Application.ScreenUpdating = False
     label = IIf(n = 1, "I-MR", "Xbar-R")
+    phase = "new-sheet"
     StartWork anchor, ws
+    phase = "layout"
     ws.Tab.Color = RGB(0, 130, 113)
     ws.Parent.Windows(1).DisplayGridlines = False
     ws.Columns("A:L").ColumnWidth = 10
@@ -290,6 +293,7 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
     ws.Rows(3).RowHeight = 24
     ws.Rows(4).RowHeight = 19
     ws.Rows("5:36").RowHeight = 14
+    phase = "readings"
     For j = 1 To n
         ws.Cells(4, 13 + j).Value2 = "X" & j
     Next
@@ -308,6 +312,7 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
     Next
     ws.Range("AA1").Formula = spec("d2")
     ws.Range("AA2").Formula = spec("d3")
+    phase = "formulas"
     labels = Array(Tr("Group"), IIf(n = 1, Tr("Individuals"), Tr("Xbar")), Tr("CL"), Tr("LCL"), Tr("UCL"), IIf(n = 1, Tr("Moving range"), Tr("Range")), Tr("CL"), Tr("LCL"), Tr("UCL"), Tr("Rule X"), Tr("Rule R"))
     For j = 1 To 11
         ws.Cells(37, j).Value2 = labels(j - 1)
@@ -324,11 +329,16 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
         .Interior.Color = RGB(19, 51, 79)
         .VerticalAlignment = xlCenter
     End With
+    phase = "calculate"
     ws.Calculate
     Require Not IsError(ws.Range("G3").Value2) And Not IsError(ws.Range("J3").Value2), Tr("Check the subgroup size and row count.")
+    phase = "chart-x"
     LiveChart ws, n, groups, False
+    phase = "chart-r"
     LiveChart ws, n, groups, True
+    phase = "float-charts"
     FloatCharts ws
+    phase = "register"
     ws.Range("A1").Select
     RegisterRun ws
     GoTo cleanup
@@ -336,6 +346,7 @@ failed:
     code = Err.Number
     origin = Err.Source
     reason = Err.Description
+    If code = 1004 Then reason = reason & " [BuildLive " & phase & "]"
 cleanup:
     FinishTab ws, code, events, screen
     If code <> 0 Then Err.Raise code, origin, reason
