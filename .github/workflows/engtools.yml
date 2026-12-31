@@ -65,7 +65,7 @@ jobs:
         shell: pwsh
         run: |
           $target = Join-Path $env:RUNNER_TEMP 'EngTools clean PC'
-          Expand-Archive dist/EngTools-Windows-x64-Offline.zip -DestinationPath $target
+          Expand-Archive dist/Engtools-v1.0.zip -DestinationPath $target
           Set-Location $target
           $env:PATH = "$env:SystemRoot\System32"
           if ((Get-Command python,py -ErrorAction SilentlyContinue)) { throw "Non-isolated PATH" }
@@ -74,6 +74,6 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: EngTools-Windows-x64-Offline
-          path: workspaces/engtools/dist/EngTools-Windows-x64-Offline.zip*
+          path: workspaces/engtools/dist/Engtools-v1.0.zip*
           if-no-files-found: error
           retention-days: 14

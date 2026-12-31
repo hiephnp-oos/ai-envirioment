@@ -22,9 +22,11 @@
 
 **Expected output** / 预期输出
 
-**Matching cells selected; values unchanged.**
+**Matching cells selected; values unchanged.
+More (Shift + click): J08 Conditional Row Manager**
 
 选中匹配单元格，不修改值。
+更多功能（按住 Shift 单击）: J08 Conditional Row Manager
 
 **Example** / 示例
 
@@ -52,9 +54,11 @@
 
 **Expected output** / 预期输出
 
-**Rows with matching keys.**
+**Rows with matching keys.
+More (Shift + click): J08 Conditional Row Manager**
 
 匹配的记录行。
+更多功能（按住 Shift 单击）: J08 Conditional Row Manager
 
 **Example** / 示例
 
@@ -262,9 +266,11 @@ Review 列标记 First 或 Duplicate，不自动删除。
 
 **Expected output** / 预期输出
 
-**True blanks filled from earlier group values.**
+**True blanks filled from earlier group values.
+More (Shift + click): J13 Advanced Fill**
 
 按组使用先前值填充真正空白。
+更多功能（按住 Shift 单击）: J13 Advanced Fill
 
 **Example** / 示例
 
@@ -352,9 +358,11 @@ Review 列标记 First 或 Duplicate，不自动删除。
 
 **Expected output** / 预期输出
 
-**Literal text replaced; formulas protected.**
+**Literal text replaced; formulas protected.
+More (Shift + click): J10 Formula Token Replace; J18 Find Across Workbooks**
 
 替换匹配文本，保护公式。
+更多功能（按住 Shift 单击）: J10 Formula Token Replace; J18 Find Across Workbooks
 
 **Example** / 示例
 
@@ -479,6 +487,340 @@ Review 列标记 First 或 Duplicate，不自动删除。
 **Example** / 示例
 
 **ID  ·  Value / A  ·  10**
+
+## **Auto Format Table** / 表格格式化
+
+**Purpose** / 用途
+
+**Format a data range as a readable table.**
+
+将数据区域设置为易读的表格。
+
+**Input** / 输入
+
+**Range + style**
+
+区域与样式
+
+**How to use** / 使用方法
+
+**Choose range and style; preview header, borders and number formats.**
+
+选择区域和样式；预览表头、边框和数字格式。
+
+**Expected output** / 预期输出
+
+**A numbered copy formatted as a table with a bold header; values unchanged.
+More (Shift + click): J16 Conditional Format Manager; J23 Custom Table Templates**
+
+编号副本按表格格式化，标题加粗，数值不变。
+更多功能（按住 Shift 单击）: J16 Conditional Format Manager; J23 Custom Table Templates
+
+**Example** / 示例
+
+**EngTools → Explorer → Auto Format Table**
+
+## **Image Manager** / 图片管理
+
+**Purpose** / 用途
+
+**Insert pictures from a folder next to matching names.**
+
+按名称将文件夹中的图片插入对应行。
+
+**Input** / 输入
+
+**Folder + key column + target range**
+
+文件夹、键列和目标区域
+
+**How to use** / 使用方法
+
+**Match embedded PNG/JPEG files by exact filename stem; preview unmatched and duplicate keys.**
+
+按文件名匹配嵌入式 PNG/JPEG；检查缺失和重复键。
+
+**Expected output** / 预期输出
+
+**A numbered copy with one picture placed for each matching name.
+More (Shift + click): J03 Resize & Align Images; J24 Watermark & Stamp**
+
+编号副本中每个匹配名称对应一张图片。
+更多功能（按住 Shift 单击）: J03 Resize & Align Images; J24 Watermark & Stamp
+
+**Example** / 示例
+
+**EngTools → Explorer → Image Manager**
+
+## **Copy Multiple Ranges** / 复制多个区域
+
+**Purpose** / 用途
+
+**Copy Multiple Ranges**
+
+复制多个区域
+
+**Input** / 输入
+
+**Ranges + destination + layout**
+
+多个区域、目标及布局
+
+**How to use** / 使用方法
+
+**Select ranges and stack vertically or horizontally; check dimensions and collisions.**
+
+选择区域并纵向或横向排列；检查尺寸和冲突。
+
+**Expected output** / 预期输出
+
+**A numbered copy with the selected ranges stacked into one block.**
+
+编号副本中所选区域合并为一个数据块。
+
+**Example** / 示例
+
+**EngTools → Explorer → Copy Multiple Ranges**
+
+## **Paste Special Plus** / 增强选择性粘贴
+
+**Purpose** / 用途
+
+**Paste Special Plus**
+
+增强选择性粘贴
+
+**Input** / 输入
+
+**Source range + target + mode**
+
+源区域、目标及模式
+
+**How to use** / 使用方法
+
+**Choose values, formats, transpose or skip blanks; preview destination footprint.**
+
+选择值、格式、转置或跳过空白；预览目标范围。
+
+**Expected output** / 预期输出
+
+**A numbered copy with values pasted as chosen (for example, transposed).**
+
+编号副本按所选方式粘贴（例如行列转置）。
+
+**Example** / 示例
+
+**EngTools → Explorer → Paste Special Plus**
+
+## **Insert Rows / Columns** / 插入行列
+
+**Purpose** / 用途
+
+**Insert Rows / Columns**
+
+插入行列
+
+**Input** / 输入
+
+**Range + interval + count**
+
+区域、间隔与数量
+
+**How to use** / 使用方法
+
+**Choose axis and interval; preview inserted positions and check worksheet bounds.**
+
+选择方向及间隔；预览插入位置并检查工作表边界。
+
+**Expected output** / 预期输出
+
+**A numbered copy with blank rows or columns inserted at the chosen interval.**
+
+编号副本按所选间隔插入空行或空列。
+
+**Example** / 示例
+
+**EngTools → Explorer → Insert Rows / Columns**
+
+## **Advanced Numbering** / 高级编号
+
+**Purpose** / 用途
+
+**Advanced Numbering**
+
+高级编号
+
+**Input** / 输入
+
+**Target + start + step + group**
+
+目标、起始值、步长与分组
+
+**How to use** / 使用方法
+
+**Set start, step, padding and optional group reset; preview text IDs.**
+
+设置起始值、步长、位数及分组重置；预览文本编号。
+
+**Expected output** / 预期输出
+
+**A numbered copy with a new padded ID column.**
+
+编号副本新增补零编号列。
+
+**Example** / 示例
+
+**EngTools → Explorer → Advanced Numbering**
+
+## **Cross Join** / 笛卡尔积
+
+**Purpose** / 用途
+
+**Cross Join**
+
+笛卡尔积
+
+**Input** / 输入
+
+**Two or more lists**
+
+两个或多个列表
+
+**How to use** / 使用方法
+
+**Select lists; preview product of counts before generating combinations.**
+
+选择列表；生成前预览数量乘积。
+
+**Expected output** / 预期输出
+
+**Every combination of the selected lists, one per row.**
+
+所选列表的全部组合，每行一个。
+
+**Example** / 示例
+
+**EngTools → Explorer → Cross Join**
+
+## **Batch Notes** / 批量批注
+
+**Purpose** / 用途
+
+**Batch Notes**
+
+批量批注
+
+**Input** / 输入
+
+**Cell range + note text**
+
+区域与批注文本
+
+**How to use** / 使用方法
+
+**Add, replace or export legacy cell notes; preview existing notes and skip threaded comments.**
+
+添加、替换或导出旧式批注；检查现有批注并跳过线程评论。
+
+**Expected output** / 预期输出
+
+**A numbered copy with notes added to the selected cells.**
+
+编号副本中所选单元格带批注。
+
+**Example** / 示例
+
+**EngTools → Explorer → Batch Notes**
+
+## **Unit Conversion** / 单位换算
+
+**Purpose** / 用途
+
+**Unit Conversion**
+
+单位换算
+
+**Input** / 输入
+
+**Values + dimension + from/to units**
+
+数值、量纲及源目标单位
+
+**How to use** / 使用方法
+
+**Choose compatible units and precision; reject incompatible dimensions.**
+
+选择兼容单位与精度；拒绝不同量纲。
+
+**Expected output** / 预期输出
+
+**A numbered copy with values converted to the chosen unit and precision.**
+
+编号副本中数值换算为所选单位和精度。
+
+**Example** / 示例
+
+**EngTools → Explorer → Unit Conversion**
+
+## **Working Day Calculator** / 工作日计算
+
+**Purpose** / 用途
+
+**Working Day Calculator**
+
+工作日计算
+
+**Input** / 输入
+
+**Dates + weekend + holiday list**
+
+日期、周末及节假日列表
+
+**How to use** / 使用方法
+
+**Choose count or offset; declare inclusive endpoints and holiday calendar.**
+
+选择计数或偏移；明确端点规则与节假日历。
+
+**Expected output** / 预期输出
+
+**Working-day count or target date for each row.**
+
+每行的工作日数或目标日期。
+
+**Example** / 示例
+
+**EngTools → Explorer → Working Day Calculator**
+
+## **Advanced Random Generator** / 高级随机生成器
+
+**Purpose** / 用途
+
+**Advanced Random Generator**
+
+高级随机生成器
+
+**Input** / 输入
+
+**Mode + parameters + shape + seed**
+
+模式、参数、输出形状及种子
+
+**How to use** / 使用方法
+
+**Choose distribution, bounds, precision, count and uniqueness; preview fixed values before applying.**
+
+选择分布、边界、精度、数量及唯一性；预览固定值后应用。
+
+**Expected output** / 预期输出
+
+**Fixed random values (no formulas); the same seed repeats them.**
+
+固定随机值（无公式）；相同种子结果一致。
+
+**Example** / 示例
+
+**EngTools → Explorer → Advanced Random Generator**
 
 ## **Combine Files** / 合并文件
 
@@ -742,9 +1084,11 @@ ID 列、值列；展开时需变量和值字段
 
 **Expected output** / 预期输出
 
-**Sheet-name list; navigation links require final validation.**
+**Sheet-name list; navigation links require final validation.
+More (Shift + click): J25 Table of Contents**
 
 工作表列表；导航链接待最终验证。
+更多功能（按住 Shift 单击）: J25 Table of Contents
 
 **Example** / 示例
 
@@ -892,9 +1236,11 @@ PDF 文件，核对分页和文件名。
 
 **Expected output** / 预期输出
 
-**Target visible sheet activated; no rename.**
+**Target visible sheet activated; no rename.
+More (Shift + click): J26 Sheet Protection Manager**
 
 激活可见工作表，不重命名。
+更多功能（按住 Shift 单击）: J26 Sheet Protection Manager
 
 **Example** / 示例
 
@@ -959,6 +1305,96 @@ CSV 转 XLSX；不支持其他格式。
 **Example** / 示例
 
 **A  ·  B / ID|Measure / → 1  ·  3**
+
+## **Batch Print Setup** / 批量页面设置
+
+**Purpose** / 用途
+
+**Batch Print Setup**
+
+批量页面设置
+
+**Input** / 输入
+
+**Selected sheets + print options**
+
+选中工作表与打印选项
+
+**How to use** / 使用方法
+
+**Preview orientation, margins, scaling and print areas on working sheets.**
+
+预览工作副本的方向、边距、缩放及打印区域。
+
+**Expected output** / 预期输出
+
+**A numbered copy with print area, orientation, margins and scaling set.**
+
+编号副本已设置打印区域、方向、页边距和缩放。
+
+**Example** / 示例
+
+**EngTools → Explorer → Batch Print Setup**
+
+## **Hyperlink Manager** / 超链接管理
+
+**Purpose** / 用途
+
+**Hyperlink Manager**
+
+超链接管理
+
+**Input** / 输入
+
+**Range + link mapping**
+
+区域与链接映射
+
+**How to use** / 使用方法
+
+**Preview link creation or edits; inspect addresses without opening external targets.**
+
+预览创建或修改链接；不打开外部目标。
+
+**Expected output** / 预期输出
+
+**A numbered copy whose first-column cells link to the chosen sheet and cell.**
+
+编号副本首列单元格链接到所选工作表和单元格。
+
+**Example** / 示例
+
+**EngTools → Explorer → Hyperlink Manager**
+
+## **File & Folder Inventory** / 文件夹清单
+
+**Purpose** / 用途
+
+**File & Folder Inventory**
+
+文件夹清单
+
+**Input** / 输入
+
+**Folder + recursion option**
+
+文件夹与递归选项
+
+**How to use** / 使用方法
+
+**List names, extensions, sizes and paths; bound depth and skip reparse points.**
+
+列出名称、扩展名、大小及路径；限制深度并跳过重解析点。
+
+**Expected output** / 预期输出
+
+**A file list with names, extensions, sizes and paths from the chosen folder.**
+
+所选文件夹的文件清单：名称、扩展名、大小和路径。
+
+**Example** / 示例
+
+**EngTools → Explorer → File & Folder Inventory**
 
 ## **Formula Inconsistency** / 公式不一致
 
@@ -1252,9 +1688,11 @@ CSV 转 XLSX；不支持其他格式。
 
 **Expected output** / 预期输出
 
-**Supported references updated on copy; unsupported formulas refused.**
+**Supported references updated on copy; unsupported formulas refused.
+More (Shift + click): J10 Formula Token Replace**
 
 副本中更新受支持引用，拒绝不支持公式。
+更多功能（按住 Shift 单击）: J10 Formula Token Replace
 
 **Example** / 示例
 
@@ -1312,13 +1750,75 @@ CSV 转 XLSX；不支持其他格式。
 
 **Expected output** / 预期输出
 
-**Audit findings with addresses and evidence.**
+**Audit findings with addresses and evidence.
+More (Shift + click): J20 Workbook Statistics**
 
 检查结果、地址及证据。
+更多功能（按住 Shift 单击）: J20 Workbook Statistics
 
 **Example** / 示例
 
 **X  ·  Y / 1  ·  —**
+
+## **Named Range Manager** / 名称管理
+
+**Purpose** / 用途
+
+**Named Range Manager**
+
+名称管理
+
+**Input** / 输入
+
+**Workbook + named ranges**
+
+工作簿与名称区域
+
+**How to use** / 使用方法
+
+**List scope and references; flag broken names; edit only explicitly selected safe names.**
+
+列出作用域与引用；标记损坏名称；仅编辑明确选择的安全名称。
+
+**Expected output** / 预期输出
+
+**A list of named ranges with scope, reference and broken flag.**
+
+名称清单：范围、引用及失效标记。
+
+**Example** / 示例
+
+**EngTools → Explorer → Named Range Manager**
+
+## **Formula Generator** / 公式生成器
+
+**Purpose** / 用途
+
+**Formula Generator**
+
+公式生成器
+
+**Input** / 输入
+
+**Supported formula template + mapped columns**
+
+支持的公式模板与映射列
+
+**How to use** / 使用方法
+
+**Choose a fixed allowlisted template and preview formulas before writing to copy.**
+
+选择允许的固定模板；预览公式后写入副本。
+
+**Expected output** / 预期输出
+
+**A numbered copy with a formula column added (for example =B2*C2).**
+
+编号副本新增公式列（例如 =B2*C2）。
+
+**Example** / 示例
+
+**EngTools → Explorer → Formula Generator**
 
 ## **Quick Statistics** / 快速统计
 
@@ -1684,9 +2184,9 @@ AD 统计量及调整后的 p 值。
 
 **Purpose** / 用途
 
-**Estimate uncertainty around a sample mean.**
+**Estimate uncertainty around a sample mean or proportion.**
 
-估计样本均值的不确定性。
+估计样本均值或比例的不确定性。
 
 **Input** / 输入
 
@@ -1696,15 +2196,15 @@ AD 统计量及调整后的 p 值。
 
 **How to use** / 使用方法
 
-**Calculate the 95% mean t interval; verify method before use.**
+**Type mean or proportion, then review the 95% interval.**
 
-计算均值 95% t 区间，使用前确认方法。
+输入 mean 或 proportion，查看 95% 区间。
 
 **Expected output** / 预期输出
 
-**Mean CI; proportion option remains a QA scope gap.**
+**Mean: 95% t interval. Proportion (0/1 data): 95% Wilson interval.**
 
-均值区间；比例选项仍有 QA 缺口。
+均值：95% t 区间。比例（0/1 数据）：95% Wilson 区间。
 
 **Example** / 示例
 
@@ -1769,6 +2269,36 @@ Measurement、Part、Time 列
 **Example** / 示例
 
 **A  ·  B  ·  C / 1  ·  p  ·  t**
+
+## **Chart Style Manager** / 图表样式管理
+
+**Purpose** / 用途
+
+**Chart Style Manager**
+
+图表样式管理
+
+**Input** / 输入
+
+**Selected charts + style**
+
+选中图表与样式
+
+**How to use** / 使用方法
+
+**Apply consistent font, legend and dimensions; preserve series and axes.**
+
+统一字体、图例及尺寸；保留系列与坐标轴。
+
+**Expected output** / 预期输出
+
+**Charts on the copy resized and styled consistently.**
+
+副本中的图表统一尺寸和样式。
+
+**Example** / 示例
+
+**EngTools → Explorer → Chart Style Manager**
 
 ## **Control Chart Wizard** / 控制图向导
 
@@ -3274,9 +3804,9 @@ ANOVA SS、df、MS、F、p 及组样本量。
 
 **Purpose** / 用途
 
-**Compare independent samples using ranks.**
+**Compare samples using ranks.**
 
-通过秩比较独立样本。
+通过秩比较样本。
 
 **Input** / 输入
 
@@ -3286,15 +3816,15 @@ ANOVA SS、df、MS、F、p 及组样本量。
 
 **How to use** / 使用方法
 
-**Run Mann–Whitney; check independence and ties.**
+**Type independent, paired or kruskal to match the study design.**
 
-运行 Mann–Whitney，检查独立性及并列秩。
+按试验设计输入 independent、paired 或 kruskal。
 
 **Expected output** / 预期输出
 
-**U and approximate two-sided p; other rank tests pending.**
+**Mann–Whitney (independent), Wilcoxon signed rank (paired) or Kruskal–Wallis; choose in the input box.**
 
-U 及近似双侧 p；其他秩检验待支持。
+Mann–Whitney（独立）、Wilcoxon 符号秩（配对）或 Kruskal–Wallis，在输入框中选择。
 
 **Example** / 示例
 
@@ -4282,9 +4812,13 @@ Help Center 中选定工具
 
 **Expected output** / 预期输出
 
-**Help and teaching example; manual steps for unavailable loaders.**
+**Help and teaching example; manual steps for unavailable loaders.
+More (Shift + click): J28 Multilingual Glossary
+Wheel unavailable? Use scrollbars and arrow keys.**
 
 帮助及教学示例；无加载器时按手动步骤。
+更多功能（按住 Shift 单击）: J28 Multilingual Glossary
+滚轮不可用时，请用滚动条和方向键。
 
 **Example** / 示例
 
@@ -4379,3 +4913,4 @@ Help 选择 VN 或 ZH，始终显示英语。Ribbon 使用独立设置。
 **Example** / 示例
 
 **EngTools → Explorer → Analysis History**
+
