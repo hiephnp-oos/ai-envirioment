@@ -16,7 +16,8 @@
 
 **Expected output**
 
-**Matching cells selected; values unchanged.**
+**Matching cells selected; values unchanged.
+More (Shift + click): J08 Conditional Row Manager**
 
 **Example**
 
@@ -38,7 +39,8 @@
 
 **Expected output**
 
-**Rows with matching keys.**
+**Rows with matching keys.
+More (Shift + click): J08 Conditional Row Manager**
 
 **Example**
 
@@ -192,7 +194,8 @@
 
 **Expected output**
 
-**True blanks filled from earlier group values.**
+**True blanks filled from earlier group values.
+More (Shift + click): J13 Advanced Fill**
 
 **Example**
 
@@ -258,7 +261,8 @@
 
 **Expected output**
 
-**Literal text replaced; formulas protected.**
+**Literal text replaced; formulas protected.
+More (Shift + click): J10 Formula Token Replace; J18 Find Across Workbooks**
 
 **Example**
 
@@ -351,6 +355,250 @@
 **Example**
 
 **ID  ·  Value / A  ·  10**
+
+## **Auto Format Table**
+
+**Purpose**
+
+**Format a data range as a readable table.**
+
+**Input**
+
+**Range + style**
+
+**How to use**
+
+**Choose range and style; preview header, borders and number formats.**
+
+**Expected output**
+
+**A numbered copy formatted as a table with a bold header; values unchanged.
+More (Shift + click): J16 Conditional Format Manager; J23 Custom Table Templates**
+
+**Example**
+
+**EngTools → Explorer → Auto Format Table**
+
+## **Image Manager**
+
+**Purpose**
+
+**Insert pictures from a folder next to matching names.**
+
+**Input**
+
+**Folder + key column + target range**
+
+**How to use**
+
+**Match embedded PNG/JPEG files by exact filename stem; preview unmatched and duplicate keys.**
+
+**Expected output**
+
+**A numbered copy with one picture placed for each matching name.
+More (Shift + click): J03 Resize & Align Images; J24 Watermark & Stamp**
+
+**Example**
+
+**EngTools → Explorer → Image Manager**
+
+## **Copy Multiple Ranges**
+
+**Purpose**
+
+**Copy Multiple Ranges**
+
+**Input**
+
+**Ranges + destination + layout**
+
+**How to use**
+
+**Select ranges and stack vertically or horizontally; check dimensions and collisions.**
+
+**Expected output**
+
+**A numbered copy with the selected ranges stacked into one block.**
+
+**Example**
+
+**EngTools → Explorer → Copy Multiple Ranges**
+
+## **Paste Special Plus**
+
+**Purpose**
+
+**Paste Special Plus**
+
+**Input**
+
+**Source range + target + mode**
+
+**How to use**
+
+**Choose values, formats, transpose or skip blanks; preview destination footprint.**
+
+**Expected output**
+
+**A numbered copy with values pasted as chosen (for example, transposed).**
+
+**Example**
+
+**EngTools → Explorer → Paste Special Plus**
+
+## **Insert Rows / Columns**
+
+**Purpose**
+
+**Insert Rows / Columns**
+
+**Input**
+
+**Range + interval + count**
+
+**How to use**
+
+**Choose axis and interval; preview inserted positions and check worksheet bounds.**
+
+**Expected output**
+
+**A numbered copy with blank rows or columns inserted at the chosen interval.**
+
+**Example**
+
+**EngTools → Explorer → Insert Rows / Columns**
+
+## **Advanced Numbering**
+
+**Purpose**
+
+**Advanced Numbering**
+
+**Input**
+
+**Target + start + step + group**
+
+**How to use**
+
+**Set start, step, padding and optional group reset; preview text IDs.**
+
+**Expected output**
+
+**A numbered copy with a new padded ID column.**
+
+**Example**
+
+**EngTools → Explorer → Advanced Numbering**
+
+## **Cross Join**
+
+**Purpose**
+
+**Cross Join**
+
+**Input**
+
+**Two or more lists**
+
+**How to use**
+
+**Select lists; preview product of counts before generating combinations.**
+
+**Expected output**
+
+**Every combination of the selected lists, one per row.**
+
+**Example**
+
+**EngTools → Explorer → Cross Join**
+
+## **Batch Notes**
+
+**Purpose**
+
+**Batch Notes**
+
+**Input**
+
+**Cell range + note text**
+
+**How to use**
+
+**Add, replace or export legacy cell notes; preview existing notes and skip threaded comments.**
+
+**Expected output**
+
+**A numbered copy with notes added to the selected cells.**
+
+**Example**
+
+**EngTools → Explorer → Batch Notes**
+
+## **Unit Conversion**
+
+**Purpose**
+
+**Unit Conversion**
+
+**Input**
+
+**Values + dimension + from/to units**
+
+**How to use**
+
+**Choose compatible units and precision; reject incompatible dimensions.**
+
+**Expected output**
+
+**A numbered copy with values converted to the chosen unit and precision.**
+
+**Example**
+
+**EngTools → Explorer → Unit Conversion**
+
+## **Working Day Calculator**
+
+**Purpose**
+
+**Working Day Calculator**
+
+**Input**
+
+**Dates + weekend + holiday list**
+
+**How to use**
+
+**Choose count or offset; declare inclusive endpoints and holiday calendar.**
+
+**Expected output**
+
+**Working-day count or target date for each row.**
+
+**Example**
+
+**EngTools → Explorer → Working Day Calculator**
+
+## **Advanced Random Generator**
+
+**Purpose**
+
+**Advanced Random Generator**
+
+**Input**
+
+**Mode + parameters + shape + seed**
+
+**How to use**
+
+**Choose distribution, bounds, precision, count and uniqueness; preview fixed values before applying.**
+
+**Expected output**
+
+**Fixed random values (no formulas); the same seed repeats them.**
+
+**Example**
+
+**EngTools → Explorer → Advanced Random Generator**
 
 ## **Combine Files**
 
@@ -544,7 +792,8 @@
 
 **Expected output**
 
-**Sheet-name list; navigation links require final validation.**
+**Sheet-name list; navigation links require final validation.
+More (Shift + click): J25 Table of Contents**
 
 **Example**
 
@@ -654,7 +903,8 @@
 
 **Expected output**
 
-**Target visible sheet activated; no rename.**
+**Target visible sheet activated; no rename.
+More (Shift + click): J26 Sheet Protection Manager**
 
 **Example**
 
@@ -703,6 +953,72 @@
 **Example**
 
 **A  ·  B / ID|Measure / → 1  ·  3**
+
+## **Batch Print Setup**
+
+**Purpose**
+
+**Batch Print Setup**
+
+**Input**
+
+**Selected sheets + print options**
+
+**How to use**
+
+**Preview orientation, margins, scaling and print areas on working sheets.**
+
+**Expected output**
+
+**A numbered copy with print area, orientation, margins and scaling set.**
+
+**Example**
+
+**EngTools → Explorer → Batch Print Setup**
+
+## **Hyperlink Manager**
+
+**Purpose**
+
+**Hyperlink Manager**
+
+**Input**
+
+**Range + link mapping**
+
+**How to use**
+
+**Preview link creation or edits; inspect addresses without opening external targets.**
+
+**Expected output**
+
+**A numbered copy whose first-column cells link to the chosen sheet and cell.**
+
+**Example**
+
+**EngTools → Explorer → Hyperlink Manager**
+
+## **File & Folder Inventory**
+
+**Purpose**
+
+**File & Folder Inventory**
+
+**Input**
+
+**Folder + recursion option**
+
+**How to use**
+
+**List names, extensions, sizes and paths; bound depth and skip reparse points.**
+
+**Expected output**
+
+**A file list with names, extensions, sizes and paths from the chosen folder.**
+
+**Example**
+
+**EngTools → Explorer → File & Folder Inventory**
 
 ## **Formula Inconsistency**
 
@@ -918,7 +1234,8 @@
 
 **Expected output**
 
-**Supported references updated on copy; unsupported formulas refused.**
+**Supported references updated on copy; unsupported formulas refused.
+More (Shift + click): J10 Formula Token Replace**
 
 **Example**
 
@@ -962,11 +1279,56 @@
 
 **Expected output**
 
-**Audit findings with addresses and evidence.**
+**Audit findings with addresses and evidence.
+More (Shift + click): J20 Workbook Statistics**
 
 **Example**
 
 **X  ·  Y / 1  ·  —**
+
+## **Named Range Manager**
+
+**Purpose**
+
+**Named Range Manager**
+
+**Input**
+
+**Workbook + named ranges**
+
+**How to use**
+
+**List scope and references; flag broken names; edit only explicitly selected safe names.**
+
+**Expected output**
+
+**A list of named ranges with scope, reference and broken flag.**
+
+**Example**
+
+**EngTools → Explorer → Named Range Manager**
+
+## **Formula Generator**
+
+**Purpose**
+
+**Formula Generator**
+
+**Input**
+
+**Supported formula template + mapped columns**
+
+**How to use**
+
+**Choose a fixed allowlisted template and preview formulas before writing to copy.**
+
+**Expected output**
+
+**A numbered copy with a formula column added (for example =B2*C2).**
+
+**Example**
+
+**EngTools → Explorer → Formula Generator**
 
 ## **Quick Statistics**
 
@@ -1236,7 +1598,7 @@
 
 **Purpose**
 
-**Estimate uncertainty around a sample mean.**
+**Estimate uncertainty around a sample mean or proportion.**
 
 **Input**
 
@@ -1244,11 +1606,11 @@
 
 **How to use**
 
-**Calculate the 95% mean t interval; verify method before use.**
+**Type mean or proportion, then review the 95% interval.**
 
 **Expected output**
 
-**Mean CI; proportion option remains a QA scope gap.**
+**Mean: 95% t interval. Proportion (0/1 data): 95% Wilson interval.**
 
 **Example**
 
@@ -1297,6 +1659,28 @@
 **Example**
 
 **A  ·  B  ·  C / 1  ·  p  ·  t**
+
+## **Chart Style Manager**
+
+**Purpose**
+
+**Chart Style Manager**
+
+**Input**
+
+**Selected charts + style**
+
+**How to use**
+
+**Apply consistent font, legend and dimensions; preserve series and axes.**
+
+**Expected output**
+
+**Charts on the copy resized and styled consistently.**
+
+**Example**
+
+**EngTools → Explorer → Chart Style Manager**
 
 ## **Control Chart Wizard**
 
@@ -2402,7 +2786,7 @@
 
 **Purpose**
 
-**Compare independent samples using ranks.**
+**Compare samples using ranks.**
 
 **Input**
 
@@ -2410,11 +2794,11 @@
 
 **How to use**
 
-**Run Mann–Whitney; check independence and ties.**
+**Type independent, paired or kruskal to match the study design.**
 
 **Expected output**
 
-**U and approximate two-sided p; other rank tests pending.**
+**Mann–Whitney (independent), Wilcoxon signed rank (paired) or Kruskal–Wallis; choose in the input box.**
 
 **Example**
 
@@ -3140,7 +3524,9 @@
 
 **Expected output**
 
-**Help and teaching example; manual steps for unavailable loaders.**
+**Help and teaching example; manual steps for unavailable loaders.
+More (Shift + click): J28 Multilingual Glossary
+Wheel unavailable? Use scrollbars and arrow keys.**
 
 **Example**
 
@@ -3211,3 +3597,4 @@
 **Example**
 
 **EngTools → Explorer → Analysis History**
+

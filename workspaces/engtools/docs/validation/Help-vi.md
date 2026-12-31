@@ -22,9 +22,11 @@ Chọn ô trống, lỗi, số, văn bản hoặc màu.
 
 **Expected output** / Kết quả dự kiến
 
-**Matching cells selected; values unchanged.**
+**Matching cells selected; values unchanged.
+More (Shift + click): J08 Conditional Row Manager**
 
 Chọn ô phù hợp; không sửa giá trị.
+Chức năng thêm (Shift + bấm): J08 Conditional Row Manager
 
 **Example** / Ví dụ
 
@@ -52,9 +54,11 @@ Chọn hai bảng; so khớp chính xác cả kiểu dữ liệu.
 
 **Expected output** / Kết quả dự kiến
 
-**Rows with matching keys.**
+**Rows with matching keys.
+More (Shift + click): J08 Conditional Row Manager**
 
 Các dòng có khóa khớp.
+Chức năng thêm (Shift + bấm): J08 Conditional Row Manager
 
 **Example** / Ví dụ
 
@@ -262,9 +266,11 @@ Bảng; khóa nhóm ở cột đầu
 
 **Expected output** / Kết quả dự kiến
 
-**True blanks filled from earlier group values.**
+**True blanks filled from earlier group values.
+More (Shift + click): J13 Advanced Fill**
 
 Ô trống thực sự được điền theo nhóm.
+Chức năng thêm (Shift + bấm): J13 Advanced Fill
 
 **Example** / Ví dụ
 
@@ -352,9 +358,11 @@ Nhập hai chuỗi cách nhau bằng dấu gạch đứng; kiểm tra bản sao.
 
 **Expected output** / Kết quả dự kiến
 
-**Literal text replaced; formulas protected.**
+**Literal text replaced; formulas protected.
+More (Shift + click): J10 Formula Token Replace; J18 Find Across Workbooks**
 
 Thay text khớp; bảo vệ công thức.
+Chức năng thêm (Shift + bấm): J10 Formula Token Replace; J18 Find Across Workbooks
 
 **Example** / Ví dụ
 
@@ -479,6 +487,340 @@ Kiểm tra quy tắc và ô được đánh dấu.
 **Example** / Ví dụ
 
 **ID  ·  Value / A  ·  10**
+
+## **Auto Format Table** / Định dạng bảng
+
+**Purpose** / Mục đích
+
+**Format a data range as a readable table.**
+
+Định dạng vùng dữ liệu thành bảng dễ đọc.
+
+**Input** / Dữ liệu đầu vào
+
+**Range + style**
+
+Vùng ô + kiểu
+
+**How to use** / Cách dùng
+
+**Choose range and style; preview header, borders and number formats.**
+
+Chọn vùng và kiểu; xem trước tiêu đề, viền và định dạng số.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy formatted as a table with a bold header; values unchanged.
+More (Shift + click): J16 Conditional Format Manager; J23 Custom Table Templates**
+
+Bản sao đánh số, định dạng bảng, tiêu đề in đậm; giá trị giữ nguyên.
+Chức năng thêm (Shift + bấm): J16 Conditional Format Manager; J23 Custom Table Templates
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Auto Format Table**
+
+## **Image Manager** / Quản lý hình ảnh
+
+**Purpose** / Mục đích
+
+**Insert pictures from a folder next to matching names.**
+
+Chèn ảnh trong thư mục vào đúng dòng có tên tương ứng.
+
+**Input** / Dữ liệu đầu vào
+
+**Folder + key column + target range**
+
+Thư mục + cột khóa + vùng đích
+
+**How to use** / Cách dùng
+
+**Match embedded PNG/JPEG files by exact filename stem; preview unmatched and duplicate keys.**
+
+Ghép ảnh PNG/JPEG nhúng theo tên tệp; kiểm tra mã thiếu và trùng.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with one picture placed for each matching name.
+More (Shift + click): J03 Resize & Align Images; J24 Watermark & Stamp**
+
+Bản sao đánh số, mỗi tên khớp có một ảnh.
+Chức năng thêm (Shift + bấm): J03 Resize & Align Images; J24 Watermark & Stamp
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Image Manager**
+
+## **Copy Multiple Ranges** / Sao chép nhiều vùng
+
+**Purpose** / Mục đích
+
+**Copy Multiple Ranges**
+
+Sao chép nhiều vùng
+
+**Input** / Dữ liệu đầu vào
+
+**Ranges + destination + layout**
+
+Các vùng + đích + bố cục
+
+**How to use** / Cách dùng
+
+**Select ranges and stack vertically or horizontally; check dimensions and collisions.**
+
+Chọn vùng, ghép dọc hoặc ngang; kiểm tra kích thước và chồng lấn.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with the selected ranges stacked into one block.**
+
+Bản sao đánh số, các vùng đã chọn được xếp thành một khối.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Copy Multiple Ranges**
+
+## **Paste Special Plus** / Dán nâng cao
+
+**Purpose** / Mục đích
+
+**Paste Special Plus**
+
+Dán nâng cao
+
+**Input** / Dữ liệu đầu vào
+
+**Source range + target + mode**
+
+Vùng nguồn + đích + chế độ
+
+**How to use** / Cách dùng
+
+**Choose values, formats, transpose or skip blanks; preview destination footprint.**
+
+Chọn giá trị, định dạng, chuyển vị hoặc bỏ ô trống; xem trước vùng đích.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with values pasted as chosen (for example, transposed).**
+
+Bản sao đánh số, dán theo kiểu đã chọn (ví dụ chuyển hàng thành cột).
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Paste Special Plus**
+
+## **Insert Rows / Columns** / Chèn hàng hoặc cột
+
+**Purpose** / Mục đích
+
+**Insert Rows / Columns**
+
+Chèn hàng hoặc cột
+
+**Input** / Dữ liệu đầu vào
+
+**Range + interval + count**
+
+Vùng + khoảng cách + số lượng
+
+**How to use** / Cách dùng
+
+**Choose axis and interval; preview inserted positions and check worksheet bounds.**
+
+Chọn hướng và khoảng cách; xem trước vị trí chèn và giới hạn sheet.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with blank rows or columns inserted at the chosen interval.**
+
+Bản sao đánh số, chèn dòng hoặc cột trống theo chu kỳ đã chọn.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Insert Rows / Columns**
+
+## **Advanced Numbering** / Đánh số nâng cao
+
+**Purpose** / Mục đích
+
+**Advanced Numbering**
+
+Đánh số nâng cao
+
+**Input** / Dữ liệu đầu vào
+
+**Target + start + step + group**
+
+Đích + số đầu + bước + nhóm
+
+**How to use** / Cách dùng
+
+**Set start, step, padding and optional group reset; preview text IDs.**
+
+Đặt số đầu, bước, số chữ số và reset theo nhóm; xem trước mã text.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with a new padded ID column.**
+
+Bản sao đánh số, thêm cột mã số có đệm số 0.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Advanced Numbering**
+
+## **Cross Join** / Tạo tổ hợp
+
+**Purpose** / Mục đích
+
+**Cross Join**
+
+Tạo tổ hợp
+
+**Input** / Dữ liệu đầu vào
+
+**Two or more lists**
+
+Hai hoặc nhiều danh sách
+
+**How to use** / Cách dùng
+
+**Select lists; preview product of counts before generating combinations.**
+
+Chọn danh sách; xem trước tích số lượng trước khi tạo tổ hợp.
+
+**Expected output** / Kết quả dự kiến
+
+**Every combination of the selected lists, one per row.**
+
+Mọi tổ hợp của các danh sách đã chọn, mỗi tổ hợp một dòng.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Cross Join**
+
+## **Batch Notes** / Ghi chú hàng loạt
+
+**Purpose** / Mục đích
+
+**Batch Notes**
+
+Ghi chú hàng loạt
+
+**Input** / Dữ liệu đầu vào
+
+**Cell range + note text**
+
+Vùng ô + nội dung ghi chú
+
+**How to use** / Cách dùng
+
+**Add, replace or export legacy cell notes; preview existing notes and skip threaded comments.**
+
+Thêm, thay hoặc xuất Notes; kiểm tra ghi chú cũ và bỏ threaded comments.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with notes added to the selected cells.**
+
+Bản sao đánh số, các ô đã chọn có ghi chú.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Batch Notes**
+
+## **Unit Conversion** / Đổi đơn vị
+
+**Purpose** / Mục đích
+
+**Unit Conversion**
+
+Đổi đơn vị
+
+**Input** / Dữ liệu đầu vào
+
+**Values + dimension + from/to units**
+
+Giá trị + đại lượng + đơn vị nguồn/đích
+
+**How to use** / Cách dùng
+
+**Choose compatible units and precision; reject incompatible dimensions.**
+
+Chọn đơn vị tương thích và độ chính xác; từ chối khác đại lượng.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with values converted to the chosen unit and precision.**
+
+Bản sao đánh số, giá trị đã đổi sang đơn vị và số lẻ đã chọn.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Unit Conversion**
+
+## **Working Day Calculator** / Tính ngày làm việc
+
+**Purpose** / Mục đích
+
+**Working Day Calculator**
+
+Tính ngày làm việc
+
+**Input** / Dữ liệu đầu vào
+
+**Dates + weekend + holiday list**
+
+Ngày + cuối tuần + danh sách nghỉ
+
+**How to use** / Cách dùng
+
+**Choose count or offset; declare inclusive endpoints and holiday calendar.**
+
+Chọn đếm hoặc cộng ngày; xác định quy tắc tính đầu cuối và lịch nghỉ.
+
+**Expected output** / Kết quả dự kiến
+
+**Working-day count or target date for each row.**
+
+Số ngày làm việc hoặc ngày đích của từng dòng.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Working Day Calculator**
+
+## **Advanced Random Generator** / Tạo dữ liệu ngẫu nhiên
+
+**Purpose** / Mục đích
+
+**Advanced Random Generator**
+
+Tạo dữ liệu ngẫu nhiên
+
+**Input** / Dữ liệu đầu vào
+
+**Mode + parameters + shape + seed**
+
+Chế độ + tham số + kích thước + seed
+
+**How to use** / Cách dùng
+
+**Choose distribution, bounds, precision, count and uniqueness; preview fixed values before applying.**
+
+Chọn phân phối, giới hạn, độ chính xác, số lượng và không trùng; xem trước giá trị cố định.
+
+**Expected output** / Kết quả dự kiến
+
+**Fixed random values (no formulas); the same seed repeats them.**
+
+Giá trị ngẫu nhiên cố định (không công thức); cùng seed cho lại cùng kết quả.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Advanced Random Generator**
 
 ## **Combine Files** / Gộp tệp
 
@@ -742,9 +1084,11 @@ Mở Worksheet Index, xem tên sheet.
 
 **Expected output** / Kết quả dự kiến
 
-**Sheet-name list; navigation links require final validation.**
+**Sheet-name list; navigation links require final validation.
+More (Shift + click): J25 Table of Contents**
 
 Danh sách tên sheet; liên kết điều hướng cần kiểm chứng cuối.
+Chức năng thêm (Shift + bấm): J25 Table of Contents
 
 **Example** / Ví dụ
 
@@ -892,9 +1236,11 @@ Nhập tên sheet cần đến.
 
 **Expected output** / Kết quả dự kiến
 
-**Target visible sheet activated; no rename.**
+**Target visible sheet activated; no rename.
+More (Shift + click): J26 Sheet Protection Manager**
 
 Sheet hiển thị được mở; không đổi tên.
+Chức năng thêm (Shift + bấm): J26 Sheet Protection Manager
 
 **Example** / Ví dụ
 
@@ -959,6 +1305,96 @@ Bản sao có tên cột đã ánh xạ.
 **Example** / Ví dụ
 
 **A  ·  B / ID|Measure / → 1  ·  3**
+
+## **Batch Print Setup** / Thiết lập in hàng loạt
+
+**Purpose** / Mục đích
+
+**Batch Print Setup**
+
+Thiết lập in hàng loạt
+
+**Input** / Dữ liệu đầu vào
+
+**Selected sheets + print options**
+
+Sheet chọn + tùy chọn in
+
+**How to use** / Cách dùng
+
+**Preview orientation, margins, scaling and print areas on working sheets.**
+
+Xem trước hướng giấy, lề, tỷ lệ và vùng in trên sheet làm việc.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with print area, orientation, margins and scaling set.**
+
+Bản sao đánh số đã đặt vùng in, hướng giấy, lề và tỷ lệ.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Batch Print Setup**
+
+## **Hyperlink Manager** / Quản lý liên kết
+
+**Purpose** / Mục đích
+
+**Hyperlink Manager**
+
+Quản lý liên kết
+
+**Input** / Dữ liệu đầu vào
+
+**Range + link mapping**
+
+Vùng + ánh xạ liên kết
+
+**How to use** / Cách dùng
+
+**Preview link creation or edits; inspect addresses without opening external targets.**
+
+Xem trước tạo/sửa liên kết; kiểm tra địa chỉ mà không mở đích ngoài.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy whose first-column cells link to the chosen sheet and cell.**
+
+Bản sao đánh số, ô ở cột đầu liên kết đến sheet và ô đã chọn.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Hyperlink Manager**
+
+## **File & Folder Inventory** / Danh mục tệp thư mục
+
+**Purpose** / Mục đích
+
+**File & Folder Inventory**
+
+Danh mục tệp thư mục
+
+**Input** / Dữ liệu đầu vào
+
+**Folder + recursion option**
+
+Thư mục + tùy chọn đệ quy
+
+**How to use** / Cách dùng
+
+**List names, extensions, sizes and paths; bound depth and skip reparse points.**
+
+Liệt kê tên, đuôi, dung lượng và đường dẫn; giới hạn độ sâu, bỏ reparse point.
+
+**Expected output** / Kết quả dự kiến
+
+**A file list with names, extensions, sizes and paths from the chosen folder.**
+
+Danh sách tệp gồm tên, phần mở rộng, dung lượng và đường dẫn.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → File & Folder Inventory**
 
 ## **Formula Inconsistency** / Công thức khác mẫu
 
@@ -1252,9 +1688,11 @@ Chọn absolute, relative, row hoặc column; xác nhận preview.
 
 **Expected output** / Kết quả dự kiến
 
-**Supported references updated on copy; unsupported formulas refused.**
+**Supported references updated on copy; unsupported formulas refused.
+More (Shift + click): J10 Formula Token Replace**
 
 Tham chiếu hỗ trợ đổi trên bản sao; từ chối công thức không hỗ trợ.
+Chức năng thêm (Shift + bấm): J10 Formula Token Replace
 
 **Example** / Ví dụ
 
@@ -1312,13 +1750,75 @@ Kiểm tra thiếu công thức, hằng số, lỗi và dấu hiệu tham chiế
 
 **Expected output** / Kết quả dự kiến
 
-**Audit findings with addresses and evidence.**
+**Audit findings with addresses and evidence.
+More (Shift + click): J20 Workbook Statistics**
 
 Kết quả audit kèm địa chỉ và bằng chứng.
+Chức năng thêm (Shift + bấm): J20 Workbook Statistics
 
 **Example** / Ví dụ
 
 **X  ·  Y / 1  ·  —**
+
+## **Named Range Manager** / Quản lý vùng tên
+
+**Purpose** / Mục đích
+
+**Named Range Manager**
+
+Quản lý vùng tên
+
+**Input** / Dữ liệu đầu vào
+
+**Workbook + named ranges**
+
+Workbook + vùng tên
+
+**How to use** / Cách dùng
+
+**List scope and references; flag broken names; edit only explicitly selected safe names.**
+
+Liệt kê phạm vi và tham chiếu; đánh dấu tên lỗi; chỉ sửa tên an toàn đã chọn.
+
+**Expected output** / Kết quả dự kiến
+
+**A list of named ranges with scope, reference and broken flag.**
+
+Danh sách Name gồm phạm vi, tham chiếu và cờ lỗi.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Named Range Manager**
+
+## **Formula Generator** / Tạo công thức
+
+**Purpose** / Mục đích
+
+**Formula Generator**
+
+Tạo công thức
+
+**Input** / Dữ liệu đầu vào
+
+**Supported formula template + mapped columns**
+
+Mẫu công thức hỗ trợ + cột ánh xạ
+
+**How to use** / Cách dùng
+
+**Choose a fixed allowlisted template and preview formulas before writing to copy.**
+
+Chọn mẫu cố định được phép và xem trước công thức trước khi ghi bản sao.
+
+**Expected output** / Kết quả dự kiến
+
+**A numbered copy with a formula column added (for example =B2*C2).**
+
+Bản sao đánh số, thêm cột công thức (ví dụ =B2*C2).
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Formula Generator**
 
 ## **Quick Statistics** / Thống kê nhanh
 
@@ -1682,9 +2182,9 @@ Tham số và đánh giá fit; chưa có Weibull.
 
 **Purpose** / Mục đích
 
-**Estimate uncertainty around a sample mean.**
+**Estimate uncertainty around a sample mean or proportion.**
 
-Ước lượng độ bất định của mean mẫu.
+Ước lượng độ bất định của giá trị trung bình hoặc tỷ lệ.
 
 **Input** / Dữ liệu đầu vào
 
@@ -1694,15 +2194,15 @@ Dữ liệu đo dạng số
 
 **How to use** / Cách dùng
 
-**Calculate the 95% mean t interval; verify method before use.**
+**Type mean or proportion, then review the 95% interval.**
 
-Tính khoảng t 95% cho mean; kiểm tra phương pháp trước dùng.
+Nhập mean hoặc proportion rồi xem khoảng 95%.
 
 **Expected output** / Kết quả dự kiến
 
-**Mean CI; proportion option remains a QA scope gap.**
+**Mean: 95% t interval. Proportion (0/1 data): 95% Wilson interval.**
 
-CI của mean; tùy chọn tỷ lệ còn gap QA.
+Trung bình: khoảng t 95%. Tỷ lệ (dữ liệu 0/1): khoảng Wilson 95%.
 
 **Example** / Ví dụ
 
@@ -1767,6 +2267,36 @@ Tổng hợp multi-vari và biểu đồ; hiện tổ hợp thiếu.
 **Example** / Ví dụ
 
 **A  ·  B  ·  C / 1  ·  p  ·  t**
+
+## **Chart Style Manager** / Định dạng biểu đồ
+
+**Purpose** / Mục đích
+
+**Chart Style Manager**
+
+Định dạng biểu đồ
+
+**Input** / Dữ liệu đầu vào
+
+**Selected charts + style**
+
+Biểu đồ chọn + kiểu
+
+**How to use** / Cách dùng
+
+**Apply consistent font, legend and dimensions; preserve series and axes.**
+
+Đồng bộ font, chú giải và kích thước; giữ series và trục.
+
+**Expected output** / Kết quả dự kiến
+
+**Charts on the copy resized and styled consistently.**
+
+Biểu đồ trên bản sao được chỉnh cùng kích thước và kiểu.
+
+**Example** / Ví dụ
+
+**EngTools → Explorer → Chart Style Manager**
 
 ## **Control Chart Wizard** / Chọn biểu đồ kiểm soát
 
@@ -3272,9 +3802,9 @@ Bảng two-way ANOVA có interaction.
 
 **Purpose** / Mục đích
 
-**Compare independent samples using ranks.**
+**Compare samples using ranks.**
 
-So sánh mẫu độc lập theo thứ hạng.
+So sánh các mẫu theo thứ hạng.
 
 **Input** / Dữ liệu đầu vào
 
@@ -3284,15 +3814,15 @@ Hai cột mẫu số
 
 **How to use** / Cách dùng
 
-**Run Mann–Whitney; check independence and ties.**
+**Type independent, paired or kruskal to match the study design.**
 
-Chạy Mann–Whitney; kiểm tra tính độc lập và giá trị bằng nhau.
+Nhập independent, paired hoặc kruskal theo thiết kế thử nghiệm.
 
 **Expected output** / Kết quả dự kiến
 
-**U and approximate two-sided p; other rank tests pending.**
+**Mann–Whitney (independent), Wilcoxon signed rank (paired) or Kruskal–Wallis; choose in the input box.**
 
-U và p hai phía xấp xỉ; test hạng khác chưa có.
+Mann–Whitney (mẫu độc lập), Wilcoxon signed rank (mẫu cặp) hoặc Kruskal–Wallis; chọn ở hộp nhập.
 
 **Example** / Ví dụ
 
@@ -4278,9 +4808,13 @@ Tool đã chọn trong Help Center
 
 **Expected output** / Kết quả dự kiến
 
-**Help and teaching example; manual steps for unavailable loaders.**
+**Help and teaching example; manual steps for unavailable loaders.
+More (Shift + click): J28 Multilingual Glossary
+Wheel unavailable? Use scrollbars and arrow keys.**
 
 Help và ví dụ minh họa; thao tác tay nếu chưa có loader.
+Chức năng thêm (Shift + bấm): J28 Multilingual Glossary
+Con lăn không hoạt động? Dùng thanh cuộn và phím mũi tên.
 
 **Example** / Ví dụ
 
@@ -4375,3 +4909,4 @@ Danh sách kết quả; xử lý output mất cần kiểm chứng cuối.
 **Example** / Ví dụ
 
 **EngTools → Explorer → Analysis History**
+

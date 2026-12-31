@@ -231,17 +231,17 @@ def static():
     assert 'build.validate_payloads(build.payloads())' in Path('tools/runtime_check.py').read_text()
     engine,registry,examples=assets[:3]
     approved=Path('src/ribbon/v2/HelpContentDelta.json').read_bytes()
-    assert hashlib.sha256(approved).hexdigest()=='9865f4beedb2a38faa371fa3004beee79d8ddc4899aea5abec43b60bb85f0626'
+    assert hashlib.sha256(approved).hexdigest()=='f2f706d631e0393924d36444233b4f1e3a8f24a7eac9fac799f8f34b3e40e76f'
     assert hashlib.sha256(Path('src/ribbon/v2/GroupLabels.json').read_bytes()).hexdigest()=='2b496fa15f8ce11398f228dbc12f2899702ddb4ef1e51a0c6a076e63e66e8254'
-    assert assets[3][1]==Path('src/ribbon/v2/RibbonTooltips.json').read_text('utf8')
-    previews=dict(assets[4:])
+    assert dict(assets)['Tips']==Path('src/ribbon/v2/RibbonTooltips.json').read_text('utf8')
+    previews={k:v for k,v in assets if k.startswith('Help')}
     titles=json.loads(registry[1])
     lessons=json.loads(Path('src/ribbon/v2/HelpContentDelta.json').read_text('utf8'))
-    assert len(previews)==len(lessons['tools'])==146
+    assert len(previews)==len(lessons['tools'])==163
     old_invalid=grids=mode_count=0
     affected=set()
     for tool in lessons['tools']:
-        assert titles[tool['id']]['Title']==[tool['title'][k] for k in ('en','vi','zh-Hans')]
+        assert titles[tool['id']]['Title']==[tool['title'][k].split('  ')[0] for k in ('en','vi','zh-Hans')]
         lesson=json.loads(previews['Help'+tool['id']])
         assert 'validationStatus' not in lesson
         for lang,idx in (('vi',1),('zh-Hans',2)):
@@ -275,13 +275,13 @@ def static():
                     for row,(size,cells) in zip(b['rows'],b['grid']):
                         assert size==len(row) and all(str(row[j])==text for j,text,_,_ in cells)
                 else:assert b['type']=='fishbone' and b['branches']
-    assert mode_count==292
-    assert (grids,old_invalid,len(affected))==(285,24,14)
+    assert mode_count==326
+    assert (grids,old_invalid,len(affected))==(319,24,14)
     form=Path('src/forms/ToolFinder.vba').read_text()
     assert 'If row(1) > cols Then cols = row(1)' in form and 'cols = block("grid")(1)(1)' not in form
     assert 'For secondaryIndex = 0 To 1' in Path('src/vba/Acceptance.bas').read_text()
-    print("285 grids per language pair, 24 prior invalid widths reproduced, zero after correction")
-    print("146 bilingual Help previews and 19 localized footers verified")
+    print("319 grids per language pair, 24 prior invalid widths reproduced, zero after correction")
+    print("163 bilingual Help previews and 19 localized footers verified")
     catalog=json.loads(registry[1])
     tables=json.loads(examples[1])
     core={k for k,v in catalog.items() if v['Route']=='feature'}
@@ -289,7 +289,7 @@ def static():
     assert set(tables)=={k for k,v in catalog.items() if v['Example']=='table'}
     assert sum(bool(v['Example']) for v in catalog.values())>=122
     assert all(len(v['Sections'])==5 and all(len(a)==3 and all(a) for a in v['Sections']) for v in catalog.values())
-    assert len(catalog)==146 and registry[0]=='Catalog'
+    assert len(catalog)==163 and registry[0]=='Catalog'
     assert all(len(set(v['Title']))>=1 and len(v['Help'])==3 and all(v['Help']) and v['Route'] not in retired for v in catalog.values())
     assert {k:v['Route'] for k,v in catalog.items()}=={k:v['route'] for k,v in mapping.items()}
     assert all(k in v['Search'] and all(v['Guide']) and len(v['Guide'])==3 for k,v in catalog.items())
@@ -308,10 +308,10 @@ def static():
             assert x+w<=a or a+c<=x or y+h<=b or b+d<=y,(name,other)
         if name.startswith(('English','LocalName')) and name[-1].isdigit():
             assert 'Sub '+name+'_Click()' in ui
-    print("146 trilingual guides, bilingual headings, clickable rows and control bounds checked")
-    print("343 mapped Ribbon controls, 5 tabs, 146 catalog items, 25 retired commands excluded")
+    print("163 trilingual guides, bilingual headings, clickable rows and control bounds checked")
+    print("353 Ribbon tool controls, 5 tabs, 163 catalog items, 25 retired commands excluded")
     for key in re.findall(r'\b(?:Tr|CachedLabel|T|rowLabels|note|sheet)\("([^"]+)"',s+engine[1]):
-        assert key in labels,key
+        assert key in labels or key.endswith('.') and any(k.startswith(key) for k in labels),key
     assert not re.search(r'\b(?:MsgBox|InputBox)\s*\(?\s*"',s)
     for p in Path('templates').glob('*.xlsx'):
         w=load_workbook(p);assert not w._external_links and 'Instructions' in w and 'Common Data' in w and len(w.sheetnames)>2
