@@ -1,0 +1,46 @@
+{
+  "baseline_xlam_sha256": "f73bfb131e00bc94cd2a5f6923efc67294787e79b3e6672d1997f337210b87cc",
+  "rc2_original_zip_sha256": "bb483ca11c2af048acf61a5c2d25585d817be4030af11b60c5039ae7a7395850",
+  "rc2_all_six_files_byte_identical": true,
+  "native_ui_checks": 13,
+  "source_assets_reviewed": {
+    "ToolFinder.vba": "a20ff6136acdf004dae19ac06d9f4c5572d9a8c44bd0c3a3b16a8710e3febc1a",
+    "ToolFinder.json": "62a2bb57d330abaeade0004b70c532aa214d2945dc61333371356ce3c42f7669"
+  },
+  "layout_samples_nonoverlap_in_client": "PASS (design rectangles only; no native rendering or font measurement)",
+  "layout_sample_sizes": [
+    [
+      960,
+      470,
+      10
+    ],
+    [
+      830,
+      420,
+      8
+    ],
+    [
+      645,
+      350,
+      6
+    ],
+    [
+      560,
+      310,
+      5
+    ]
+  ],
+  "text_contrast_reference_ratios": {
+    "text/pane": 13.21,
+    "translation/pane": 7.35,
+    "text/rowAlt": 12.15,
+    "translation/rowAlt": 6.76,
+    "section/pane": 6.48,
+    "selectedText/selected": 11.32,
+    "selectedTranslation/selected": 9.07,
+    "primaryText/primary": 6.48,
+    "text/tableHead": 10.78
+  },
+  "runtime_status": "NOT RUN; Windows MSForms/physical wheel/Excel release evidence pending",
+  "production_modified": false
+}

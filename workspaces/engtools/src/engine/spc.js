@@ -55,6 +55,7 @@ function model(points,kind){
    if(p.d!==null&&!p.out)p.dr=test(disp,p.d,p.dc,sigma*d[1]);
   }
   p.mid=mid;p.low=mid-3*sd;p.high=mid+3*sd;
+  p.rawLow=p.low;
   if(attr&&p.low<0){p.low=0;clipped=true;}
   p.rules=p.out?T("Excluded"):test(history,p.v,mid,sd);
   if(!p.out&&(p.rules||p.dr)){flagged++;signals+=wordsOfRule(p.rules)+wordsOfRule(p.dr);}
@@ -62,7 +63,7 @@ function model(points,kind){
  return {sigma:sigma,flagged:flagged,signals:signals,pre:sample.length<(w?100:25),clipped:clipped};
 }
 function specValue(s){return empty(s)?null:required(s);}
-function capability(x,w,result,label,p,draw){
+function capability(x,w,result,label,p,draw,quickFit){
  var l=specValue(cfg.lsl),h=specValue(cfg.usl),target=specValue(cfg.target),st=stats(x),v=indices(x,w,l,h,target,+cfg.confidence);
  var ongoing=cfg.study==="ongoing",k=ongoing?v.c.k:v.p.k;
  var reason=result.pre?T("Preliminary"):result.signals?T("Signals"):!(v.ad[1]>=.05)?T("Normality unresolved or rejected"):k===undefined?T("Two limits and positive sigma required"):"";
@@ -73,12 +74,14 @@ function capability(x,w,result,label,p,draw){
  var tag=cfg.measure+(unit(cfg.unit)===T("Unspecified")?"":" ("+showUnit(unit(cfg.unit))+")")+"   "+readableGroup(label.replace(/ I$/,""));
  var span=st.max-st.min||Math.max(Math.abs(st.m)*.01,1);
  function nearby(z){return z!==null&&z>=st.min-.35*span&&z<=st.max+.35*span;}
- var plots=sheet("Plot "+reports.length,"Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered|Reference");
- x.forEach(function(val,i){var z=quantile((i+.5)/x.length);plots.rows.push([i+1,val,l,h,target,z,v.sorted[i],st.m+z*st.s]);});
- var ys=[2];if(nearby(l))ys.push(3);if(nearby(h))ys.push(4);if(nearby(target))ys.push(5);
  var off=[];
- chart(plots,"line",2,x.length+2,1,ys,T("Readings")+"   /   "+tag,{summary:["LSL "+cfg.lsl,"USL "+cfg.usl,T("Target")+" "+cfg.target].filter(function(t){return !/ $/.test(t);}).join("     ")});
- chart(plots,"scatter",2,x.length+2,6,[7,8],T("Normal probability")+"   /   "+tag,{summary:T("Normal probability")});
+ if(!quickFit){
+  var plots=sheet("Plot "+reports.length,"Sequence|Reading|LSL|USL|Target|Normal quantile|Ordered|Reference");
+  x.forEach(function(val,i){var z=quantile((i+.5)/x.length);plots.rows.push([i+1,val,l,h,target,z,v.sorted[i],st.m+z*st.s]);});
+  var ys=[2];if(nearby(l))ys.push(3);if(nearby(h))ys.push(4);if(nearby(target))ys.push(5);
+  chart(plots,"line",2,x.length+2,1,ys,T("Readings")+"   /   "+tag,{summary:["LSL "+cfg.lsl,"USL "+cfg.usl,T("Target")+" "+cfg.target].filter(function(t){return !/ $/.test(t);}).join("     ")});
+  chart(plots,"scatter",2,x.length+2,6,[7,8],T("Normal probability")+"   /   "+tag,{summary:T("Normal probability")});
+ }
  var hist=sheet("Fit "+reports.length,"Group|Left|Right|Count|Center|Overall|Within");
  var bins=histogram(x,hist,label,false),width=bins.edges[1]-bins.edges[0];
  function density(center,sd){return sd?x.length*width*Math.exp(-.5*Math.pow((center-st.m)/sd,2))/(sd*Math.sqrt(2*Math.PI)):null;}
@@ -90,6 +93,9 @@ function capability(x,w,result,label,p,draw){
   offScale:off.join("     "),verdict:verdict,tag:tag};
  panel.numbers={count:x.length,average:st.m,within:w,overall:st.s,low:l,target:target,high:h,miss:panel.miss,
   cpk:v.c.k,ppk:v.p.k,cp:v.c.width,pp:v.p.width,min:st.min,max:st.max,median:(v.sorted[Math.floor((x.length-1)/2)]+v.sorted[Math.floor(x.length/2)])/2};
+ if(quickFit&&(l===null||h===null)){
+  panel.verdict+="   /   "+(l===null?"Cpu "+metric(v.c.high)+"   Ppu "+metric(v.p.high):"Cpl "+metric(v.c.low)+"   Ppl "+metric(v.p.low));
+ }
  var extra={panel:panel,summary:summary},title=T("Histogram")+"   /   "+tag;
  if(st.min===st.max){chart(hist,"fit",2,3,5,[4],title,extra);return v;}
  // Expand by whole empty bins so the bar edges and the XY scale coincide.
@@ -135,7 +141,7 @@ function capability(x,w,result,label,p,draw){
  chart(hist,"fit",2,hist.rows.length+1,8,traces.map(function(t){return t.y;}),title,extra);
  return v;
 }
-function control(a,mode,base,history,tablesOnly){
+function control(a,mode,base,history,tablesOnly,quickFit){
  var attr=cfg.type!=="measurement",measure=a.c(cfg.measure),order=cfg.order?a.c(cfg.order):-1,tie=cfg.tie?a.c(cfg.tie):-1;
  var sub=cfg.subgroup?a.c(cfg.subgroup):-1,stage=cfg.stage?a.c(cfg.stage):-1,sz=attr?a.c(cfg.size):-1;
  var groups=cfg.groups?fields(a,cfg.groups):[],unitCol=cfg.unitColumn?a.c(cfg.unitColumn):-1;
@@ -147,6 +153,16 @@ function control(a,mode,base,history,tablesOnly){
   guard(JSON.stringify(base.h)===JSON.stringify(a.h),T("Baseline schema mismatch"));baseline=base.r.length;
   if(history){
    guard(JSON.stringify(history.h)===JSON.stringify(base.h)&&JSON.stringify(history.r.slice(0,baseline))===JSON.stringify(base.r),T("History baseline changed."));
+   if(order>=0){
+    var priorRows=dict(),identity=groups.concat([order],tie<0?[]:[tie]);
+    history.r.forEach(function(row){priorRows[key(row,identity)]=JSON.stringify(row);});
+    a.r=a.r.filter(function(row){
+     var id=key(row,identity);
+     if(!(id in priorRows))return true;
+     guard(priorRows[id]===JSON.stringify(row),"Existing reading changed. Review history before updating.");
+     return false;
+    });
+   }
    a.r=history.r.slice(baseline).concat(a.r);
   }
   a.r.forEach(function(r){r.next=true;});a.r=base.r.concat(a.r);
@@ -170,6 +186,8 @@ function control(a,mode,base,history,tablesOnly){
    var s=stage>=0?key(r,[stage]):"I";
    if(s!==prior){guard(!seen[s],T("Stage must be contiguous."));seen[s]=true;prior=s;}
   });
+  // Stages share one axis. Choose counts or rates across the entire group.
+  var sizes=attr?stats(run.map(function(r){return required(r[sz]);})):null;
   var draw=!tablesOnly&&chartCount++<Math.min(+cfg.limit,12),first=pts.rows.length+1,breaks=[],method="";
   partition(run,function(r){return stage<0?"I":String(r[stage]);}).forEach(function(segment){
    var clusters=sub<0||attr?segment.map(function(r){return [r];}):partition(segment,function(r){return key(r,[sub]);});
@@ -182,9 +200,9 @@ function control(a,mode,base,history,tablesOnly){
     var out=!!excluded&&r.id===excluded&&!r.next;if(out)found=true;
     return {x:x,n:n,v:st.m,st:st,id:r.id,next:r.next,out:out};
    });
-   var ns=points.map(function(p){return p.n;}),rec=recommend(cfg.type,ns),kind=cfg.chart==="auto"?rec:cfg.chart;
+   var range=sizes||stats(points.map(function(p){return p.n;})),rec=recommend(cfg.type,[range.min,range.max]),kind=cfg.chart==="auto"?rec:cfg.chart;
    if(frozen&&cfg.chart==="auto"){if(!models.length)fixedConfig.chart=kind;guard(fixedConfig.chart===kind,T("Freeze separate studies for different chart types."));}
-   var why=cfg.type+" "+T("size range ")+stats(ns).min+" - "+stats(ns).max+" => "+rec;
+   var why=cfg.type+" "+T("size range ")+range.min+" - "+range.max+" => "+rec;
    if(promptText.indexOf(why)<0)promptText+="\n"+why;
    guard(kind===rec||rec==="Xbar-R"&&kind==="Xbar-S"||rec==="np"&&kind==="p"||rec==="c"&&kind==="u",T("Incompatible chart. Recommended: ")+rec);
    method=kind;
@@ -199,13 +217,23 @@ function control(a,mode,base,history,tablesOnly){
    if(m.clipped)note("Negative lower limits set to zero",run.key);
    var status=m.pre?T("Insufficient data"):m.signals?T("Signals"):T("Stable");
    if(pts.rows.length+1>first)breaks.push(pts.rows.length+2-first);
-   points.forEach(function(p,i){pts.rows.push([run.key,segment.key,i+1,p.n,p.next?"II":"I",p.v,p.mid,p.low,p.high,p.rules,p.d,p.dc,p.dl,p.du,p.dr,m.pre?T("Preliminary"):status,p.id]);});
+   points.forEach(function(p,i){
+    var ceiling=kind==="p"?1:kind==="np"?p.n:Infinity;
+    var shown=Math.min(ceiling,p.high);
+    if(shown!==p.high||p.low!==p.rawLow){
+     var limits=reports.filter(function(report){return report.name==="Theoretical limits";})[0];
+     if(!limits)limits=sheet("Theoretical limits",["Group","Stage","Point","LCL raw","UCL raw","LCL displayed","UCL displayed"]);
+     limits.rows.push([run.key,segment.key,i+1,p.rawLow,p.high,p.low,shown]);
+    }
+    pts.rows.push([run.key,segment.key,i+1,p.n,p.next?"II":"I",p.v,p.mid,p.low,shown,p.rules,p.d,p.dc,p.dl,p.du,p.dr,m.pre?T("Preliminary"):status,p.id]);
+   });
    var showFit=draw&&mode!=="dashboard"&&cap&&!attr&&fitCount++<Math.min(+cfg.limit,12);
-   var st=stats(x),v=cap&&!attr?capability(x,m.sigma,m,run.key+" "+segment.key,cap,showFit):null;
+   guard(!quickFit||showFit,T("Chart limit reached. Use Shift for the full report."));
+   var st=stats(x),v=cap&&!attr?capability(x,m.sigma,m,run.key+" "+segment.key,cap,showFit,quickFit):null;
    if(draw&&mode==="capability"&&!showFit)note("Omitted",run.key+" "+segment.key);
    dash.rows.push([run.key,segment.key,x.length,st.m,st.s,v?v.p.k:null,v?v.c.k:null,m.signals,status,draw?T("Included"):T("Omitted"),kind,m.flagged]);
   });
-  if(draw){
+  if(draw&&!quickFit){
    var end=pts.rows.length+1;
    var tag=cfg.measure+(attr||unit(cfg.unit)===T("Unspecified")?"":" ("+showUnit(unit(cfg.unit))+")")+"   "+readableGroup(run.key);
    var count=pts.rows.slice(first-1).filter(function(r){return (r[9]&&r[9]!==T("Excluded"))||r[14];}).length;

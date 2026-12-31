@@ -1,0 +1,33 @@
+{
+  "source_revision": "106ff5742f75b81a9729359e02c689c27ba4aab5",
+  "windows_xlam_sha256": "d83b561df6297f41b0eeaa6845bc46c71ab78e7474bc869cd7e3a3837ea7c7a1",
+  "original_results_zip": "EngTools-TestResults_106ff5742f75_20261218_140646_843591.zip",
+  "source_zip_sha256": "e98107682063534997f9a39c04455ab505c94ae9cd62e0f6a3a46ab10c1f3c38",
+  "results_zip_sha256": "31db02fb4c64f7118721320c9eb13790f2cd57cfc2a426d6de8a2940885c8580",
+  "counts": {
+    "PASS": 326,
+    "FAIL": 30,
+    "BLOCKED": 82,
+    "NOT RUN": 0
+  },
+  "benchmark_counts": {
+    "PASS": 8,
+    "FAIL": 8,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "tool_status": {
+    "PASS": 54,
+    "BLOCKED": 78,
+    "FAIL": 14
+  },
+  "new_portable_probes": {
+    "PASS": 30,
+    "FAIL": 3
+  },
+  "blocked_contract_rows": 82,
+  "icon_svg_count": 146,
+  "icon_png_count": 292,
+  "windows_rerun": "NOT RUN",
+  "production_source_changes": "NONE"
+}

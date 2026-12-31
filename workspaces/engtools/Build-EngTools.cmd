@@ -3,7 +3,7 @@ setlocal DisableDelayedExpansion
 cd /d "%~dp0" || exit /b 1
 if not exist dist mkdir dist
 set "LOG=dist\build-%RANDOM%-%RANDOM%.log"
-echo Preparing EngTools x64 fix 2. Follow progress in %LOG%
+echo Preparing EngTools x64 with VBA checks. Follow progress in %LOG%
 echo If Excel displays a VBA error, the build is paused.
 call :build "%~1" >"%LOG%" 2>&1
 set "RC=%ERRORLEVEL%"
@@ -38,5 +38,5 @@ if /i "%~1"=="--check-runtime" exit /b 0
 "runtime\python.exe" -B -X utf8 -u "tools\build.py"
 exit /b %ERRORLEVEL%
 :incomplete
-echo Extract the entire EngTools-Windows-x64-Offline.zip into a new folder.
+echo Extract the entire Engtools-v1.0.zip into a new folder.
 exit /b 1

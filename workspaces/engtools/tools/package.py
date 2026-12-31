@@ -13,7 +13,7 @@ def assemble(release=None):
         output=dist/'EngTools-v1.0-tested.zip'
         need(not output.exists(),'Archive prior release first')
     else:
-        paths.extend(['Build-EngTools.cmd','AGENTS.md','SPEC.md','DECISIONS.md'])
+        paths.extend(['Build-EngTools.cmd','Run-EngTools-Tests.cmd','AGENTS.md','SPEC.md','DECISIONS.md'])
         for folder in ('docs','src','tools','tests','templates','vendor'):
             for p in (ROOT/folder).rglob('*'):
                 if p.is_file() and not p.is_symlink() and '__pycache__' not in p.parts and p.suffix not in ['.pyc','.xlam','.bin','.frx']:

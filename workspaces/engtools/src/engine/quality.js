@@ -6,7 +6,7 @@ function design(){
  var study=sheet("Study","Part|Operator|Trial|Measurement");study.rows=study.rows.concat(a);
  if(p<10||o<3||t<3)note("Small study",true);
 }
-function gage(a){
+function gage(a,quick){
  var ip=a.c(cfg.part),io=a.c(cfg.operator),it=a.c(cfg.trial),iv=a.c(cfg.measure);
  uniqueIndex(a,[ip,io,it]);
  function split(ix){return partition(a.r,function(r){return key(r,ix);});}
@@ -35,6 +35,10 @@ function gage(a){
  variance.concat([grr*grr,total*total]).forEach(function(x,i){var sd=Math.sqrt(x);v.rows.push([names[i],x,sd,6*sd,total?100*sd/total:null,tol?600*sd/tol:null]);});
  var pct=100*grr/total;
  v.rows.push(["ndc",ndc,grr?pct<+cfg.good&&ndc>=+cfg.ndc?T("Acceptable"):pct<=+cfg.conditional?T("Conditionally acceptable"):T("Unacceptable"):T("Zero GRR, ndc undefined")]);
+ if(quick){
+  var details=notes.map(function(r){return r[0]+" "+r[1];}).join("   /   ");
+  chart(v,"bar",2,7,1,[5],T("Variation")+" / "+v.rows[0][4],{summary:details});
+ }
  return {ms:ms,variance:variance,ndc:ndc,p:prob};
 }
 function pareto(a){

@@ -57,19 +57,26 @@ function utf(bytes){
  s=parts.join("");return decodeURIComponent(escape(s)).replace(/^\uFEFF/,"");
 }
 function archive(s){
+ guard(s.length<=23000000,"Input limit");
  var b=unpack(s),parts=dict(),total=0;
  function u(i){return b[i]+256*b[i+1];}
  function l(i){return u(i)+65536*u(i+2);}
  var end=b.length-22;guard(l(end)===0x06054b50,"ZIP");
- var ptr=l(end+16);
+ var ptr=l(end+16),directory=ptr,seen=dict();
+ guard(u(end+10)<=4096&&ptr+l(end+12)===end,"Directory size");
  for(var j=0;j<u(end+10);j++){
   guard(l(ptr)===0x02014b50&&!(u(ptr+8)&1),"directory");
   var n=u(ptr+28),name=utf(b.slice(ptr+46,ptr+46+n)),local=l(ptr+42),method=u(ptr+10),size=l(ptr+24);
   guard(!(name in parts)&&!/(macrosheet|intlmacro|\.\.\/)/i.test(name)&&l(local)===0x04034b50,"unsafe OPC");
+  guard(!(name.toLowerCase() in seen)&&n<=1024&&local<directory&&u(local+8)===method&&[0,8].indexOf(method)>=0,"Invalid or duplicate part");
+  seen[name.toLowerCase()]=true;
+  guard(utf(b.slice(local+30,local+30+u(local+26)))===name,"Part mismatch");
   total+=size;guard(total<64000000&&size<24000000,"size");
   var start=local+30+u(local+26)+u(local+28);
+  guard(start+l(ptr+20)<=directory,"Truncated part");
   parts[name]=[start,l(ptr+20),method,size,l(ptr+16)];ptr+=46+n+u(ptr+30)+u(ptr+32);
  }
+ guard(ptr===end,"Incomplete directory");
  return function(name){
   guard(name in parts,"missing "+name);
   var p=parts[name],raw=b.slice(p[0],p[0]+p[1]),a=p[2]===8?inflate(raw,p[3]):raw;
@@ -96,7 +103,7 @@ function readFileData(q){
   });
   if(xf)xf[1].replace(/<xf\b([^>]*)>/g,function(_,attrs){var id=/numFmtId="(\d+)"/.exec(attrs),k=id?+id[1]:0;dateStyles.push(!!custom[k]||k>=14&&k<=22||k>=45&&k<=47);});
  }
- if(types.indexOf("sharedStrings")>=0)read("xl/sharedStrings.xml").replace(/<si>([\s\S]*?)<\/si>/g,function(_,s){strings.push(texts(s));});
+ if(types.indexOf("sharedStrings")>=0)read("xl/sharedStrings.xml").replace(/<si>([\s\S]*?)<\/si>/g,function(_,s){guard(strings.length<2000000,"Shared string limit");strings.push(texts(s));});
  // Worksheet order comes from workbook.xml. Refuse external or ambiguous targets.
  function attr(tag,name){var m=new RegExp('(?:^|\\s)'+name+'="([^"]*)"').exec(tag);return m?m[1]:"";}
  var sheets=wb.match(/<sheet\s[^>]*>/g)||[],first=sheets.filter(function(tag){return !attr(tag,"state")||attr(tag,"state")==="visible";})[0];
@@ -111,7 +118,7 @@ function readFileData(q){
   var ref=/\br="([A-Z]+)(\d+)"/.exec(attrs),type=/\bt="(\w+)"/.exec(attrs),v=/<v>([\s\S]*?)<\/v>/.exec(body);
   guard(ref&&body.indexOf("<f")<0,"only literal cells");
   var j=0;ref[1].split("").forEach(function(c){j=j*26+c.charCodeAt(0)-64;});
-  var i=+ref[2];guard(i<=200000&&j<=512,"dimensions");width=Math.max(width,j);
+  var i=+ref[2];guard(i>=1&&i<=200000&&j<=512&&Math.max(rows.length,i)*Math.max(width,j)<=2000000,"dimensions");width=Math.max(width,j);
   if(!rows[i-1])rows[i-1]=[];
   type=type?type[1]:"n";v=v?decode(v[1]):null;
   var style=/\bs="(\d+)"/.exec(attrs);

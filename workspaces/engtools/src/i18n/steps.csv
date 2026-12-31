@@ -1,0 +1,164 @@
+ID,en,vi,zh-Hans
+A01,"Choose blank, error, number, text or color criteria.","Chọn ô trống, lỗi, số, văn bản hoặc màu.",选择空白、错误、数字、文本或颜色条件。
+A02,"Select both tables; match keys exactly, including text type.",Chọn hai bảng; so khớp chính xác cả kiểu dữ liệu.,选择两表，按键值及数据类型精确匹配。
+A03,Choose same or different; compare first-table keys to second table.,Chọn same hoặc different để đối chiếu khóa.,选择 same 或 different 比较第一表与第二表的键。
+A04,Select the table; review repeat keys before any removal.,"Chọn bảng, kiểm tra khóa lặp trước khi xóa.",选择表格，删除前先核对重复键。
+A05,Run cleanup to trim and normalize spaces and hidden characters.,Chạy làm sạch khoảng trắng và ký tự ẩn.,运行清洗，整理空格与隐藏字符。
+A06,Enter the delimiter; split text into fields.,Nhập dấu phân cách để tách chuỗi.,输入分隔符拆分文本。
+A07,Specify separators and intended columns; keep IDs as text.,Chỉ định dấu phân cách và cột cần đổi; giữ mã ở dạng text.,指定分隔符和目标列，标识符保留文本。
+A08,Choose source format; reject invalid calendar dates.,Chọn định dạng nguồn; loại ngày không hợp lệ.,选择源格式，拒绝无效日期。
+A09,Run forward fill within group; leave formulas and nonblank cells alone.,Điền từ giá trị trước đó trong nhóm; giữ công thức và ô không trống.,在组内向下填充，保留公式和非空单元格。
+A10,Select all merged cells; run on a working copy.,Chọn đủ vùng gộp; chạy trên bản sao.,选择完整区域，在工作副本上运行。
+A11,Select range and run Visible Cells Only.,Chọn vùng và chạy Visible Cells Only.,选择区域并运行。
+A12,Enter find and replacement separated by a vertical bar; review copy.,Nhập hai chuỗi cách nhau bằng dấu gạch đứng; kiểm tra bản sao.,用竖线分隔查找与替换文本，核对副本。
+A13,Select column; review similar pairs and scores before any merge.,Chọn cột; kiểm tra cặp tương tự và điểm trước khi ghép.,选择列，合并前核对候选对及分数。
+A14,Set sample size and seed; sample without replacement.,Nhập cỡ mẫu và seed; lấy mẫu không hoàn lại.,设置样本量与种子，不放回抽样。
+A15,Choose ascending or descending order.,Chọn tăng dần hoặc giảm dần.,选择升序或降序。
+A16,Inspect existing rules and flagged cells.,Kiểm tra quy tắc và ô được đánh dấu.,检查现有规则和标记单元格。
+B01,Choose folder and header aliases; review file log and skipped inputs.,Chọn thư mục và alias cột; kiểm tra log và tệp bị bỏ qua.,选择文件夹及列别名，核对日志与跳过的文件。
+B02,Choose sheets and combine in tab order; check source labels.,"Chọn sheet, gộp theo thứ tự tab và kiểm tra nguồn.",选择工作表并按标签顺序合并，核对来源。
+B03,Choose grouping key and sheet/file option; review names.,Chọn khóa nhóm và tùy chọn sheet/tệp; kiểm tra tên.,选择分组键及工作表/文件选项，核对名称。
+B04,Select both tables and common keys; compare values.,Chọn hai bảng và khóa chung; so sánh giá trị.,选择两表及共同键，比较值。
+B05,Enter nonnegative tolerances; compare numeric values by unique key.,Nhập dung sai không âm; so sánh theo khóa duy nhất.,输入非负容差，按唯一键比较数值。
+B06,Choose tables and key fields; check duplicate lookup keys.,Chọn bảng và cột khóa; kiểm tra khóa trùng ở bảng tra.,选择两表及键字段，检查查找键重复。
+B07,Choose stack or unstack; specify unique keys and fields.,Chọn stack hoặc unstack; nhập khóa và cột duy nhất.,选择堆叠或展开，指定唯一键及字段。
+B08,Enter prefix and confirm; preserve numbered tab names.,Nhập tiền tố và xác nhận; giữ tên tab đánh số.,输入前缀并确认，保留编号标签名。
+B09,Open Worksheet Index; review listed sheet names.,"Mở Worksheet Index, xem tên sheet.",打开工作表索引，查看表名。
+B10,Confirm print areas and export location.,Xác nhận vùng in và nơi lưu.,确认打印区域及导出位置。
+B11,Select data and export; review formula-like text handling.,Chọn dữ liệu và xuất; kiểm tra text giống công thức.,选择数据并导出，检查类似公式的文本。
+B12,Select both snapshots and common keys; compare values.,"Chọn hai bản và khóa chung, so sánh giá trị.",选择两份快照及共同键，比较值。
+B13,Create cleanup copy; review retained values and supported formulas.,Tạo bản sao làm sạch; kiểm tra giá trị và công thức hỗ trợ.,创建清理副本，核对保留的值及受支持公式。
+B14,Enter the target name and navigate.,Nhập tên sheet cần đến.,输入目标名称并跳转。
+B15,Choose input and destination; confirm conversion.,Chọn nguồn và đích; xác nhận chuyển đổi.,选择源与目标，确认转换。
+B16,"Enter unique new headers in order, separated by vertical bars.","Nhập tên duy nhất theo thứ tự, cách bằng dấu gạch đứng.",按顺序输入唯一表头，用竖线分隔。
+C01,Compare each formula with matching vertical neighbors.,So công thức với hai ô liền kề dọc có mẫu giống nhau.,与上下相同模式的相邻公式比较。
+C02,Inspect constants between matching vertical formulas.,Kiểm tra ô hằng giữa hai công thức dọc giống nhau.,检查上下相同公式之间的常量。
+C03,Check true blanks between matching vertical formulas.,Kiểm tra ô trống giữa hai công thức dọc giống nhau.,检查上下相同公式之间的真正空白。
+C04,Run formula/type audit and review color legend.,Chạy kiểm tra công thức/kiểu ô và xem chú giải màu.,运行公式/类型检查，查看颜色说明。
+C05,Scan for Excel error values; inspect addresses and types.,Quét giá trị lỗi Excel; xem địa chỉ và loại lỗi.,扫描 Excel 错误值，查看地址与类型。
+C06,Scan formula text for possible external references; do not refresh links.,Quét text công thức tìm tham chiếu ngoài; không refresh link.,扫描公式文本中的外部引用线索，不刷新链接。
+C07,Inspect hidden-row/column flags without unhiding data.,Kiểm tra trạng thái ẩn mà không mở ẩn dữ liệu.,检查隐藏标记，不取消隐藏。
+C08,Scan numeric literals; review possible hardcoded constants.,Quét số viết trực tiếp; kiểm tra hằng số nghi ngờ.,扫描数字字面量，核对疑似硬编码常量。
+C09,Confirm working copy; freeze selected calculated values.,Xác nhận bản sao; cố định giá trị đã tính.,确认工作副本，固定计算值。
+C10,"Choose absolute, relative, row or column; confirm preview.","Chọn absolute, relative, row hoặc column; xác nhận preview.",选择绝对、相对、行或列模式，确认预览。
+C11,Trace supported references; inspect unresolved expressions and cycles.,Truy vết tham chiếu hỗ trợ; xem biểu thức chưa giải được và vòng lặp.,跟踪支持的引用，核对未解析表达式及循环。
+C12,"Review formula gaps, constants, errors and external-reference flags.","Kiểm tra thiếu công thức, hằng số, lỗi và dấu hiệu tham chiếu ngoài.",检查公式缺口、常量、错误与外部引用标记。
+D01,Select measurements and run summary.,Chọn dữ liệu đo và chạy thống kê.,选择测量值并运行汇总。
+D02,Profile each column before analysis.,Kiểm tra từng cột trước phân tích.,分析前检查各列。
+D03,Select measures; calculate descriptive statistics and mean CI.,Chọn dữ liệu đo; tính thống kê mô tả và CI trung bình.,选择测量值，计算描述统计及均值区间。
+D04,Run histogram; review intervals and counts.,"Chạy histogram, kiểm tra khoảng và tần số.",运行直方图，核对区间和频数。
+D05,Compare median and IQR by group; review flagged points.,So median và IQR theo nhóm; xem điểm bị đánh dấu.,按组比较中位数与 IQR，核对标记点。
+D06,Run dot plot; stack identical readings.,Chạy dot plot; xếp chồng giá trị trùng.,运行点图，堆叠相同读数。
+D07,Select paired data; review excluded incomplete rows.,Chọn dữ liệu cặp; xem dòng thiếu bị loại.,选择配对数据，核对排除的不完整行。
+D08,Compute pairwise Pearson correlations; review complete-pair counts.,Tính Pearson từng cặp; kiểm tra số cặp đầy đủ.,计算两两 Pearson 相关，核对完整配对数。
+D09,Review IQR-based flags; investigate before excluding values.,Xem cờ IQR; điều tra trước khi loại dữ liệu.,查看 IQR 标记，排除数据前调查。
+D10,Run fitted-normal Anderson–Darling check; interpret p with context.,Kiểm tra Anderson–Darling cho normal fit; xem p theo bối cảnh.,执行拟合正态的 Anderson–Darling 检验，结合情境解释 p。
+D11,Compare ordered values with normal quantiles.,So giá trị đã sắp với phân vị chuẩn.,将排序值与正态分位数比较。
+D12,Compare normal and lognormal fits; check AD p.,So normal và lognormal; kiểm tra AD p.,比较正态及对数正态拟合，检查 AD p。
+D13,"Type mean or proportion, then review the 95% interval.",Nhập mean hoặc proportion rồi xem khoảng 95%.,输入 mean 或 proportion，查看 95% 区间。
+D14,Confirm row order; plot readings against median.,Xác nhận thứ tự dòng; vẽ theo median.,确认行序，与中位数对比绘图。
+D15,Compare means and ranges by part/time combination.,So mean và range theo tổ hợp part/time.,比较零件与时间组合的均值、极差。
+E01,"Confirm data type, collection order and recommended chart.","Xác nhận loại dữ liệu, thứ tự và chart được đề xuất.",确认数据类型、顺序及推荐图。
+E02,Confirm measurement and order columns; run I-MR.,Xác nhận cột đo và thứ tự; chạy I-MR.,确认测量列及顺序，运行 I-MR。
+E03,Map subgroup and order; review Xbar and R charts.,Chọn nhóm và thứ tự; xem Xbar và R.,指定子组及顺序，查看 Xbar 和 R 图。
+E04,Map subgroup and order; review Xbar and S charts.,Chọn nhóm và thứ tự; xem Xbar và S.,指定子组及顺序，查看 Xbar 和 S 图。
+E05,"Use p for fraction, np for fixed sample size.","Dùng p cho tỷ lệ, np khi cỡ mẫu cố định.",比例用 p 图，固定样本量可用 np 图。
+E06,Use c for constant exposure; u for defects per unit.,Dùng c khi mức kiểm tra cố định; u cho tỷ suất lỗi.,机会数恒定用 c 图，单位缺陷率用 u 图。
+E07,Select Nelson rules; review matched point windows.,Chọn Nelson Rules; kiểm tra chuỗi điểm vi phạm.,选择 Nelson 规则，核对触发的点序列。
+E08,Document exclusions; freeze eligible limits for Phase II.,Ghi lý do loại; cố định giới hạn đủ điều kiện cho Phase II.,记录排除原因，冻结符合条件的限值用于第二阶段。
+E09,Select existing baseline and new data; confirm order.,Chọn baseline và dữ liệu mới; xác nhận thứ tự.,选择基线与新数据，确认顺序。
+E10,Map stages; check each stage separately.,Chọn stage; kiểm tra riêng từng stage.,指定阶段，逐阶段检查。
+E11,Enter reference and smoothing/limit parameters.,"Nhập tham chiếu, hệ số làm trơn và giới hạn.",输入参考值、平滑及限值参数。
+E12,Enter standardized reference allowance and threshold.,Nhập mức tham chiếu và ngưỡng chuẩn hóa.,输入标准化参考量和阈值。
+E13,Enter valid specs; check stability and distribution before interpreting.,Nhập spec hợp lệ; kiểm tra ổn định và phân bố trước kết luận.,输入有效规格，解释前检查稳定性及分布。
+E14,Specify each CTQ limit pair in column order.,Nhập cặp giới hạn theo thứ tự cột.,按列顺序指定每个 CTQ 的限值。
+E15,Run capability and review the snapshot context.,Chạy capability; xem bối cảnh báo cáo snapshot.,运行能力分析，核对快照上下文。
+E16,"Enter one valid specification limit, not an invented second limit.",Nhập một giới hạn hợp lệ; không tự đặt giới hạn còn lại.,输入一个有效规格限，不虚构另一侧限值。
+E17,Fit lognormal; stop if the log-scale normality check rejects fit.,Fit lognormal; dừng nếu kiểm tra normal trên log không đạt.,拟合对数正态；对数正态性检验拒绝时停止。
+E18,Run capability; distinguish observed defects from fitted tail estimates.,Chạy capability; tách lỗi quan sát khỏi ước lượng đuôi phân bố.,运行能力分析，区分实际不合格与拟合尾部估计。
+E19,Map groups; verify each group uses applicable limits.,Chọn nhóm; xác nhận giới hạn cho từng nhóm.,指定分组，确认各组适用限值。
+E20,Enter limits per column; compare like-for-like within indices.,Nhập giới hạn từng cột; so chỉ số within tương đương.,按列输入限值，比较同类组内指数。
+E21,Run capability; check sample size and model assumptions.,Chạy capability; kiểm tra cỡ mẫu và giả định.,运行能力分析，检查样本量与模型假设。
+E22,"Inspect sufficiency, stability, normality and limits.","Kiểm tra đủ mẫu, ổn định, normality và giới hạn.",检查样本充分性、稳定性、正态性及限值。
+E23,Run or inspect calculation output; review reported constants and estimates.,Chạy hoặc xem kết quả tính; kiểm tra hằng số và ước lượng.,运行或查看计算结果，核对常数与估计值。
+F01,Set study size and seed; generate collection design.,Nhập quy mô study và seed; tạo bảng thu thập.,设置研究规模及种子，生成采集设计。
+F02,Shuffle study rows with a reproducible seed.,Xáo trộn dòng study bằng seed có thể lặp lại.,使用可复现种子打乱研究行。
+F03,Map columns and tolerance if applicable; review ANOVA and GRR.,Chọn cột và dung sai nếu áp dụng; xem ANOVA và GRR.,指定列及适用公差，查看 ANOVA 和 GRR。
+F04,Select study table; review range-method constants.,Chọn bảng study; xem hằng số phương pháp range.,选择研究表，核对极差法常数。
+F05,Select repeated binary ratings; add known reference if available.,Chọn kết quả đánh giá nhị phân lặp; thêm chuẩn nếu có.,选择重复二元判定；有参考值时添加。
+F06,Select repeated ratings with verified reference.,Chọn đánh giá lặp có chuẩn xác minh.,选择带已验证参考值的重复判定。
+F07,Select paired ratings; calculate Cohen kappa.,Chọn cặp đánh giá; tính Cohen kappa.,选择配对判定，计算 Cohen kappa。
+F08,Enter reference value; compute signed bias.,Nhập giá trị chuẩn; tính bias có dấu.,输入参考值，计算有符号偏倚。
+F09,Compare measured minus reference versus reference.,So hiệu số đo trừ chuẩn theo giá trị chuẩn.,将测量值减参考值与参考值作比较。
+F10,Run control chart for reference readings over time.,Chạy control chart theo thời gian.,对参考读数运行时间控制图。
+F11,Enter reference and tolerance; review fixed 20% / 6s convention.,Nhập chuẩn và dung sai; xem quy ước cố định 20% / 6s.,输入参考值与公差，核对固定 20% / 6s 规则。
+F12,Check part IDs are unique to each operator; run nested model.,Kiểm tra ID part riêng từng operator; chạy nested model.,确认零件 ID 不跨测量员，运行嵌套模型。
+F13,Align methods by ID before running; compare paired differences.,Ghép theo ID trước khi chạy; so chênh lệch theo cặp.,运行前按 ID 对齐，比较配对差值。
+F14,Run Bland–Altman; review B−A against pair mean.,Chạy Bland–Altman; xem B−A theo mean cặp.,运行 Bland–Altman，查看 B−A 与配对均值。
+F15,Enter positive variance ratio and fit Deming regression.,Nhập tỷ số dương và fit Deming regression.,输入正方差比，拟合 Deming 回归。
+F16,"Review GRR components, ndc and study warnings.","Xem thành phần GRR, ndc và cảnh báo study.",查看 GRR 分量、ndc 及研究警告。
+G01,Choose paired or independent samples; confirm test.,Chọn mẫu ghép cặp hoặc độc lập; xác nhận test.,选择配对或独立样本，确认检验。
+G02,Enter target mean; run two-sided t-test.,Nhập mean mục tiêu; chạy t-test hai phía.,输入目标均值，运行双侧 t 检验。
+G03,Select both groups; run two-sided Welch t-test.,Chọn hai nhóm; chạy Welch t-test hai phía.,选择两组，运行双侧 Welch t 检验。
+G04,Align pairs first; run two-sided paired t-test.,Căn đúng cặp; chạy paired t-test hai phía.,先对齐配对，运行双侧配对 t 检验。
+G05,Enter reference proportion; run exact binomial test.,Nhập tỷ lệ tham chiếu; chạy exact binomial.,输入参考比例，运行精确二项检验。
+G06,Compare independent proportions; check expected counts.,So hai tỷ lệ độc lập; kiểm tra tần số kỳ vọng.,比较独立比例，检查期望频数。
+G07,Run Pearson chi-square; review minimum expected count.,Chạy Pearson chi-square; xem tần số kỳ vọng nhỏ nhất.,运行 Pearson 卡方检验，核对最小期望频数。
+G08,Run two-sided probability-ordering Fisher exact test.,Chạy Fisher exact hai phía theo thứ tự xác suất.,运行双侧概率排序 Fisher 精确检验。
+G09,Run two-sided F-test; check normality assumptions.,Chạy F-test hai phía; kiểm tra giả định normality.,运行双侧 F 检验，检查正态假设。
+G10,Select columns; check independent groups and assumptions.,Chọn cột; kiểm tra nhóm độc lập và giả định.,选择列，检查独立组及假设。
+G11,Select balanced design; review main effects and interaction.,Chọn design cân bằng; xem hiệu ứng chính và tương tác.,选择平衡设计，查看主效应及交互作用。
+G12,"Type independent, paired or kruskal to match the study design.","Nhập independent, paired hoặc kruskal theo thiết kế thử nghiệm.",按试验设计输入 independent、paired 或 kruskal。
+G13,Fit a straight line; inspect residuals and assumptions.,Fit đường thẳng; xem residual và giả định.,拟合直线，检查残差及假设。
+G14,Select table; fit QR regression and check rank.,Chọn bảng; fit QR regression và kiểm tra rank.,选择表格，拟合 QR 回归并检查秩。
+G15,Enter supported one-mean or equal-group t-study parameters.,Nhập tham số t-study một mean hoặc nhóm bằng cỡ mẫu.,输入支持的单均值或等样本组 t 研究参数。
+G16,Generate randomized two-level full factorial runs.,Tạo full factorial hai mức theo thứ tự ngẫu nhiên.,生成随机化双水平全因子试验。
+H01,Select categories; review frequency and cumulative share.,Chọn loại lỗi; xem tần số và tỷ lệ tích lũy.,选择类别，查看频数与累计占比。
+H02,Select parent; review child groups including missing labels.,Chọn loại cha; xem nhóm con kể cả nhãn thiếu.,选择父类别，查看子组及缺失标签。
+H03,Multiply counts by explicit weights; compare impact.,Nhân số lượng với trọng số rõ ràng; so tác động.,将计数乘以明确权重，比较影响。
+H04,Enter causes and evidence status; review diagram.,Nhập nguyên nhân và trạng thái bằng chứng; xem sơ đồ.,输入原因及证据状态，查看图。
+H05,Aggregate counts and exposure by group.,Gộp số lỗi và mức kiểm tra theo nhóm.,按组汇总缺陷数与机会数。
+H06,Align pairs; run paired comparison of after minus before.,Căn đúng cặp; so chênh lệch sau trừ trước.,对齐配对，比较后值减前值。
+H07,Aggregate by defect/group; compare rates.,Gộp theo lỗi/nhóm; so tỷ suất.,按缺陷和分组汇总，比较比率。
+H08,Aggregate by period; review date order and missing periods.,Gộp theo kỳ; xem thứ tự ngày và kỳ thiếu.,按时期汇总，核对日期顺序及缺失时期。
+H09,Map CTQ and groups; review stability and metrics.,Chọn CTQ và nhóm; xem ổn định và chỉ số.,指定 CTQ 和分组，查看稳定性及指标。
+H10,"Enter revision, lot, n, Ac/Re and observed count or use approved lookup; never invent plan.","Nhập revision, lot, n, Ac/Re và count hoặc tra bảng đã duyệt; không tự đặt plan.",输入版本、批量、n、Ac/Re 及观测数，或查批准表；不得虚构方案。
+H11,Count occurrences by location ID.,Đếm số lần lỗi theo ID vị trí.,按位置 ID 计数。
+H12,Align verification before running; leave unknown reference blank.,Ghép kết quả xác minh trước chạy; để trống chuẩn chưa biết.,运行前对齐验证结果，未知参考留空。
+I01,Validate mappings/settings; save locally under a valid name.,Kiểm tra mapping/cài đặt; lưu cục bộ với tên hợp lệ.,验证映射与设置，以有效名称本地保存。
+I02,Choose preset; verify required columns before running.,Chọn preset; kiểm tra cột bắt buộc trước chạy.,选择预设，运行前验证必需列。
+I03,Choose allowed sequence and required settings; verify inputs.,Chọn chuỗi bước được phép và cài đặt; kiểm tra đầu vào.,选择允许的顺序及设置，验证输入。
+I04,Confirm input selection and destinations; review each file log.,Xác nhận nguồn và đích; xem log từng tệp.,确认输入与目标，查看各文件日志。
+I05,Pin or unpin a tool; open Favorites filter.,Ghim hoặc bỏ ghim tool; mở bộ lọc Favorites.,固定或取消固定工具，打开 Favorites 筛选。
+I06,Open Recent Tools and select a recorded tool.,Mở Recent Tools và chọn tool đã ghi.,打开 Recent Tools 并选择已记录工具。
+I07,Type in search; filter and select the desired tool.,"Nhập tìm kiếm, lọc và chọn tool.",输入搜索内容，筛选并选择工具。
+I08,Bind letter; enter slash plus letter in Explorer search.,Gán chữ cái; nhập dấu / cùng chữ cái trong Explorer.,绑定字母，在 Explorer 搜索框输入 / 加字母。
+I09,"Open preview and inspect range, dimensions and copy policy.","Mở preview, xem vùng, kích thước và quy tắc sao chép.",打开预览，查看范围、尺寸及副本规则。
+I10,Review source address and working-copy policy before run.,Xem địa chỉ nguồn và quy tắc bản sao trước chạy.,运行前核对源地址与工作副本规则。
+I11,Confirm exact unchanged copy; refuse if edited or dependencies uncertain.,Xác nhận đúng bản sao chưa chỉnh; từ chối nếu đã sửa hoặc phụ thuộc chưa rõ.,确认确切且未修改的副本；已编辑或依赖不明时拒绝。
+I12,Choose linked output; review formula and chart dependencies.,Chọn output liên kết; xem phụ thuộc công thức/chart.,选择关联输出，核对公式和图表依赖。
+I13,Export calculated values and chart pictures; inspect reopened file.,Xuất giá trị đã tính và ảnh chart; kiểm tra tệp mở lại.,导出计算值和图表图片，检查重新打开的文件。
+I14,Confirm print area and PDF destination; review exported layout.,Xác nhận vùng in và đích PDF; kiểm tra layout xuất.,确认打印区域与 PDF 目标，检查导出布局。
+I15,Validate import before replacing preferences; export backup.,Xác thực import trước thay cài đặt; xuất backup.,替换设置前验证导入；导出备份。
+I16,Open log and inspect relevant build/run entries.,Mở log; xem mục build/run liên quan.,打开日志，查看相关构建/运行记录。
+I17,Read guide and preview; load synthetic data only when available.,Đọc hướng dẫn và ví dụ; chỉ tải dữ liệu mẫu khi có.,阅读指南和示例；仅在可用时加载合成数据。
+I18,In Help choose VN or ZH; English stays visible. Ribbon uses its own settings.,Trong Help chọn VN hoặc ZH; luôn có English. Ribbon có cài đặt riêng.,Help 选择 VN 或 ZH，始终显示英语。Ribbon 使用独立设置。
+I19,Select registered data; confirm current configuration and rerun.,Chọn dữ liệu đã đăng ký; xác nhận cấu hình hiện tại và chạy lại.,选择已登记数据，确认当前配置并重跑。
+I20,Open History and review recorded output names and modes.,Mở History; xem tên và mode đã ghi.,打开 History，核对结果名称及模式。
+A17,"Choose range and style; preview header, borders and number formats.","Chọn vùng và kiểu; xem trước tiêu đề, viền và định dạng số.",选择区域和样式；预览表头、边框和数字格式。
+A18,Match embedded PNG/JPEG files by exact filename stem; preview unmatched and duplicate keys.,Ghép ảnh PNG/JPEG nhúng theo tên tệp; kiểm tra mã thiếu và trùng.,按文件名匹配嵌入式 PNG/JPEG；检查缺失和重复键。
+B17,"Preview orientation, margins, scaling and print areas on working sheets.","Xem trước hướng giấy, lề, tỷ lệ và vùng in trên sheet làm việc.",预览工作副本的方向、边距、缩放及打印区域。
+A19,Select ranges and stack vertically or horizontally; check dimensions and collisions.,"Chọn vùng, ghép dọc hoặc ngang; kiểm tra kích thước và chồng lấn.",选择区域并纵向或横向排列；检查尺寸和冲突。
+A20,"Choose values, formats, transpose or skip blanks; preview destination footprint.","Chọn giá trị, định dạng, chuyển vị hoặc bỏ ô trống; xem trước vùng đích.",选择值、格式、转置或跳过空白；预览目标范围。
+A21,Choose axis and interval; preview inserted positions and check worksheet bounds.,Chọn hướng và khoảng cách; xem trước vị trí chèn và giới hạn sheet.,选择方向及间隔；预览插入位置并检查工作表边界。
+B18,Preview link creation or edits; inspect addresses without opening external targets.,Xem trước tạo/sửa liên kết; kiểm tra địa chỉ mà không mở đích ngoài.,预览创建或修改链接；不打开外部目标。
+A22,"Set start, step, padding and optional group reset; preview text IDs.","Đặt số đầu, bước, số chữ số và reset theo nhóm; xem trước mã text.",设置起始值、步长、位数及分组重置；预览文本编号。
+A23,Select lists; preview product of counts before generating combinations.,Chọn danh sách; xem trước tích số lượng trước khi tạo tổ hợp.,选择列表；生成前预览数量乘积。
+A24,"Add, replace or export legacy cell notes; preview existing notes and skip threaded comments.","Thêm, thay hoặc xuất Notes; kiểm tra ghi chú cũ và bỏ threaded comments.",添加、替换或导出旧式批注；检查现有批注并跳过线程评论。
+C13,List scope and references; flag broken names; edit only explicitly selected safe names.,Liệt kê phạm vi và tham chiếu; đánh dấu tên lỗi; chỉ sửa tên an toàn đã chọn.,列出作用域与引用；标记损坏名称；仅编辑明确选择的安全名称。
+D16,"Apply consistent font, legend and dimensions; preserve series and axes.","Đồng bộ font, chú giải và kích thước; giữ series và trục.",统一字体、图例及尺寸；保留系列与坐标轴。
+B19,"List names, extensions, sizes and paths; bound depth and skip reparse points.","Liệt kê tên, đuôi, dung lượng và đường dẫn; giới hạn độ sâu, bỏ reparse point.",列出名称、扩展名、大小及路径；限制深度并跳过重解析点。
+C14,Choose a fixed allowlisted template and preview formulas before writing to copy.,Chọn mẫu cố định được phép và xem trước công thức trước khi ghi bản sao.,选择允许的固定模板；预览公式后写入副本。
+A25,Choose compatible units and precision; reject incompatible dimensions.,Chọn đơn vị tương thích và độ chính xác; từ chối khác đại lượng.,选择兼容单位与精度；拒绝不同量纲。
+A26,Choose count or offset; declare inclusive endpoints and holiday calendar.,Chọn đếm hoặc cộng ngày; xác định quy tắc tính đầu cuối và lịch nghỉ.,选择计数或偏移；明确端点规则与节假日历。
+A27,"Choose distribution, bounds, precision, count and uniqueness; preview fixed values before applying.","Chọn phân phối, giới hạn, độ chính xác, số lượng và không trùng; xem trước giá trị cố định.",选择分布、边界、精度、数量及唯一性；预览固定值后应用。

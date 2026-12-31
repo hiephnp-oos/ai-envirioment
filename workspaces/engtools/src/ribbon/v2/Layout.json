@@ -1,0 +1,1057 @@
+{
+  "main": "EngTools",
+  "optional_tabs": {
+    "ET Data": "AB",
+    "ET Workbook": "CI",
+    "ET Analysis": "DGH",
+    "ET SPC & MSA": "EF"
+  },
+  "main_shortcuts": {
+    "A": [
+      "A05",
+      "A10",
+      "A04"
+    ],
+    "B": [
+      "B01",
+      "B04",
+      "B07"
+    ],
+    "C": [
+      "C01",
+      "C05",
+      "C06"
+    ],
+    "D": [
+      "D01",
+      "D04",
+      "D07"
+    ],
+    "E": [
+      "E02",
+      "E03",
+      "E13"
+    ],
+    "F": [
+      "F01",
+      "F03",
+      "F05"
+    ],
+    "G": [
+      "G03",
+      "G10",
+      "G13"
+    ],
+    "H": [
+      "H01",
+      "H04",
+      "H09"
+    ],
+    "I": [
+      "I05",
+      "I06",
+      "I07"
+    ]
+  },
+  "sections": {
+    "A": [
+      {
+        "name": [
+          "Select & Filter",
+          "Chọn & lọc",
+          "选择与筛选"
+        ],
+        "ids": [
+          "A01",
+          "A02",
+          "A03",
+          "A11"
+        ]
+      },
+      {
+        "name": [
+          "Clean & Edit",
+          "Làm sạch & sửa",
+          "清理与编辑"
+        ],
+        "ids": [
+          "A05",
+          "A04",
+          "A09",
+          "A10",
+          "A12"
+        ]
+      },
+      {
+        "name": [
+          "Convert & Transform",
+          "Chuyển đổi",
+          "转换与处理"
+        ],
+        "ids": [
+          "A06",
+          "A07",
+          "A08"
+        ]
+      },
+      {
+        "name": [
+          "Data Review",
+          "Kiểm tra dữ liệu",
+          "数据检查"
+        ],
+        "ids": [
+          "A13",
+          "A14",
+          "A15",
+          "A16"
+        ]
+      },
+      {
+        "name": [
+          "Format & Copy",
+          "Định dạng & sao chép",
+          "格式与复制"
+        ],
+        "ids": [
+          "A17",
+          "A18",
+          "A19",
+          "A20",
+          "A21",
+          "A24"
+        ]
+      },
+      {
+        "name": [
+          "Generate & Calculate",
+          "Tạo & tính toán",
+          "生成与计算"
+        ],
+        "ids": [
+          "A22",
+          "A23",
+          "A25",
+          "A26",
+          "A27"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "name": [
+          "Combine & Merge",
+          "Gộp dữ liệu",
+          "合并数据"
+        ],
+        "ids": [
+          "B01",
+          "B02",
+          "B06",
+          "B07"
+        ]
+      },
+      {
+        "name": [
+          "Compare & Map",
+          "So sánh & ánh xạ",
+          "比较与映射"
+        ],
+        "ids": [
+          "B04",
+          "B05",
+          "B12",
+          "B16"
+        ]
+      },
+      {
+        "name": [
+          "Workbooks & Sheets",
+          "Sổ & trang tính",
+          "工作簿与工作表"
+        ],
+        "ids": [
+          "B14",
+          "B03",
+          "B08",
+          "B09",
+          "B13",
+          "B17",
+          "B18"
+        ]
+      },
+      {
+        "name": [
+          "Export & Convert",
+          "Xuất & chuyển đổi",
+          "导出与转换"
+        ],
+        "ids": [
+          "B10",
+          "B11",
+          "B15",
+          "B19"
+        ]
+      }
+    ],
+    "C": [
+      {
+        "name": [
+          "Formula Inspection",
+          "Kiểm tra công thức",
+          "公式检查"
+        ],
+        "ids": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C08"
+        ]
+      },
+      {
+        "name": [
+          "Errors & Links",
+          "Lỗi & liên kết",
+          "错误与链接"
+        ],
+        "ids": [
+          "C05",
+          "C06",
+          "C07"
+        ]
+      },
+      {
+        "name": [
+          "Edit & Trace",
+          "Sửa & truy vết",
+          "编辑与追踪"
+        ],
+        "ids": [
+          "C10",
+          "C09",
+          "C11",
+          "C12",
+          "C13",
+          "C14"
+        ]
+      }
+    ],
+    "D": [
+      {
+        "name": [
+          "Descriptive Statistics",
+          "Thống kê mô tả",
+          "描述性统计"
+        ],
+        "ids": [
+          "D01",
+          "D02",
+          "D03",
+          "D13"
+        ]
+      },
+      {
+        "name": [
+          "Plots & Variation",
+          "Biểu đồ & biến thiên",
+          "图表与变异"
+        ],
+        "ids": [
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D14",
+          "D15",
+          "D16"
+        ]
+      },
+      {
+        "name": [
+          "Distribution & Relationships",
+          "Phân bố & tương quan",
+          "分布与相关"
+        ],
+        "ids": [
+          "D10",
+          "D08",
+          "D09",
+          "D11",
+          "D12"
+        ]
+      }
+    ],
+    "E": [
+      {
+        "name": [
+          "Control Charts",
+          "Biểu đồ kiểm soát",
+          "控制图"
+        ],
+        "ids": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06"
+        ]
+      },
+      {
+        "name": [
+          "Chart Monitoring",
+          "Giám sát biểu đồ",
+          "控制图监控"
+        ],
+        "ids": [
+          "E09",
+          "E07",
+          "E08",
+          "E10",
+          "E11",
+          "E12"
+        ]
+      },
+      {
+        "name": [
+          "Capability",
+          "Năng lực quá trình",
+          "过程能力"
+        ],
+        "ids": [
+          "E13",
+          "E14",
+          "E15",
+          "E16",
+          "E17",
+          "E19"
+        ]
+      },
+      {
+        "name": [
+          "Review & Diagnostics",
+          "Kiểm tra & chẩn đoán",
+          "审核与诊断"
+        ],
+        "ids": [
+          "E18",
+          "E20",
+          "E21",
+          "E22",
+          "E23"
+        ]
+      }
+    ],
+    "F": [
+      {
+        "name": [
+          "Study Setup",
+          "Thiết lập nghiên cứu",
+          "研究设置"
+        ],
+        "ids": [
+          "F01",
+          "F02",
+          "F16"
+        ]
+      },
+      {
+        "name": [
+          "Variable MSA",
+          "MSA biến lượng",
+          "计量型MSA"
+        ],
+        "ids": [
+          "F03",
+          "F04",
+          "F11",
+          "F12"
+        ]
+      },
+      {
+        "name": [
+          "Attribute MSA",
+          "MSA thuộc tính",
+          "计数型MSA"
+        ],
+        "ids": [
+          "F05",
+          "F06",
+          "F07"
+        ]
+      },
+      {
+        "name": [
+          "Bias & Stability",
+          "Độ chệch & ổn định",
+          "偏倚与稳定性"
+        ],
+        "ids": [
+          "F08",
+          "F09",
+          "F10"
+        ]
+      },
+      {
+        "name": [
+          "Method Comparison",
+          "So sánh phương pháp",
+          "方法比较"
+        ],
+        "ids": [
+          "F13",
+          "F14",
+          "F15"
+        ]
+      }
+    ],
+    "G": [
+      {
+        "name": [
+          "Mean & Variance",
+          "Trung bình & phương sai",
+          "均值与方差"
+        ],
+        "ids": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G09"
+        ]
+      },
+      {
+        "name": [
+          "Attribute Tests",
+          "Kiểm định thuộc tính",
+          "计数型检验"
+        ],
+        "ids": [
+          "G05",
+          "G06",
+          "G07",
+          "G08"
+        ]
+      },
+      {
+        "name": [
+          "ANOVA & Regression",
+          "ANOVA & hồi quy",
+          "方差与回归分析"
+        ],
+        "ids": [
+          "G10",
+          "G11",
+          "G12",
+          "G13",
+          "G14"
+        ]
+      },
+      {
+        "name": [
+          "Design & Power",
+          "Thiết kế & lực kiểm định",
+          "试验设计与功效"
+        ],
+        "ids": [
+          "G16",
+          "G15"
+        ]
+      }
+    ],
+    "H": [
+      {
+        "name": [
+          "Pareto & Causes",
+          "Pareto & nguyên nhân",
+          "帕累托与原因"
+        ],
+        "ids": [
+          "H01",
+          "H02",
+          "H03",
+          "H04"
+        ]
+      },
+      {
+        "name": [
+          "Defect Analysis",
+          "Phân tích lỗi",
+          "缺陷分析"
+        ],
+        "ids": [
+          "H07",
+          "H05",
+          "H11",
+          "H12"
+        ]
+      },
+      {
+        "name": [
+          "Monitor & Improve",
+          "Giám sát & cải tiến",
+          "监控与改善"
+        ],
+        "ids": [
+          "H09",
+          "H06",
+          "H08",
+          "H10"
+        ]
+      }
+    ],
+    "I": [
+      {
+        "name": [
+          "Presets & Runs",
+          "Preset & lần chạy",
+          "预设与运行"
+        ],
+        "ids": [
+          "I02",
+          "I01",
+          "I03",
+          "I04",
+          "I20"
+        ]
+      },
+      {
+        "name": [
+          "Quick Access",
+          "Truy cập nhanh",
+          "快速访问"
+        ],
+        "ids": [
+          "I05",
+          "I06",
+          "I07",
+          "I08"
+        ]
+      },
+      {
+        "name": [
+          "Safe Operations",
+          "Thao tác an toàn",
+          "安全操作"
+        ],
+        "ids": [
+          "I09",
+          "I10",
+          "I11"
+        ]
+      },
+      {
+        "name": [
+          "Reports",
+          "Báo cáo",
+          "报告"
+        ],
+        "ids": [
+          "I12",
+          "I13",
+          "I14",
+          "I19"
+        ]
+      },
+      {
+        "name": [
+          "Settings & Help",
+          "Cài đặt & trợ giúp",
+          "设置与帮助"
+        ],
+        "ids": [
+          "I17",
+          "I15",
+          "I16",
+          "I18"
+        ]
+      }
+    ]
+  },
+  "default_optional_tabs": [],
+  "presets": {
+    "Main only": [],
+    "Productivity": [
+      "ET Data",
+      "ET Workbook"
+    ],
+    "Quality": [
+      "ET Analysis",
+      "ET SPC & MSA"
+    ],
+    "Show all": [
+      "ET Data",
+      "ET Workbook",
+      "ET Analysis",
+      "ET SPC & MSA"
+    ]
+  },
+  "language": {
+    "ribbon_default": "en",
+    "ribbon_choices": [
+      "en",
+      "zh",
+      "vi"
+    ],
+    "help_primary": "en",
+    "help_secondary_default": "vi",
+    "help_secondary_choices": [
+      "vi",
+      "zh"
+    ]
+  },
+  "footer": "blank label (native Ribbon footer height may remain)",
+  "source_revision": "106ff5742f75b81a9729359e02c689c27ba4aab5",
+  "prototype_sha256": "049376db44b225582162d4b637350f4dbd2dea57572ee85618c9a1485b5b4a2f",
+  "optional_groups": {
+    "ET Data": [
+      [
+        [
+          "Select",
+          "Chọn & lọc",
+          "选择"
+        ],
+        [
+          "A01"
+        ],
+        [
+          "A02",
+          "A03",
+          "A11",
+          "A04",
+          "A16",
+          "A13"
+        ]
+      ],
+      [
+        [
+          "Clean & Convert",
+          "Làm sạch & đổi",
+          "清理与转换"
+        ],
+        [
+          "A05"
+        ],
+        [
+          "A09",
+          "A10",
+          "A12",
+          "A06",
+          "A07",
+          "A08"
+        ]
+      ],
+      [
+        [
+          "Sort & Generate",
+          "Sắp xếp & tạo",
+          "排序与生成"
+        ],
+        [
+          "A15"
+        ],
+        [
+          "A14",
+          "A22",
+          [
+            "A23",
+            "A25",
+            "A26",
+            "A27"
+          ]
+        ]
+      ],
+      [
+        [
+          "Format & Copy",
+          "Định dạng",
+          "格式与复制"
+        ],
+        [],
+        [
+          "A17",
+          "A18",
+          [
+            "A19",
+            "A20",
+            "A21",
+            "A24"
+          ]
+        ]
+      ],
+      [
+        [
+          "Combine",
+          "Gộp",
+          "合并"
+        ],
+        [
+          "B01"
+        ],
+        [
+          "B02",
+          "B06",
+          "B07"
+        ]
+      ],
+      [
+        [
+          "Compare",
+          "So sánh",
+          "比较"
+        ],
+        [
+          "B04"
+        ],
+        [
+          "B05",
+          "B12",
+          "B16"
+        ]
+      ],
+      [
+        [
+          "Sheets",
+          "Trang tính",
+          "工作表"
+        ],
+        [
+          "B13"
+        ],
+        [
+          "B14",
+          "B09",
+          [
+            "B08",
+            "B03",
+            "B17",
+            "B18"
+          ]
+        ]
+      ],
+      [
+        [
+          "Export",
+          "Xuất",
+          "导出"
+        ],
+        [
+          "B10"
+        ],
+        [
+          "B11",
+          "B15",
+          "B19"
+        ]
+      ]
+    ],
+    "ET Workbook": [
+      [
+        [
+          "Formula Check",
+          "Kiểm công thức",
+          "公式检查"
+        ],
+        [
+          "C01"
+        ],
+        [
+          "C02",
+          "C03",
+          "C08",
+          "C04",
+          "C11",
+          "C07"
+        ]
+      ],
+      [
+        [
+          "Errors & Edit",
+          "Lỗi & sửa",
+          "错误与编辑"
+        ],
+        [
+          "C05"
+        ],
+        [
+          "C06",
+          "C10",
+          "C09",
+          "C13",
+          "C14",
+          "C12"
+        ]
+      ],
+      [
+        [
+          "Presets",
+          "Cấu hình",
+          "预设"
+        ],
+        [
+          "I02"
+        ],
+        [
+          "I01",
+          "I03",
+          "I04"
+        ]
+      ],
+      [
+        [
+          "Reports",
+          "Báo cáo",
+          "报告"
+        ],
+        [
+          "I12"
+        ],
+        [
+          "I13",
+          "I14",
+          "I19"
+        ]
+      ],
+      [
+        [
+          "Quick Access",
+          "Truy cập nhanh",
+          "快速访问"
+        ],
+        [],
+        [
+          "I05",
+          "I06",
+          "I07",
+          "I20",
+          "I08",
+          "I11"
+        ]
+      ],
+      [
+        [
+          "Settings & Help",
+          "Cài đặt & trợ giúp",
+          "设置与帮助"
+        ],
+        [],
+        [
+          "I09",
+          "I10",
+          "I15",
+          "I16",
+          "I17",
+          "I18"
+        ]
+      ]
+    ],
+    "ET Analysis": [
+      [
+        [
+          "Describe & Plot",
+          "Mô tả & biểu đồ",
+          "描述与图表"
+        ],
+        [
+          "D01"
+        ],
+        [
+          "D02",
+          "D03",
+          "D13",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D14",
+          "D15"
+        ]
+      ],
+      [
+        [
+          "Distribution",
+          "Phân bố",
+          "分布"
+        ],
+        [],
+        [
+          "D10",
+          "D11",
+          "D12",
+          "D08",
+          "D09",
+          "D16"
+        ]
+      ],
+      [
+        [
+          "Compare Means",
+          "So sánh TB",
+          "均值比较"
+        ],
+        [
+          "G01"
+        ],
+        [
+          "G02",
+          "G03",
+          "G04",
+          "G10",
+          "G11",
+          "G12"
+        ]
+      ],
+      [
+        [
+          "Tests & Models",
+          "Kiểm định & mô hình",
+          "检验与模型"
+        ],
+        [],
+        [
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          [
+            "G13",
+            "G14",
+            "G15",
+            "G16"
+          ]
+        ]
+      ],
+      [
+        [
+          "Pareto & Causes",
+          "Pareto & nguyên nhân",
+          "帕累托与原因"
+        ],
+        [
+          "H01",
+          "H04"
+        ],
+        [
+          "H02",
+          "H03",
+          "H05"
+        ]
+      ],
+      [
+        [
+          "Monitor",
+          "Theo dõi",
+          "监控"
+        ],
+        [
+          "H09"
+        ],
+        [
+          "H07",
+          "H11",
+          "H06",
+          "H08",
+          "H12",
+          "H10"
+        ]
+      ]
+    ],
+    "ET SPC & MSA": [
+      [
+        [
+          "Control Charts",
+          "Biểu đồ kiểm soát",
+          "控制图"
+        ],
+        [
+          "E01"
+        ],
+        [
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E11",
+          "E12",
+          "E09",
+          "E10"
+        ]
+      ],
+      [
+        [
+          "Monitoring",
+          "Giám sát",
+          "监视"
+        ],
+        [],
+        [
+          "E07",
+          "E08",
+          "E22"
+        ]
+      ],
+      [
+        [
+          "Capability",
+          "Năng lực",
+          "过程能力"
+        ],
+        [
+          "E13"
+        ],
+        [
+          "E14",
+          "E15",
+          "E16",
+          "E17",
+          "E19",
+          "E20",
+          "E18",
+          "E21",
+          "E23"
+        ]
+      ],
+      [
+        [
+          "Gage Study",
+          "Nghiên cứu Gage",
+          "量具研究"
+        ],
+        [
+          "F01",
+          "F03"
+        ],
+        [
+          "F02",
+          "F04",
+          "F12",
+          "F16",
+          "F11",
+          "F10"
+        ]
+      ],
+      [
+        [
+          "Attribute & Method",
+          "Thuộc tính & phương pháp",
+          "计数与方法"
+        ],
+        [
+          "F05",
+          "F13"
+        ],
+        [
+          "F06",
+          "F07",
+          "F08",
+          "F09",
+          "F14",
+          "F15"
+        ]
+      ]
+    ]
+  }
+}

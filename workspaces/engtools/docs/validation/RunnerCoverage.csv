@@ -1,0 +1,147 @@
+﻿id,route,functional_contract,boundary_probes,expectation,excel
+A01,selectCells,Automatic,0,"Mixed 6 cells, two errors → select exactly two.",NOT RUN
+A02,feature,Automatic,1,001 stays distinct from 1. Empty list blocks.,NOT RUN
+A03,feature,Automatic,0,"A,A,B vs A,C → two matching rows.",NOT RUN
+A04,feature,Automatic,1,"A,A,A,B → one group, three affected, two excess.",NOT RUN
+A05,feature,Automatic,1,Second pass changes zero. Preserve embedded meaningful spaces.,NOT RUN
+A06,feature,Automatic,2,Split a::b on colon preserves middle empty field. Block overwrite.,NOT RUN
+A07,feature,Automatic,4,"1,5 becomes 1.5 only under declared comma policy. Keep IDs.",NOT RUN
+A08,feature,Automatic,2,03/04/26 blocked without unambiguous year and order. Reject 31 Feb.,NOT RUN
+A09,feature,Automatic,2,Do not fill across Lot or overwrite zero or formula returning empty.,NOT RUN
+A10,copyData,Automatic,0,2×2 → four populated cells. Reject partial merge.,NOT RUN
+A11,selectCells,Automatic,0,"Hide rows 3 and 5. Select A2:A6. Only A2, A4 and A6 remain selected. No data or sheet changes.",NOT RUN
+A12,feature,Automatic,1,Replace text in two columns only. Formulas excluded by default.,NOT RUN
+A13,feature,Automatic,2,AB12 vs AB13 → 0.75. Ties require human review. Never autojoin.,NOT RUN
+A14,feature,Automatic,3,Same seed repeats IDs. Reject n exceeding pool.,NOT RUN
+A15,feature,Automatic,1,Ties stable. No detached values or headers.,NOT RUN
+A16,audit,Automatic,0,Detect 11 outside 1–10. Mark unevaluated custom rules unknown.,NOT RUN
+B01,combine,Automatic,2,Two reordered schemas align. Report all missing and extra columns.,NOT RUN
+B02,combineOpen,Automatic,0,One header only. Exclude output sheets from input.,NOT RUN
+B03,split,Automatic,0,a/b and a:b stay distinct. Sum of partitions equals input.,NOT RUN
+B04,compare,Automatic,0,"Reorder produces zero differences. List added, removed and changed IDs.",NOT RUN
+B05,feature,Automatic,7,"Equal at boundary. Abs(a-b) ≤ max(absTol,relTol×max(abs(a),abs(b))). Reject unit mismatch.",NOT RUN
+B06,merge,Automatic,1,Keep all primary rows. Duplicate lookup keys block. Count unused keys.,NOT RUN
+B07,stack,Automatic,3,Round trip retains blanks and order. Duplicate ID-variable pair blocks.,NOT RUN
+B08,aliases,Automatic,0,Block invalid names and collisions before renaming. Originals unchanged.,NOT RUN
+B09,history,Automatic,0,Apostrophes escaped. Every visible target resolves.,NOT RUN
+B10,pdf,Additional verification required,0,Two selections produce expected files. No overwrite or persistent page setup changes.,NOT RUN
+B11,csv,Automatic,0,"UTF-8 BOM, quoted newlines and double quotes round-trip. Flag formula prefixes.",NOT RUN
+B12,compare,Automatic,2,One changed value and one changed formula reported separately. Warn on original drift.,NOT RUN
+B13,copyData,Automatic,0,"Retain formulas, named ranges and print areas. No global style deletion on source.",NOT RUN
+B14,navigate,Automatic,0,Protected and VeryHidden tabs remain unchanged. Never delete originals.,NOT RUN
+B15,convertCsv,Automatic,0,Reject silent macro removal and unsupported conversions. Reopen and verify outputs.,NOT RUN
+B16,feature,Automatic,4,NFC equivalents align. Two targets for one ambiguous key block.,NOT RUN
+C01,audit,Automatic,0,Flag lone shifted reference. Exclude totals and spill children.,NOT RUN
+C02,audit,Automatic,0,One pasted 0 among formulas is reported. Header excluded.,NOT RUN
+C03,audit,Automatic,0,Report middle gap only. No automatic fill.,NOT RUN
+C04,audit,Automatic,0,Equal relative formulas share one class. Source formatting unchanged.,NOT RUN
+C05,audit,Automatic,0,Distinguish actual #N/A from literal text.,NOT RUN
+C06,audit,Automatic,0,Closed dependency remains closed. Report unsupported scan scope.,NOT RUN
+C07,audit,Automatic,0,"Differentiate filtered rows, hidden and VeryHidden sheets.",NOT RUN
+C08,audit,Automatic,0,A10*1.25 flags only 1.25. Ignore quoted digits.,NOT RUN
+C09,audit,Automatic,0,Retain number formats. Reject partial array edits and stale calculation.,NOT RUN
+C10,audit,Automatic,0,A1 to $A$1 leaves quoted A1 intact. Skip unsupported syntax.,NOT RUN
+C11,audit,Automatic,0,Stop cycles. Label INDIRECT or unresolved external edges unknown.,NOT RUN
+C12,audit,Automatic,0,Multiple flags on one cell remain distinct from affected-cell count.,NOT RUN
+D01,feature,Automatic,2,"1,2,3 → mean 2 and s 1. Singleton SD unavailable.",NOT RUN
+D02,feature,Automatic,1,Zeros count as values. Reconcile every row.,NOT RUN
+D03,feature,Automatic,0,"1..5 → Q1 2, Q3 4 by inclusive interpolation.",NOT RUN
+D04,feature,Automatic,0,Eight readings → four Sturges bins. Maximum counted once.,NOT RUN
+D05,feature,Automatic,0,"1,2,3,4,100 flags 100 beyond 1.5 IQR. Keep source row.",NOT RUN
+D06,feature,Automatic,0,Three ties show three marks with stable IDs.,NOT RUN
+D07,feature,Automatic,3,Never shift pairs after a missing value. Show excluded IDs.,NOT RUN
+D08,feature,Automatic,1,Increasing linear pair → 1. Constant column undefined. Print pair counts.,NOT RUN
+D09,feature,Automatic,0,Zero MAD warns. Outliers remain in main results.,NOT RUN
+D10,feature,Automatic,3,Compare statistic and p to same correction. Constant sample blocked.,NOT RUN
+D11,feature,Automatic,1,Use (i−0.5)/n. No infinite endpoints. Preserve ties.,NOT RUN
+D12,feature,Automatic,2,Nonpositive data exclude positive-support models with reason. Show parameterization.,NOT RUN
+D13,feature,Automatic,4,"Mean uses t, proportion Wilson. Zero successes has positive upper bound.",NOT RUN
+D14,feature,Automatic,1,Ties identified. No artificial time sorting or SPC limits.,NOT RUN
+D15,feature,Automatic,0,Unbalanced cells show counts and missing combinations.,NOT RUN
+E01,spc,Automatic,15,Exercise all seven chart routes and reject ambiguous type.,NOT RUN
+E02,spc,Automatic,1,"1,3,2 → MR 2,1. No range across stage break.",NOT RUN
+E03,spc,Automatic,1,Unequal sizes block and suggest Xbar-S.,NOT RUN
+E04,spc,Automatic,2,n=5 and 12 have distinct limits. Reject singleton.,NOT RUN
+E05,spc,Automatic,2,9/10 repeated → pbar 0.9. Bound displayed p at 1. np rejects varying n.,NOT RUN
+E06,spc,Automatic,1,2/1 and 6/3 → pooled u 2. Zero exposure blocked.,NOT RUN
+E07,spc,Automatic,2,Nine above center flags R2. Concurrent R1 retained. No duplicate point count.,NOT RUN
+E08,spc,Automatic,3,Extreme monitoring value leaves baseline limits unchanged. Enforce minimums.,NOT RUN
+E09,update,Automatic,1,Second update with same IDs adds zero. Changed prior rows require review.,NOT RUN
+E10,spc,Automatic,2,"A,B,A invalid. No rule window crosses boundaries.",NOT RUN
+E11,feature,Automatic,2,lambda 1 reproduces individual readings. Reject lambda 0.,NOT RUN
+E12,feature,Automatic,1,At target both sums stay zero. Persistent upward shift triggers positive side.,NOT RUN
+E13,capability,Automatic,2,"8..12 with 4,16 → Ppk 1.264911064. Zero spread unavailable.",NOT RUN
+E14,feature,Automatic,4,All three benchmark columns equal separate runs. Missing spec isolated.,NOT RUN
+E15,capability,Additional verification required,5,Withheld verdict is visible on screen and PDF.,NOT RUN
+E16,capability,Automatic,1,Upper-only DCR reports Cpu and Ppu. Leave Cp and Pp empty.,NOT RUN
+E17,feature,Automatic,3,Reject unsupported support and poor fit. Never label result normal Cpk.,NOT RUN
+E18,capability,Automatic,1,1 in 100 → observed 10000 ppm. Suppress invalid model.,NOT RUN
+E19,capability,Automatic,4,Grouped results match isolated runs. Never pool units.,NOT RUN
+E20,feature,Automatic,4,Separate invalid studies and different index types. Preserve ties.,NOT RUN
+E21,capability,Automatic,5,"n 24 withheld, n 25 eligible when other assumptions hold.",NOT RUN
+E22,capability,Automatic,5,One failed prerequisite withholds verdict and identifies reason.,NOT RUN
+E23,capability,Automatic,1,Reconstruct displayed index from exported full precision inputs.,NOT RUN
+F01,design,Automatic,0,10×3×3 → 90 unique slots.,NOT RUN
+F02,feature,Automatic,2,Same seed repeats sequence. Every required slot remains once.,NOT RUN
+F03,gage,Automatic,1,"Compare interaction, EV, AV, PV, GRR and ndc independently. Missing slot blocks.",NOT RUN
+F04,feature,Automatic,3,"Compare EV and AV against range-method oracle, separate from ANOVA.",NOT RUN
+F05,feature,Automatic,1,Benchmark B perfectly repeatable but only 49/50 parts consistently correct.,NOT RUN
+F06,feature,Automatic,3,Benchmark 3/225 false accepts and 1/225 false rejects. No reference suppresses both.,NOT RUN
+F07,feature,Automatic,1,Perfect nonconstant agreement → 1. Expected agreement 1 undefined.,NOT RUN
+F08,feature,Automatic,0,"Reference 10, readings 10,11,12 → bias +1.",NOT RUN
+F09,feature,Automatic,1,Constant reference blocks slope. Bias increasing with reference has positive slope.,NOT RUN
+F10,spc,Automatic,0,Sustained shift flagged. No automatic recalibration.,NOT RUN
+F11,feature,Automatic,2,Zero bias gives equal indices. Reject zero SD.,NOT RUN
+F12,feature,Automatic,3,Require balanced unique nested IDs. Reject shared crossed layout.,NOT RUN
+F13,feature,Automatic,2,Shuffled IDs give identical pairs. Reject duplicates.,NOT RUN
+F14,feature,Automatic,1,Constant +2 bias produces collapsed limits with warning.,NOT RUN
+F15,feature,Automatic,1,Y=X+2 gives slope 1 and intercept 2. Reject ratio ≤0.,NOT RUN
+F16,gage,Automatic,0,High EV suggests repeatability checks. No asserted root cause.,NOT RUN
+G01,testWizard,Automatic,0,Paired and independent inputs take different paths. Explain assumptions.,NOT RUN
+G02,feature,Automatic,0,"1,2,3 vs 2 → t 0, two-sided p 1.",NOT RUN
+G03,feature,Automatic,2,Swap groups reverses effect and leaves two-sided p unchanged.,NOT RUN
+G04,feature,Automatic,1,"Constant differences warn, avoid infinite t result.",NOT RUN
+G05,feature,Automatic,0,0/5 vs 0.5 → two-sided 0.0625.,NOT RUN
+G06,feature,Automatic,2,Equal rates with adequate counts → p 1. Sparse counts prompt Fisher.,NOT RUN
+G07,feature,Automatic,1,Independent 2×2 → statistic 0. Zero margins block.,NOT RUN
+G08,feature,Automatic,0,"[[1,9],[11,3]] two-sided p about 0.002759456.",NOT RUN
+G09,feature,Automatic,1,Equal sample variances → F 1. Reject zero denominator.,NOT RUN
+G10,feature,Automatic,1,Between plus within SS equals total. Report group counts.,NOT RUN
+G11,feature,Automatic,1,Balanced 2×3×4 → residual df 18. Reject missing cells.,NOT RUN
+G12,feature,Automatic,6,"Declare ties, zeros and exact or asymptotic method. Reject all-zero paired differences.",NOT RUN
+G13,feature,Automatic,1,Y=2X+1 → slope 2 and intercept 1. Flag degenerate residuals.,NOT RUN
+G14,feature,Automatic,1,Duplicate predictors block unstable estimates.,NOT RUN
+G15,feature,Automatic,0,Minimum integer n meets target and n−1 falls short unless at minimum.,NOT RUN
+G16,feature,Automatic,2,Three factors twice → 16 runs. No residual tests on saturated unreplicated design.,NOT RUN
+H01,pareto,Automatic,1,"3,1 → 75%,100%. Zero total warns.",NOT RUN
+H02,feature,Automatic,2,Children sum to selected parent including missing bucket.,NOT RUN
+H03,feature,Automatic,1,5×2 outranks 8×1. Missing weights block.,NOT RUN
+H04,fish,Additional verification required,0,Long labels readable. Redraw replaces generated shapes only.,NOT RUN
+H05,feature,Automatic,1,"Report denominator per stratum. Aggregate counts, never average percentages.",NOT RUN
+H06,feature,Automatic,1,Show effect and CI with denominator. Do not infer causation from p alone.,NOT RUN
+H07,feature,Automatic,0,"Zero exposure appears unavailable, never green zero.",NOT RUN
+H08,feature,Automatic,2,Missing week remains a gap. Unequal volumes use summed exposure.,NOT RUN
+H09,dashboard,Automatic,0,Dashboard mean follows +50/100 edit by +0.5 on controlled fixture. Verify charts.,NOT RUN
+H10,feature,Automatic,7,Unknown plan or unresolved arrow blocks. Check Ac and Re boundaries.,NOT RUN
+H11,feature,Automatic,2,Boundary event counted once. Out-of-map locations listed.,NOT RUN
+H12,feature,Automatic,1,Unverified units listed separately. No population escape claim from partial checks.,NOT RUN
+I01,save,Automatic,0,Reload reproduces settings without storing raw readings.,NOT RUN
+I02,preset,Automatic,0,Header reorder succeeds. Missing required field blocks.,NOT RUN
+I03,workflow,Automatic,0,Schema mismatch halts dependent steps. Reject arbitrary expressions.,NOT RUN
+I04,workflow,Automatic,0,One bad file logged independently. Batch totals reconcile.,NOT RUN
+I05,finder,Automatic,0,Pins survive restart and language change.,NOT RUN
+I06,finder,Automatic,0,Repeated action moves to top. Failed actions omitted.,NOT RUN
+I07,finder,Automatic,0,"Cpk, GRR and localized terms route to correct action.",NOT RUN
+I08,shortcut,Automatic,0,Reject duplicate bindings. Excel native shortcuts unaffected.,NOT RUN
+I09,preview,Automatic,0,"Cancel leaves zero new sheets, files or changes.",NOT RUN
+I10,preview,Automatic,0,A remains unchanged. A pre-existing unrelated A_01 remains untouched.,NOT RUN
+I11,undoOutput,Automatic,0,Subsequent manual edits block destructive undo. Source never used as restore target.,NOT RUN
+I12,dashboard,Automatic,0,Changing one eligible reading refreshes the correct metric. Warn if add-in needed.,NOT RUN
+I13,standalone,Additional verification required,0,"Reopen without EngTools or source. No UDF, external link or macro.",NOT RUN
+I14,pdf,Additional verification required,0,No clipped titles or hidden warnings. Page count verified.,NOT RUN
+I15,transfer,Automatic,0,Invalid version or unknown key leaves previous settings intact.,NOT RUN
+I16,help,Automatic,0,"Record failing stage, version and code without raw measurements or paths.",NOT RUN
+I17,finder,Additional verification required,0,Every ID resolves to Help and a runnable example with no web access.,NOT RUN
+I18,finder,Automatic,0,All keys resolve. Preserve data and decimal policy.,NOT RUN
+I19,refresh,Automatic,0,Second refresh idempotent. Changed schema prompts remap.,NOT RUN
+I20,history,Automatic,0,Missing output marked unavailable. Allow clearing local history.,NOT RUN

@@ -1,74 +1,84 @@
-# Session recovery — EngTools v1.0
+# EngTools v1.0 • Windows acceptance candidate
 
-## Capability incident follow-up
-- Baseline 5fae4c6. Owner XLAM and successful build log matched. Prior 30-point smoke passed. Owner reports an Excel restart in interactive Capability. Cause remains open.
-- M3. Reproduced per-stage chart budget overrun. Added independent fit budget, single XY group, table-only Ctrl path and seeded bridge tests. See CAPABILITY-AUDIT-VI.md.
-- M0/M1/M6. JSRT context lifetime and release, per-click tracing, expanded Windows smoke and synthetic tests/Capability-125.xlsx. Portable checks passed. New Windows build, Ribbon interaction and crash resolution PENDING.
+**RC2 · HOLD** — [Current change report](../CHANGE_REPORT.md) and [Windows verification](../docs/rc2/Windows.md) supersede historical status and earlier counts below. Source baseline 098e68ca6ce0. All new Excel checks are pending.
 
-## Previous checkpoints
-Source implementation spans M0–M6. Windows Fix 2 built successfully. The owner screenshot confirms seven menu icons. Current Settings build needs desktop verification. See docs/AUDIT-VI.md. Earlier handoff notes below are historical.
+## Historical notes for the previous candidate based on a426d5609082
 
-| Stage | Source | Portable evidence | Excel owner evidence |
-|---|---|---|---|
-| M0 | tools/build.py, check_xlam.py, CMD and source packaging | Synthetic OPC positive and 10 rejection cases, vendor hashes and callback checks | Fix 2 build and smoke passed. Icons pending |
-| M1 | Runtime, Commands, Storage, InputData, Reports, RunForm, core.js | Seeded row counts, Unicode collisions, inspection, locale and histogram checks | Fix 2 n=5 smoke passed. Full UI and timing pending |
-| M2 | files.js, intake.js, VBA exports | Read-only ZIP, CSV, stack, joins, fill, split and combine cases | PENDING actual files, locks, collisions and PDF |
-| M3 | math.js and spc.js | Independent estimates, confidence intervals, constants, seven chart types, Nelson rules, staged and repeated updates | PENDING numerical run and chart review |
-| M4 | quality.js and T17–T20 | Two statsmodels ANOVAs, Pareto grouping, cause and design checks | PENDING native diagrams, colors and controls |
-| M5 | Engineering calculations, docs/templates-spec.md, tools/templates.py, T01–T16 | BOM, OEE, tolerance, conversion and workbook structure | PENDING formula recalc, print and reopening in Excel |
-| M6 | app.js, workflows, dashboard, settings, package.py | Schema migration, invalid steps and weekly two-file logic | PENDING owner workflow, cancellation and lifecycle |
+See [QA-A4](QA-A4.md) for retest and recovery commands. The B13 patch, I11 refusal checks, local result verification and assisted checklist are implemented. Targeted runner, wave and simulated checkpoint replay checks passed. Replay used the 309-entry evidence archive and reconstructed state because the original checkpoint was absent. See validation/portable.txt for portable results. Windows Excel, real Drive sync and positive I11 confirmation remain pending. Resume on Windows with build, qa, full and validation/Assisted-A4.csv. Skills used for this patch include Google Drive and systematic-debugging.
 
-Evidence is in tests/evidence.txt, tests/reference and docs/MATRIX.csv. The source build is not a validated binary. Raw COM, Desktop UI, Excel numerical evidence, locale restoration, portability without the add-in, timing and installation remain PENDING. See docs/EXCEL.md and tests/Excel-validation.xlsx. Follow up on Windows failures in the relevant source module and add regression cases before packaging the tested XLAM.
+## Historical notes
 
-The initial Pareto oracle included ten categories plus Other. D-PS-03 caps the total at ten bars, so the corrected independent fixture uses the first nine and the sum 3+2+1 for Other. The production calculation was unchanged. No tolerance was loosened. The NIST index fixture assumes within sigma 2. For the seeded tests use tests/engine.js and the independently generated tests/reference/answers.json. The simulation uses seeds 1–200, a 0.3 absolute margin for mean and sigma in at least 185 studies and detection at observation 109 in every planted run. The simulation exercises the production JavaScript only.
+## Current candidate after 7c4b36e7003b
 
-## GitHub build handoff
+Read [QA-90](QA-90.md) for exact resume instructions. Run python tests/portable.py --regenerate, then python tests/feature_zip.py with an output ZIP path. The source changes cover the three failed tools, the five-mode runner, 19 footer labels and the native scrollable Help form. See docs/validation/portable.txt and docs/validation/Acceptance90.csv. Windows validation is pending. Keep 40 functional and two repeat cases blocked until the missing evidence is available. Review docs/HELP-REVIEW.md with the content owner. On Windows build, run qa, then full. The sections below are historical.
 
-The public branch uses workspaces/engtools as an isolated project. The Actions job verifies the portable suite and builds the source ZIP. Excel COM, XLAM creation and desktop acceptance stay pending until the owner runs Build-EngTools.cmd on the authorized Windows PC. Keep test logs and real data outside this public repository.
+## Prior QA delta
 
-## Windows build kit for PCs without Python
+Based on 106ff5742f75. See [QA-DELTA.md](QA-DELTA.md) for the ticket ledger. T01–T08 have source changes. T10 is integrated in native RibbonX. T09 remains partial. 99/146 functional contracts have automated checks. The original Windows statuses remain separate. No release approval or Windows PASS carries forward.
 
-Build-EngTools.cmd now prefers the private x64 runtime of the separate offline kit. tools/offline.py verifies pinned Python and pywin32 downloads and includes the license files. GitHub Windows checks only the extracted runtime, its local module paths and builder assets without a system Python on PATH. The owner's Excel build, compilation and add-in acceptance remain PENDING.
+Portable verification includes 33 independent probes, 126 boundary checks including supplied probes, 70 fixture replays, 111 regression cases and Ribbon packaging. Reproduce with python tests/portable.py --regenerate and python tests/feature_zip.py. To resume implementation inspect docs/validation/DeltaRetest.csv and tests/qa/BlockedContracts.csv. Extend the corresponding fixtures, assertions and product path, then run python tools/runner_coverage.py. Review Excel evidence before promoting any partial contract.
 
-Windows runner 49989256657 successfully tested the extracted CMD without Python on PATH. The separate Linux regeneration check found platform-dependent last digits in numerical reference JSON. Reproduced by changing CPU and BLAS paths, e.g. 0.8480396861176275 vs 0.848039686117628. Reference JSON is now serialized to 12 significant digits after full-precision calculation. Sampling, tolerances, engine and workbook hashes remain unchanged.
+On Windows use a new extraction, Build-EngTools.cmd, Run-EngTools-Tests.cmd failed --qa-delta, and finally Run-EngTools-Tests.cmd full. Keep the same XLAM digest for the full pass. Native UI, visual scaling and performance remain pending. Older sections below describe previous work.
 
-## Windows x64 fix 1 — VBA string bridge
+| Wave | Implemented in source | Remaining evidence or work |
+|---|---|---|
+| W0 | b4d1633 linked control automatic axes bypass the unused MIN/MAX pass. Dashboard fixture 121, numeric guards, series and delta tests | Excel error 13 and prior interactive Capability restart both require Windows confirmation |
+| W1 | Numbered family metadata, hidden high-water name, copy-local references, chart offsets, guarded cleanup, Find, Help, translations | Broader copy fidelity and verified Undo dependency coverage |
+| W2 | Preparation and file routes including text cleanup, key checks, sampling, explicit CSV conversion | Partial variants, batch rollback, additional layouts |
+| W3 | Selection audit, C10 restricted local formula conversion, C11 precedent edges and cycle guard, heatmap and findings | Full formula tokenization, dependency graph and workbook audit |
+| W4 | Exploratory statistics and chart tables, linked reports, snapshot export, refresh | Editable standalone charts, full grouping and refresh identity |
+| W5 | Existing control engine, clipped attribute display, EWMA/CUSUM, capability methods, CTQ and Dashboard tests | Full ranking eligibility, additional models, Excel phase-update checks |
+| W6 | Crossed, range and nested methods, binary agreement, Type 1 and method comparison | Fleiss, paired joins across separate tables, diagnosis depth |
+| W7 | Two-sided tests, ANOVA, QR, power and randomized factorial runs | More test options, effect plots and DOE response analysis |
+| W8 | Pareto, Fishbone, rates, screening and manual / exact AQL lookup | Spatial charts, missing periods, richer table-backed plan UI |
+| W9 | Saved commands, local pins and recent tools, launcher keys, settings transfer, history | Complete localization, custom mappings and batch behavior |
+| W10 | Single staged offline kit, editable source, evidence, coverage and owner checklist | Windows gates, clean standalone reopen and acceptance of all partial rows |
 
-An owner build reached the XLAM smoke stage and stopped in Runtime.Query at String$(size, vbNullChar). VBA x64 rejects the implicit LongPtr to Long conversion there. Retain the native size_t output, reject invalid sizes before CLng, and copy exactly LenB of the allocated UTF-16 string. The portable check covers the source pattern only. Rebuild in a fresh directory, confirm EngineSmoke and InspectionSmoke under both decimal separators, and verify the final dist/EngTools.xlam. Excel retest PENDING.
+## Ribbon and Help update
 
-## Windows x64 fix 2 — diagnose sample report interruptions
+Windows build 27778-15927 for 116adb3 reached BUILD PASSED in 31 seconds. Owner feedback on Cpk and Xbar-R was positive. This does not verify all tools or the current UI. The new source exposes all nine categories directly, with 50 buttons and five menus. The Help Center uses paired English and localized labels with a fixed ASCII window caption. The 146 instructions in src/i18n/steps.csv feed the embedded catalog and offline guides. Applied frontend-design for hierarchy and layout, vn-rewrite and humanizer for Vietnamese instructions and bilingual terminology.
 
-Owner evidence for Fix 1 confirms engine smoke passed for the point separator. The process was interrupted (^C) after announcing sample creation, with no exception identifying the blocked step. No report or final add-in result can be inferred. Fix 2 shows the owned Excel smoke window, prints step codes as the inspection runs and reminds users to check for modal prompts. It retains all original acceptance checks. Excel report validation and the comma separator remain pending.
+Portable coverage includes menu and shortcut routing, form geometry, Help content and icon packaging. Windows validation pending. Build in a fresh folder, preserve the last working XLAM, then test the checklist in GUIDE.md at normal and enlarged scaling. Inspect the Settings and RunForm stage if the finder smoke fails. User testing of other methods remains ongoing.
 
-## Owner build evidence for Fix 2
+## P0 evidence
 
-Excel 16.0 build 20625, owner build log, reports BUILD PASSED. The n=5 inspection, chart, formula-safe text and reopen checks passed for dot and comma. SHA-256 of the uploaded XLAM matched the final log entry. The genuine package passed positive and ten negative checks. Ribbon XML, embedded engine, 20 template payloads and 626 English strings match source. The screenshot shows the Ribbon. Another screenshot shows a Protected View rejection. Installation after restart, full feature acceptance and Excel timing remain pending. No owner binary or raw log published.
+Windows log 26690-8420 for 4fb5420 confirms compile, Open and IsAddin within one second of starting Open, engine, forms, SPC and wide Capability on dot decimal. The prior hang did not recur. AnalysisSmoke stopped at capability sample with EngTools +701 Invalid settings, Erl 0. The exact failing guard is unknown. When CodeName is empty the old family scan matches the untagged original and rejects its missing Run. The new key falls back to an encoded tab title and reuses its registered counter. A rename before a CodeName is available can start a new family. Existing copies retain their IDs. Portable checks and 111 replay cases passed. New Excel checks are pending.
 
-## Ribbon icon edition
-Added 7 menu images and 52 command images. Verified 14 negative package cases on both a synthetic archive and the refreshed owner package. All xl/ bytes match Fix 2. HTML preview checked in 28 menu, theme and width combinations. No desktop confirmation yet for this edition. See PLAN-REVIEW.md for open dashboard, category, intake and interaction findings.
 
-## Analysis form fix
-Owner screenshot confirms the seven large icons and a pre-chart Missing preset fields failure. VBA-JSON decodes escaped LF as CRLF, so the former CRLF JSON content produced CR CR LF. Emit LF, tolerate incoming newline variants, infer Sequence and Pareto Count and merge short live edits for SPC, Capability, Dashboard and Pareto. Saved v2 schemas remain strict. tests/engine.js checks form round trips and chart definitions with 30 readings including an excursion at sample 30. Portable checks passed. Desktop form behavior and actual chart rendering remain PENDING.
+Windows build 21524-11033 (cf3502b) passed VBE compile. The next instance returned from Workbooks.Open and rejected the IsAddin read. The interval from the opening message to the rejection was 21m24s, with no split timings. RPC loss occurred during cleanup. EngineSmoke was never reached. The log does not identify a VBA stack.
 
-## Settings and tool audit
-- M0 and M6. SettingsForm, 15 inputs, reserved settings path and read-back verification. Windows builder now runs FormSmoke and AnalysisSmoke inside its owned Excel session. Pending owner evidence.
-- M1 and M2. Explicit editor initialization, guarded form parsing, CSV newline transport and visible worksheet resolution. Portable regressions passed.
-- M3 and M4. Separate rule hits from flagged points. Validate fishbone categories. Regression checks passed.
-- M5. Reran engineering cases and template structure tests. No changes to Excel formulas.
-- See docs/COMMAND-AUDIT.csv and tests/evidence.txt for boundaries. New source requires rebuilding with the bundled runtime. No earlier binary contains the new SettingsForm.
+The first Ribbon label called Tr, UiLanguage, Preference and Home. VBA eagerly evaluated the translated Require message before any label existed. The missing-key path called Audit then Home again. The previous 3943efc English-only loop did not access preferences. The fix uses lookup-only CachedLabel for diagnostics and publishes translations only after loading. The cold label check runs in EngineSmoke. Separate timers report stuck calls without touching Excel, killing processes or replaying Open. These are warnings, not hard timeouts. Root cause confirmation requires Windows.
 
-## Chart-first UI revision
-- M1 and M6. PickerForm exposes at most seven primary controls. Additional pages retain the complete option dictionary, including values inherited from settings and saved presets. Native configuration transport stays internal.
-- M3 and M4. Charts appear on a dedicated first sheet. Control limits and flagged readings have distinct line styles and markers. Pareto shows weighted counts and cumulative labels. Capability leads with the distribution and a short index summary.
-- Portable checks in tests/audit.cjs and tests/portable.py cover mappings and chart page specifications. The owned Windows smoke additionally creates the SPC picker, reads the order selection and checks chart counts. Windows Excel execution and appearance remain PENDING for this revision.
-- Interaction and labeling references reviewed at https://www.qimacros.com/control-chart/control-chart-template-wizard/ and https://www.qimacros.com/control-chart/ and https://www.qimacros.com/pareto-chart-excel/ and https://www.qimacros.com/histogram-excel/ . Original code and graphics, no upstream add-in or assets distributed.
 
-## Direct analysis, live SPC and synthetic demonstrations
-- M3. The owner screenshots confirm rendering of the previous control and probability plots. The new SPC popup adds a linked, editable I-MR or Xbar-R worksheet after the source. Copied measurements, fixed layout, R1/R2 and configurable limits. Advanced SPC preserves the eight-rule engine. Added Windows smoke checks for D3, N5, linked charts and unchanged source.
-- M3 and M4. Direct mapping when sufficient, limits-only prompt for missing specs, separate capability and diagnostic views. No assumed mm or limits. Added a 50/150 case to the Windows smoke.
-- M4 to M6. Analysis → Sample Data generates six seeded studies. Tests exercise replay, variation and downstream methods. The example workbook is synthetic and built independently from production formula templates. All new Excel validation remains PENDING. See QUICK-VI.md.
+Build 19836-24667 on d1f78ee stopped at VBE compile before smoke tests. SheetAudit was active. No selected line or compiler message was recorded. The new static guard rejected the old archive at SheetAudit.bas line 153. ReferencePreview(1)(3) can invoke a function expecting a Range with a number. The preview now reads a checked collection through local variables. This is a probable cause pending Windows confirmation. Simulated COM tests exercise selection retrieval and preserve failed compile outcomes. The portable suite, 111 regression cases and review.cjs passed after the change.
 
-## M3 histogram revision
-- Owner image demonstrates the previous 30-point chart and Cpk 10.828. The previous restart is not established as resolved across machines.
-- Revised the Fit series to use filled primary columns with secondary XY coordinates aligned by full bin widths. Added an overview scale for distant limits and numeric KPI cells. Kept the table-only option.
-- Added regression checks for counts, bin centers, numeric KPI and both specification ranges. Windows smoke now checks column type, A3 and overview. Desktop results PENDING. See HISTOGRAM-VI.md.
+The path-redacted owner log for 3943efc reached grid-ready twice, then the second style-control before error 13. The first moving range is undefined by design. ETGrid emits CVErr(xlErrNA), so the unused MIN/MAX assignment into Double can raise type mismatch. Source changes skip that assignment for linked automatic axes. This diagnosis fits the trace. The old log lacks a precise Erl. Keep the historical component checks and the separate copy workflow checks. Do not remove assertions.
+
+Portable seed 121 returned 100 valid readings, Dashboard index 1, 12 columns, mean 100.35683 and D2 delta 0.5 after B2 +50. The two-group negative control gives 1. Capability tests cover 60 seeded Cpk/Ppk pairs, normal curve alignment, one-sided specs, constant input and staged budgets. No Windows crash dump was supplied. Previous context lifetime and budget corrections need cold and warm interactive verification.
+
+## Validation ledger
+
+- Implemented means editable source exists. Partial means the full planned method, UI or copy behavior still has gaps. See validation/Coverage.csv.
+- Portable passed. tests/portable.py --regenerate, 47 fixture hashes, 200 seeded simulations, 70 new calculation routes, four supplied benchmark families, 146 searchable entries, synthetic OPC and icon negatives, COM simulations. 111/111 separate regression cases including 29 linked cases. Case sets overlap. Evidence lives in validation/portable.txt and validation/cases.json.
+- Windows Excel validation pending. Current build, VBE compile, add-in load, smoke, UI, both decimal marks, live edits, crash recovery and performance.
+- Windows Excel validation passed. No current revision evidence.
+- Blocked in this environment. Excel desktop and Office COM are unavailable. No licensed AQL tables or proprietary reference applications were used.
+
+## Resume
+
+In the project root run `git status -sb`, `git log -5 --oneline`, `node tests/dashboard.cjs`, `python tests/portable.py --regenerate`. Check the newest Windows log against BUILD.json. Extract the new kit into an empty folder and run Build-EngTools.cmd. Check EngTools source, VBE compile completed, Completed Workbooks.Open, Completed candidate IsAddin, both decimal marks and BUILD PASSED in order. Watch for sample-empty-code and family-title-key, then capability-tables and capability-six-series. Check the 125-row Cpk and Ppk assertions and the working-family sequence. On failure retain the log and exact dialog text. After compile verify H09 linked Dashboard, E13 interactive Capability and C10 preview with both Cancel and OK. Follow ACCEPTANCE.md exactly. If no Windows evidence yet, work on I10 range and function support, I11 full fingerprint coverage and C11 jump navigation. Use validation/Manual-Excel.xlsx and keep completed owner sheets separate from the generated blank checklist. Run `python tests/feature_zip.py /tmp/new-cases.zip` using a new path, inspect every result and refresh evidence. Run `python tools/offline.py` and verify SHA256SUMS.txt before updating the single authorized Drive file. Do not publish.
+
+## Applied skills
+
+| Skill and source | Application |
+|---|---|
+| google-drive:google-drive • c6/google-drive | Locate plan by file ID, check folder and hash |
+| cloud-environment:cloud-environment-runtime • c9/cloud-environment-runtime | Workspace and execution boundaries |
+| systematic-debugging • c11/6b0e801d51f08191a1c76318ee1aa4dc/systematic-debugging | Reproduce inputs and isolate the first missing MR before changing code |
+| quality-workbench • c11/6b0d444c221881919717cfe9e502cd0e/quality-workbench | Separate denominators, fit conditions and independent references |
+| frontend-design • c11/6b0ee11d2aec8191b4e3c39863e0eeb4/frontend-design | Launcher layout, native Ribbon grouping, original icon review |
+| excel-vba-addin • d746e69 .agents/skills/excel-vba-addin/SKILL.md | Trace callbacks through VBA, arrays and sheet output. Keep Windows evidence separate |
+| ponytail • d746e69 .agents/skills/ponytail/SKILL.md | Reuse the existing bridge, chart renderer and packaging pipeline |
+| verification-before-completion • d746e69 .agents/skills/verification-before-completion/SKILL.md | Re-run tests and verify distribution artifacts |
+
+No separate dedicated code-review skill was discovered. Review included callback, payload, dependency, formula, negative input and scope checks. The skill-review package concerns skill content.

@@ -1,0 +1,19 @@
+{
+  "source": "098e68ca6ce0c10ccafedcdea3b78e415498b6ddf0b41d6d7a32963134270f6e",
+  "xlam_sha256_verified": "f73bfb131e00bc94cd2a5f6923efc67294787e79b3e6672d1997f337210b87cc",
+  "full_archive_crc": "PASS",
+  "qa_archive_crc": "PASS",
+  "tool_mapping_count": 146,
+  "type_counts": {
+    "direct": 16,
+    "data": 27,
+    "audit": 18,
+    "file": 6,
+    "analysis": 79
+  },
+  "unresolved_case_count": 15,
+  "manual_input_ids": 24,
+  "localized_string_keys": 28,
+  "placeholder_parity": "PASS",
+  "runtime_status": "NOT RUN; specification only"
+}

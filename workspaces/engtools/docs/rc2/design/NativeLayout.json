@@ -1,0 +1,1973 @@
+{
+  "schema": "EngTools.NativeHelpDesign/1",
+  "status": "Authored point layout; static rectangle check only, not native Excel rendering",
+  "layout": {
+    "units": "points (measured InsideWidth/InsideHeight)",
+    "outer_max_pt": [
+      996,
+      500
+    ],
+    "margin_pt": 10,
+    "gap_pt": 8,
+    "pane_heading_y_pt": 61,
+    "pane_y_pt": 80,
+    "footer_height_pt": 26,
+    "pane_padding_pt": 8,
+    "list_padding_pt": 6,
+    "row_height_pt": 32,
+    "row_pool_size": 10,
+    "compact_if_available_width_below_pt": 850,
+    "min_design_client_pt": [
+      560,
+      310
+    ],
+    "formula": "avail=W-20; compact=avail<850; total=avail-8*(1 if compact else 2); left=clamp(round(total*0.30),170,225) if compact else clamp(round(total*0.22),185,230); mid=total-left if compact else round(total*0.40); right=total-left-mid; footerTop=H-36; paneHeight=footerTop-8-80; visibleRows=min(10,floor((paneHeight-12)/32)). Measured client geometry and font metrics override design samples; do not exceed work area. In compact mode switch visibility of Details/DemoPane AND their headings."
+  },
+  "colors": {
+    "form": "#F6F9FB",
+    "pane": "#FFFFFF",
+    "edge": "#9EADB6",
+    "rowAlt": "#F2F6F8",
+    "text": "#16324A",
+    "translation": "#355C62",
+    "section": "#006A63",
+    "selected": "#123E58",
+    "selectedText": "#FFFFFF",
+    "selectedTranslation": "#BAF1E8",
+    "tableHead": "#DEEAF0",
+    "primary": "#006A63",
+    "primaryText": "#FFFFFF"
+  },
+  "font_roles": {
+    "dialog_title": {
+      "name": "Segoe UI",
+      "pt": 13,
+      "bold": true
+    },
+    "tool_title": {
+      "pt": 15,
+      "bold": true
+    },
+    "pane_heading": {
+      "pt": 11,
+      "bold": true
+    },
+    "section_heading": {
+      "pt": 11,
+      "bold": true
+    },
+    "body_en": {
+      "pt": 10,
+      "bold": false
+    },
+    "body_local": {
+      "pt": 10,
+      "bold": false
+    },
+    "list_en": {
+      "pt": 10,
+      "bold": "selected_only"
+    },
+    "list_local": {
+      "pt": 10,
+      "bold": false
+    },
+    "table_header": {
+      "pt": 10,
+      "bold": true
+    },
+    "table_body": {
+      "pt": 10,
+      "bold": false
+    },
+    "action": {
+      "pt": 10,
+      "bold": "primary_only"
+    }
+  },
+  "localized_labels": {
+    "ToolsHeading": {
+      "en": "Tools",
+      "vi": "Công cụ",
+      "zh-Hans": "工具"
+    },
+    "InstructionsHeading": {
+      "en": "Instructions",
+      "vi": "Hướng dẫn",
+      "zh-Hans": "使用说明"
+    },
+    "ExampleHeading": {
+      "en": "Example",
+      "vi": "Ví dụ",
+      "zh-Hans": "示例"
+    },
+    "SwitchToInstructions": {
+      "en": "Instructions",
+      "vi": "Hướng dẫn",
+      "zh-Hans": "使用说明"
+    },
+    "SwitchToExample": {
+      "en": "Example",
+      "vi": "Ví dụ",
+      "zh-Hans": "示例"
+    }
+  },
+  "control_contract": {
+    "keep_existing_control_names": true,
+    "new_root_labels": [
+      "ToolsHeading",
+      "InstructionsHeading",
+      "ExampleHeading",
+      "ListEdgeTop",
+      "ListEdgeBottom",
+      "ListEdgeLeft",
+      "ListEdgeRight"
+    ],
+    "frame_effect": "fmSpecialEffectEtched (3), verify after setup; no conflicting BorderStyle assignment",
+    "decorative_edge": "1pt opaque Label with empty caption outside hit areas, no interactive behavior",
+    "list_viewport": "0-based; separate from 1-based selection",
+    "notes": [
+      "Use existing flat designer schema; samples contain visible state metadata for runtime, not direct replacement ToolFinder.json.",
+      "Use existing localized resource system and real font metrics; preserve text and routes.",
+      "No new native runtime/WinAPI code is bundled."
+    ]
+  },
+  "samples": [
+    {
+      "client_width_pt": 960,
+      "client_height_pt": 470,
+      "compact": false,
+      "visible_rows": 10,
+      "controls": [
+        {
+          "type": "Label",
+          "name": "Heading",
+          "rect_pt": [
+            10,
+            6,
+            867,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "ComboBox",
+          "name": "LanguageBox",
+          "rect_pt": [
+            885,
+            6,
+            65,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "SwitchPane",
+          "rect_pt": [
+            727,
+            6,
+            150,
+            22
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "SearchTitle",
+          "rect_pt": [
+            10,
+            36,
+            110,
+            20
+          ],
+          "visible": true
+        },
+        {
+          "type": "TextBox",
+          "name": "SearchBox",
+          "rect_pt": [
+            128,
+            33,
+            336,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "ComboBox",
+          "name": "ScopeBox",
+          "rect_pt": [
+            472,
+            33,
+            395,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "CountText",
+          "rect_pt": [
+            875,
+            36,
+            75,
+            20
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ToolsHeading",
+          "rect_pt": [
+            10,
+            61,
+            203,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "InstructionsHeading",
+          "rect_pt": [
+            221,
+            61,
+            370,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ExampleHeading",
+          "rect_pt": [
+            599,
+            61,
+            351,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeTop",
+          "rect_pt": [
+            10,
+            80,
+            203,
+            1
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeBottom",
+          "rect_pt": [
+            10,
+            425,
+            203,
+            1
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeLeft",
+          "rect_pt": [
+            10,
+            81,
+            1,
+            344
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeRight",
+          "rect_pt": [
+            212,
+            81,
+            1,
+            344
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English0",
+          "rect_pt": [
+            16,
+            86,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName0",
+          "rect_pt": [
+            16,
+            102,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English1",
+          "rect_pt": [
+            16,
+            118,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName1",
+          "rect_pt": [
+            16,
+            134,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English2",
+          "rect_pt": [
+            16,
+            150,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName2",
+          "rect_pt": [
+            16,
+            166,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English3",
+          "rect_pt": [
+            16,
+            182,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName3",
+          "rect_pt": [
+            16,
+            198,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English4",
+          "rect_pt": [
+            16,
+            214,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName4",
+          "rect_pt": [
+            16,
+            230,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English5",
+          "rect_pt": [
+            16,
+            246,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName5",
+          "rect_pt": [
+            16,
+            262,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English6",
+          "rect_pt": [
+            16,
+            278,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName6",
+          "rect_pt": [
+            16,
+            294,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English7",
+          "rect_pt": [
+            16,
+            310,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName7",
+          "rect_pt": [
+            16,
+            326,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English8",
+          "rect_pt": [
+            16,
+            342,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName8",
+          "rect_pt": [
+            16,
+            358,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English9",
+          "rect_pt": [
+            16,
+            374,
+            173,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName9",
+          "rect_pt": [
+            16,
+            390,
+            173,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "ScrollBar",
+          "name": "ResultsBar",
+          "rect_pt": [
+            192,
+            86,
+            15,
+            334
+          ],
+          "visible": true
+        },
+        {
+          "type": "Frame",
+          "name": "Details",
+          "rect_pt": [
+            221,
+            80,
+            370,
+            346
+          ],
+          "visible": true
+        },
+        {
+          "type": "Frame",
+          "name": "DemoPane",
+          "rect_pt": [
+            599,
+            80,
+            351,
+            346
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "PinButton",
+          "rect_pt": [
+            10,
+            434,
+            90,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "ExampleButton",
+          "rect_pt": [
+            108,
+            434,
+            190,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "Dismiss",
+          "rect_pt": [
+            717,
+            434,
+            105,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "Confirm",
+          "rect_pt": [
+            830,
+            434,
+            120,
+            26
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "client_width_pt": 830,
+      "client_height_pt": 420,
+      "compact": true,
+      "visible_rows": 8,
+      "controls": [
+        {
+          "type": "Label",
+          "name": "Heading",
+          "rect_pt": [
+            10,
+            6,
+            579,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "ComboBox",
+          "name": "LanguageBox",
+          "rect_pt": [
+            755,
+            6,
+            65,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "SwitchPane",
+          "rect_pt": [
+            597,
+            6,
+            150,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "SearchTitle",
+          "rect_pt": [
+            10,
+            36,
+            110,
+            20
+          ],
+          "visible": true
+        },
+        {
+          "type": "TextBox",
+          "name": "SearchBox",
+          "rect_pt": [
+            128,
+            33,
+            276,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "ComboBox",
+          "name": "ScopeBox",
+          "rect_pt": [
+            412,
+            33,
+            325,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "CountText",
+          "rect_pt": [
+            745,
+            36,
+            75,
+            20
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ToolsHeading",
+          "rect_pt": [
+            10,
+            61,
+            225,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "InstructionsHeading",
+          "rect_pt": [
+            243,
+            61,
+            577,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ExampleHeading",
+          "rect_pt": [
+            243,
+            61,
+            577,
+            17
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeTop",
+          "rect_pt": [
+            10,
+            80,
+            225,
+            1
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeBottom",
+          "rect_pt": [
+            10,
+            375,
+            225,
+            1
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeLeft",
+          "rect_pt": [
+            10,
+            81,
+            1,
+            294
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeRight",
+          "rect_pt": [
+            234,
+            81,
+            1,
+            294
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English0",
+          "rect_pt": [
+            16,
+            86,
+            195,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName0",
+          "rect_pt": [
+            16,
+            102,
+            195,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English1",
+          "rect_pt": [
+            16,
+            118,
+            195,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName1",
+          "rect_pt": [
+            16,
+            134,
+            195,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English2",
+          "rect_pt": [
+            16,
+            150,
+            195,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName2",
+          "rect_pt": [
+            16,
+            166,
+            195,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English3",
+          "rect_pt": [
+            16,
+            182,
+            195,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName3",
+          "rect_pt": [
+            16,
+            198,
+            195,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English4",
+          "rect_pt": [
+            16,
+            214,
+            195,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName4",
+          "rect_pt": [
+            16,
+            230,
+            195,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English5",
+          "rect_pt": [
+            16,
+            246,
+            195,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName5",
+          "rect_pt": [
+            16,
+            262,
+            195,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English6",
+          "rect_pt": [
+            16,
+            278,
+            195,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName6",
+          "rect_pt": [
+            16,
+            294,
+            195,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English7",
+          "rect_pt": [
+            16,
+            310,
+            195,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName7",
+          "rect_pt": [
+            16,
+            326,
+            195,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English8",
+          "rect_pt": [
+            16,
+            86,
+            195,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName8",
+          "rect_pt": [
+            16,
+            102,
+            195,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "English9",
+          "rect_pt": [
+            16,
+            86,
+            195,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName9",
+          "rect_pt": [
+            16,
+            102,
+            195,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "ScrollBar",
+          "name": "ResultsBar",
+          "rect_pt": [
+            214,
+            86,
+            15,
+            284
+          ],
+          "visible": true
+        },
+        {
+          "type": "Frame",
+          "name": "Details",
+          "rect_pt": [
+            243,
+            80,
+            577,
+            296
+          ],
+          "visible": true
+        },
+        {
+          "type": "Frame",
+          "name": "DemoPane",
+          "rect_pt": [
+            243,
+            80,
+            577,
+            296
+          ],
+          "visible": false
+        },
+        {
+          "type": "CommandButton",
+          "name": "PinButton",
+          "rect_pt": [
+            10,
+            384,
+            90,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "ExampleButton",
+          "rect_pt": [
+            108,
+            384,
+            190,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "Dismiss",
+          "rect_pt": [
+            587,
+            384,
+            105,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "Confirm",
+          "rect_pt": [
+            700,
+            384,
+            120,
+            26
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "client_width_pt": 645,
+      "client_height_pt": 350,
+      "compact": true,
+      "visible_rows": 6,
+      "controls": [
+        {
+          "type": "Label",
+          "name": "Heading",
+          "rect_pt": [
+            10,
+            6,
+            394,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "ComboBox",
+          "name": "LanguageBox",
+          "rect_pt": [
+            570,
+            6,
+            65,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "SwitchPane",
+          "rect_pt": [
+            412,
+            6,
+            150,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "SearchTitle",
+          "rect_pt": [
+            10,
+            36,
+            110,
+            20
+          ],
+          "visible": true
+        },
+        {
+          "type": "TextBox",
+          "name": "SearchBox",
+          "rect_pt": [
+            128,
+            33,
+            191,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "ComboBox",
+          "name": "ScopeBox",
+          "rect_pt": [
+            327,
+            33,
+            225,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "CountText",
+          "rect_pt": [
+            560,
+            36,
+            75,
+            20
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ToolsHeading",
+          "rect_pt": [
+            10,
+            61,
+            185,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "InstructionsHeading",
+          "rect_pt": [
+            203,
+            61,
+            432,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ExampleHeading",
+          "rect_pt": [
+            203,
+            61,
+            432,
+            17
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeTop",
+          "rect_pt": [
+            10,
+            80,
+            185,
+            1
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeBottom",
+          "rect_pt": [
+            10,
+            305,
+            185,
+            1
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeLeft",
+          "rect_pt": [
+            10,
+            81,
+            1,
+            224
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeRight",
+          "rect_pt": [
+            194,
+            81,
+            1,
+            224
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English0",
+          "rect_pt": [
+            16,
+            86,
+            155,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName0",
+          "rect_pt": [
+            16,
+            102,
+            155,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English1",
+          "rect_pt": [
+            16,
+            118,
+            155,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName1",
+          "rect_pt": [
+            16,
+            134,
+            155,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English2",
+          "rect_pt": [
+            16,
+            150,
+            155,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName2",
+          "rect_pt": [
+            16,
+            166,
+            155,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English3",
+          "rect_pt": [
+            16,
+            182,
+            155,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName3",
+          "rect_pt": [
+            16,
+            198,
+            155,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English4",
+          "rect_pt": [
+            16,
+            214,
+            155,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName4",
+          "rect_pt": [
+            16,
+            230,
+            155,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English5",
+          "rect_pt": [
+            16,
+            246,
+            155,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName5",
+          "rect_pt": [
+            16,
+            262,
+            155,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English6",
+          "rect_pt": [
+            16,
+            86,
+            155,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName6",
+          "rect_pt": [
+            16,
+            102,
+            155,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "English7",
+          "rect_pt": [
+            16,
+            86,
+            155,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName7",
+          "rect_pt": [
+            16,
+            102,
+            155,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "English8",
+          "rect_pt": [
+            16,
+            86,
+            155,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName8",
+          "rect_pt": [
+            16,
+            102,
+            155,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "English9",
+          "rect_pt": [
+            16,
+            86,
+            155,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName9",
+          "rect_pt": [
+            16,
+            102,
+            155,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "ScrollBar",
+          "name": "ResultsBar",
+          "rect_pt": [
+            174,
+            86,
+            15,
+            214
+          ],
+          "visible": true
+        },
+        {
+          "type": "Frame",
+          "name": "Details",
+          "rect_pt": [
+            203,
+            80,
+            432,
+            226
+          ],
+          "visible": true
+        },
+        {
+          "type": "Frame",
+          "name": "DemoPane",
+          "rect_pt": [
+            203,
+            80,
+            432,
+            226
+          ],
+          "visible": false
+        },
+        {
+          "type": "CommandButton",
+          "name": "PinButton",
+          "rect_pt": [
+            10,
+            314,
+            90,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "ExampleButton",
+          "rect_pt": [
+            108,
+            314,
+            190,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "Dismiss",
+          "rect_pt": [
+            402,
+            314,
+            105,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "Confirm",
+          "rect_pt": [
+            515,
+            314,
+            120,
+            26
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "client_width_pt": 560,
+      "client_height_pt": 310,
+      "compact": true,
+      "visible_rows": 5,
+      "controls": [
+        {
+          "type": "Label",
+          "name": "Heading",
+          "rect_pt": [
+            10,
+            6,
+            309,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "ComboBox",
+          "name": "LanguageBox",
+          "rect_pt": [
+            485,
+            6,
+            65,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "SwitchPane",
+          "rect_pt": [
+            327,
+            6,
+            150,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "SearchTitle",
+          "rect_pt": [
+            10,
+            36,
+            110,
+            20
+          ],
+          "visible": true
+        },
+        {
+          "type": "TextBox",
+          "name": "SearchBox",
+          "rect_pt": [
+            128,
+            33,
+            152,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "ComboBox",
+          "name": "ScopeBox",
+          "rect_pt": [
+            288,
+            33,
+            179,
+            22
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "CountText",
+          "rect_pt": [
+            475,
+            36,
+            75,
+            20
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ToolsHeading",
+          "rect_pt": [
+            10,
+            61,
+            170,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "InstructionsHeading",
+          "rect_pt": [
+            188,
+            61,
+            362,
+            17
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ExampleHeading",
+          "rect_pt": [
+            188,
+            61,
+            362,
+            17
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeTop",
+          "rect_pt": [
+            10,
+            80,
+            170,
+            1
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeBottom",
+          "rect_pt": [
+            10,
+            265,
+            170,
+            1
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeLeft",
+          "rect_pt": [
+            10,
+            81,
+            1,
+            184
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "ListEdgeRight",
+          "rect_pt": [
+            179,
+            81,
+            1,
+            184
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English0",
+          "rect_pt": [
+            16,
+            86,
+            140,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName0",
+          "rect_pt": [
+            16,
+            102,
+            140,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English1",
+          "rect_pt": [
+            16,
+            118,
+            140,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName1",
+          "rect_pt": [
+            16,
+            134,
+            140,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English2",
+          "rect_pt": [
+            16,
+            150,
+            140,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName2",
+          "rect_pt": [
+            16,
+            166,
+            140,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English3",
+          "rect_pt": [
+            16,
+            182,
+            140,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName3",
+          "rect_pt": [
+            16,
+            198,
+            140,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English4",
+          "rect_pt": [
+            16,
+            214,
+            140,
+            16
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "LocalName4",
+          "rect_pt": [
+            16,
+            230,
+            140,
+            15
+          ],
+          "visible": true
+        },
+        {
+          "type": "Label",
+          "name": "English5",
+          "rect_pt": [
+            16,
+            86,
+            140,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName5",
+          "rect_pt": [
+            16,
+            102,
+            140,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "English6",
+          "rect_pt": [
+            16,
+            86,
+            140,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName6",
+          "rect_pt": [
+            16,
+            102,
+            140,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "English7",
+          "rect_pt": [
+            16,
+            86,
+            140,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName7",
+          "rect_pt": [
+            16,
+            102,
+            140,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "English8",
+          "rect_pt": [
+            16,
+            86,
+            140,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName8",
+          "rect_pt": [
+            16,
+            102,
+            140,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "English9",
+          "rect_pt": [
+            16,
+            86,
+            140,
+            16
+          ],
+          "visible": false
+        },
+        {
+          "type": "Label",
+          "name": "LocalName9",
+          "rect_pt": [
+            16,
+            102,
+            140,
+            15
+          ],
+          "visible": false
+        },
+        {
+          "type": "ScrollBar",
+          "name": "ResultsBar",
+          "rect_pt": [
+            159,
+            86,
+            15,
+            174
+          ],
+          "visible": true
+        },
+        {
+          "type": "Frame",
+          "name": "Details",
+          "rect_pt": [
+            188,
+            80,
+            362,
+            186
+          ],
+          "visible": true
+        },
+        {
+          "type": "Frame",
+          "name": "DemoPane",
+          "rect_pt": [
+            188,
+            80,
+            362,
+            186
+          ],
+          "visible": false
+        },
+        {
+          "type": "CommandButton",
+          "name": "PinButton",
+          "rect_pt": [
+            10,
+            274,
+            90,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "ExampleButton",
+          "rect_pt": [
+            108,
+            274,
+            190,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "Dismiss",
+          "rect_pt": [
+            317,
+            274,
+            105,
+            26
+          ],
+          "visible": true
+        },
+        {
+          "type": "CommandButton",
+          "name": "Confirm",
+          "rect_pt": [
+            430,
+            274,
+            120,
+            26
+          ],
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

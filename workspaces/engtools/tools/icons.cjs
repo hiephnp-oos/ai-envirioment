@@ -70,12 +70,32 @@ Object.assign(icons,{
  T11:folder+badge(tick(10,16)),T12:risk,T13:icons.menuTools,T14:bolt,T15:paper()+badge(play),T16:rows()+badge(tick(10,16)),
  workflow:cycle+badge(play),settings:gear,help:question
 })
+Object.assign(icons,{
+ findTools:lens,center:line('M16 8Q10 3 2 6V26Q10 23 16 28Q22 23 30 26V6Q22 3 16 8Z M16 8V28',teal,2.4,mint),
+ favorites:line('M16 2L20 12L30 13L22 20L24 30L16 24L7 30L9 20L2 13L12 12Z',orange,2,sand),
+ recent:dot(16,16,13,ice,ink,2.5)+line('M16 7V16L23 20',teal,3),
+ groupA:rows(teal),groupB:folder,groupC:clip,groupD:chart,groupE:gauge,groupF:line('M3 4V22H10V12M4 8H28M23 4V22H17V12',teal,3),
+ groupG:line('M2 25C13 25 10 6 16 6S19 25 30 25 M3 28H29',blue,2.5),groupH:shield,groupI:cycle
+})
+Object.assign(icons,{
+ menuFiles:stacks,menuExport:paper()+badge(arrow),menuTools:question,
+ goC01:rows()+badge(bolt,orange),goC05:risk,goC10:arrows,
+ goD01:line('M26 5H6L17 16L6 27H26',teal,3),
+ goD04:solid('M2 28V21H8V11H14V4H20V14H26V23H30V28Z',blue),
+ goD07:[[5,24],[10,15],[15,20],[20,8],[26,12]].map(([x,y])=>dot(x,y,3,teal)).join(''),
+ goG03:dot(11,16,9,sky,blue)+dot(21,16,9,'none',teal,3),
+ goG10:line('M6 6V23M16 9V28M26 2V18',ink,2)+rect(2,10,8,9,teal)+rect(12,13,8,11,blue)+rect(22,5,8,9,teal),
+ goG13:line('M3 28L29 4',blue,3)+dot(6,17,3,teal)+dot(20,20,3,teal)+dot(19,6,3,teal)
+})
 async function main(){
+ const xml=fs.readFileSync(path.join(root,'../customUI14.xml'),'utf8')
+ const large=new Set(Array.from(xml.matchAll(/<(?:button|menu) id="(\w+)"[^>]*size="large"/g), m=>m[1]))
  for(const [id,body] of Object.entries(icons)){
-  const px=id.startsWith('menu')?32:16
+  if(!xml.includes('id="'+id+'"'))continue
+  const px=large.has(id)?32:16
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`
   await sharp(Buffer.from(svg)).resize(px,px).png().toFile(path.join(root,id+'.png'))
  }
- console.log(Object.keys(icons).length,'icons')
+ console.log('Ribbon icons refreshed')
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

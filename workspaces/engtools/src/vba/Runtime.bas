@@ -16,16 +16,73 @@ Private Declare PtrSafe Sub CopyBytes Lib "kernel32" Alias "RtlMoveMemory" (ByVa
 Private Declare PtrSafe Function NormalizeString Lib "normaliz.dll" (ByVal form As Long, ByVal src As LongPtr, ByVal n As Long, ByVal dst As LongPtr, ByVal capacity As Long) As Long
 Private Declare PtrSafe Function LCMapStringEx Lib "kernel32" (ByVal locale As LongPtr, ByVal flags As Long, ByVal src As LongPtr, ByVal n As Long, ByVal dst As LongPtr, ByVal size As Long, ByVal reserved As LongPtr, ByVal version As LongPtr, ByVal handle As LongPtr) As Long
 Private engine As LongPtr, context As LongPtr, cookie As LongPtr
-Private labels As Dictionary
 Private rooted As Boolean
+Private labels As Dictionary
+Private languageIndex As Long
+Private languageLoaded As Boolean
+Private engineScript As String
+Public gridStatus As String
+
+Private Function AssetTable(ByVal tabName As String) As Variant
+    Dim assetSheet As Worksheet, n As Long
+    Set assetSheet = ThisWorkbook.Worksheets(tabName)
+    n = CLng(assetSheet.Range("F1").Value2)
+    If n < 1 Or n > assetSheet.Rows.Count Then Err.Raise 5, "EngTools", tabName
+    AssetTable = assetSheet.Range("A1").Resize(n, IIf(tabName = "_Strings", 4, 2)).Value2
+End Function
+Public Function ExplorerLabels(ByVal secondary As Long) As Dictionary
+    Dim data As Variant, i As Long, primary As String, translated As String
+    Dim pairs As New Dictionary
+    Require secondary = 1 Or secondary = 2, "Language"
+    data = AssetTable("_Strings")
+    For i = 1 To UBound(data)
+        primary = CStr(data(i, 2))
+        translated = CStr(data(i, 2 + secondary))
+        If Len(translated) > 0 And translated <> primary Then primary = primary & " / " & translated
+        pairs.Add CStr(data(i, 1)), primary
+    Next
+    Set ExplorerLabels = pairs
+End Function
+
+Public Function UiLanguage() As Long
+    If Not languageLoaded Then
+        Dim saved As String
+        saved = Preference("Language")
+        If saved = "1" Or saved = "2" Then languageIndex = CLng(saved)
+        languageLoaded = True
+    End If
+    UiLanguage = languageIndex
+End Function
+
+Public Sub SetLanguage(ByVal idx As Long)
+    Require idx >= 0 And idx <= 2, "Language"
+    SavePreference "Language", CStr(idx)
+    languageIndex = idx
+    languageLoaded = True
+    Set labels = Nothing
+End Sub
+
+' Error reporting must never initialize translations or write another audit record.
+Public Function CachedLabel(ByVal key As String) As String
+    CachedLabel = key
+    If labels Is Nothing Then Exit Function
+    If labels.Exists(key) Then CachedLabel = labels(key)
+End Function
+
 Public Function Tr(ByVal k As String) As String
     Dim a As Variant, i As Long
+    Dim columnIndex As Long, translations As New Dictionary
     If labels Is Nothing Then
-        Set labels = New Dictionary
-        a = ThisWorkbook.Worksheets("_Strings").Range("A1").CurrentRegion.Value2
+        a = AssetTable("_Strings")
+        columnIndex = UiLanguage() + 2
         For i = 1 To UBound(a)
-            labels.Add CStr(a(i, 1)), CStr(a(i, 2))
+            If Len(a(i, columnIndex)) > 0 Then
+                translations.Add CStr(a(i, 1)), CStr(a(i, columnIndex))
+            Else
+                translations.Add CStr(a(i, 1)), CStr(a(i, 2))
+            End If
         Next
+        Set labels = translations
     End If
     If labels.Exists(k) Then
         Tr = labels(k)
@@ -36,7 +93,7 @@ Public Function Tr(ByVal k As String) As String
 End Function
 Public Function Asset(ByVal key As String) As String
     Dim a As Variant, i As Long
-    a = ThisWorkbook.Worksheets("_Assets").Range("A1").CurrentRegion.Value2
+    a = AssetTable("_Assets")
     For i = 1 To UBound(a)
         If a(i, 1) = key Then Asset = Asset & a(i, 2)
     Next
@@ -59,7 +116,8 @@ Public Sub StartEngine()
     Dim refs As Long, previous As LongPtr, script As String, rc As Long, restoreCode As Long
     JsonConverter.JsonOptions.UseDoubleForLargeNumbers = True
     dummy = Tr("EngTools")
-    script = Asset("Engine") & vbLf & "var engOutput;"
+    If Len(engineScript) = 0 Then engineScript = Asset("Engine") & vbLf & "var engOutput;"
+    script = engineScript
     CheckJs JsGetCurrentContext(previous)
     CheckJs JsCreateRuntime(0, 0, engine)
     CheckJs JsCreateContext(engine, context)
@@ -94,7 +152,7 @@ Public Function Query(ByVal req As Dictionary) As String
     Dim text As String, obj As LongPtr, prop As LongPtr, js As LongPtr, ptr As LongPtr, size As LongPtr
     Dim previous As LongPtr, errNo As Long, msg As String, origin As String
     text = JsonConverter.ConvertToJson(req)
-    Require rooted And context <> 0, Tr("Invalid settings")
+    Require rooted And context <> 0, Tr("Invalid settings") & " (engine-context)"
     CheckJs JsGetCurrentContext(previous)
     CheckJs JsSetCurrentContext(context)
     On Error GoTo failed
@@ -131,6 +189,10 @@ End Function
 Public Function EngineSmoke() As String
     Dim q As New Dictionary, msg As String
     On Error GoTo failed
+    Set labels = Nothing
+    languageLoaded = False
+    languageIndex = 0
+    Require Tr("engTab") = "EngTools", "Ribbon startup translation"
     StartEngine
     q.Add "op", "smoke"
     EngineSmoke = Query(q)
@@ -165,4 +227,58 @@ Public Function HeaderKey(ByVal s As String) As String
     n = LCMapStringEx(StrPtr(vbNullChar), &H100, StrPtr(tmp), Len(tmp), StrPtr(buf), Len(buf), 0, 0, 0)
     Require n > 0, Tr("Invalid header")
     HeaderKey = NFC(Left$(buf, n))
+End Function
+
+' Excel may recalculate a worksheet while a Ribbon command owns another JS context.
+Public Function ETGrid(ByVal inputs As Range, ByVal settings As Range, ByVal ix As Long, ByVal h As Long, ByVal w As Long) As Variant
+    Dim savedEngine As LongPtr, savedContext As LongPtr, savedRoot As Boolean
+    Dim q As New Dictionary, answerData As Dictionary, result() As Variant
+    Dim rowData As Collection, y As Long, x As Long, value As Variant
+    gridStatus = "arguments"
+    savedEngine = engine
+    savedContext = context
+    savedRoot = rooted
+    engine = 0
+    context = 0
+    rooted = False
+    On Error GoTo invalid
+    If inputs.Areas.Count <> 1 Or inputs.Rows.Count < 2 Or settings.CountLarge <> 2 Then GoTo invalid
+    If h < 1 Or h > 1048576 Or w < 1 Or w > 32 Then GoTo invalid
+    gridStatus = "engine"
+    StartEngine
+    gridStatus = "settings"
+    q.Add "op", "grid"
+    q.Add "settings", CStr(settings.Cells(1, 1).Value2)
+    q.Add "name", CStr(settings.Cells(2, 1).Value2)
+    q.Add "sheet", ix
+    q.Add "height", h
+    q.Add "width", w
+    gridStatus = "input"
+    q.Add "a", Capture(inputs, False, "")
+    gridStatus = "compute"
+    Set answerData = Answer(q)
+    gridStatus = "array"
+    ReDim result(1 To h, 1 To w)
+    For y = 1 To h
+        Set rowData = answerData("rows")(y)
+        For x = 1 To w
+            value = rowData(x)
+            If IsNull(value) Then
+                result(y, x) = CVErr(xlErrNA)
+            Else
+                result(y, x) = value
+            End If
+        Next
+    Next
+    ETGrid = result
+    gridStatus = "returned"
+    GoTo cleanup
+invalid:
+    If Err.Number <> 0 Then gridStatus = gridStatus & " " & CStr(Err.Number) & " " & Left$(Err.Description, 180)
+    ETGrid = CVErr(xlErrValue)
+cleanup:
+    StopEngine
+    engine = savedEngine
+    context = savedContext
+    rooted = savedRoot
 End Function

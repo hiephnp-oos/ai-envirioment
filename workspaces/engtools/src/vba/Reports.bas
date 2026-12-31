@@ -4,7 +4,7 @@ Private Const Teal As Long = &H90810B
 Private Function UnescapeCell(ByVal s As String) As String
     UnescapeCell = Replace(Replace(Replace(Replace(s, "%09", vbTab), "%0D", vbCr), "%0A", vbLf), "%25", "%")
 End Function
-Private Sub PasteBlock(ByVal ws As Worksheet, ByVal ix As Long, ByVal offset As Long, ByVal fieldCount As Long)
+Private Sub PasteBlock(ByVal ws As Worksheet, ByVal ix As Long, ByVal offset As Long, ByVal fieldCount As Long, Optional ByVal firstCol As Long = 1)
     Dim req As New Dictionary, lines As Variant, parts As Variant, y As Long, x As Long, data() As Variant
     Dim zone As Range, raw As String, txt As String, types() As String, typ As String, first As Long
     req.Add "op", "block"
@@ -13,7 +13,7 @@ Private Sub PasteBlock(ByVal ws As Worksheet, ByVal ix As Long, ByVal offset As 
     lines = Split(Query(req), vbLf)
     ReDim data(1 To UBound(lines) + 1, 1 To fieldCount)
     ReDim types(1 To UBound(lines) + 2, 1 To fieldCount)
-    Set zone = ws.Cells(offset + 1, 1).Resize(UBound(data), fieldCount)
+    Set zone = ws.Cells(offset + 1, firstCol).Resize(UBound(data), fieldCount)
     For y = 1 To UBound(data)
         parts = Split(lines(y - 1), vbTab)
         For x = 1 To UBound(parts) + 1
@@ -46,7 +46,7 @@ Private Sub PasteBlock(ByVal ws As Worksheet, ByVal ix As Long, ByVal offset As 
     Require VarType(zone.HasFormula) = vbBoolean, Tr("Unexpected formula in report")
     Require Not zone.HasFormula, Tr("Unexpected formula in report")
 End Sub
-Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Long, ByVal seriesData As Range)
+Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Long, ByVal seriesData As Range, Optional ByVal linkedSeries As Boolean = False)
     Dim ink As Long, keyText As String, sampled As Boolean
     ink = RGB(26, 83, 158)
     sampled = seriesData.Rows.Count <= 80
@@ -62,7 +62,7 @@ Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Lo
         End If
         Exit Sub
     End If
-    If kind = "scatter" Then
+    If kind = "scatter" Or kind = "dots" Then
         If seq = 2 Then
             s.MarkerStyle = xlMarkerStyleNone
             s.Format.Line.Visible = msoTrue
@@ -106,7 +106,7 @@ Private Sub StyleSeries(ByVal s As Series, ByVal kind As String, ByVal seq As Lo
     End If
     If kind = "control" And seq > 1 Then
         keyText = Choose(seq - 1, Tr("CL"), Tr("LCL"), Tr("UCL"))
-        If Application.Count(seriesData) > 0 Then
+        If Not linkedSeries And Application.Count(seriesData) > 0 Then
             If Application.Min(seriesData) = Application.Max(seriesData) Then keyText = keyText & "  " & Format$(Application.Max(seriesData), "0.000")
         End If
         s.Name = keyText
@@ -142,10 +142,11 @@ Public Sub StyleChart(ByVal ch As Chart, ByVal kind As String, ByVal n As Long)
         .TickLabels.Font.Color = RGB(61, 81, 102)
         .Format.Line.ForeColor.RGB = RGB(174, 193, 207)
         If kind = "control" Or kind = "line" Then .TickLabelSpacing = Application.Min(31999, Application.Max(1, (n + 19) \ 20))
-        If kind = "fit" Or kind = "bar" Then .TickLabels.NumberFormat = "General"
+        If kind = "bar" Then .TickLabels.NumberFormat = "General"
+        If kind = "fit" Then .TickLabels.NumberFormat = "0.000"
     End With
 End Sub
-Private Sub FitTraces(ByVal ch As Chart, ByVal src As Worksheet, ByVal extra As Dictionary)
+Private Sub FitTraces(ByVal ch As Chart, ByVal src As Range, ByVal extra As Dictionary)
     Dim item As Variant, seriesItem As Series, ink As Long, n As Long, bars As Boolean
     For Each item In extra("traces")
         n = CLng(item("n"))
@@ -184,6 +185,38 @@ Private Sub FitTraces(ByVal ch As Chart, ByVal src As Worksheet, ByVal extra As 
             End With
         End If
     Next
+    If extra.Exists("linked") Then
+        ' Match automatic frequency scales on both axes, including a peak above the tallest bar.
+        Set seriesItem = ch.SeriesCollection.NewSeries
+        With seriesItem
+            .ChartType = xlLine
+            .AxisGroup = xlPrimary
+            .Values = src.Cells(2, 13).Resize(extra("traces")(1)("n"), 1)
+            .Format.Line.Visible = msoFalse
+            .MarkerStyle = xlMarkerStyleNone
+            .Name = " "
+        End With
+        ch.HasAxis(xlCategory, xlSecondary) = True
+        ch.HasAxis(xlValue, xlSecondary) = True
+        With ch.Axes(xlCategory, xlPrimary)
+            .CategoryType = xlCategoryScale
+            .AxisBetweenCategories = True
+            .TickLabelPosition = xlTickLabelPositionLow
+            .TickLabels.NumberFormat = "0.00"
+            .TickLabelSpacing = 2
+        End With
+        With ch.Axes(xlCategory, xlSecondary)
+            .MinimumScale = 0
+            .MaximumScale = 1
+            .TickLabelPosition = xlTickLabelPositionNone
+            .MajorTickMark = xlTickMarkNone
+            .Format.Line.Visible = msoFalse
+        End With
+        ch.Axes(xlValue, xlPrimary).MinimumScale = 0
+        ch.Axes(xlValue, xlSecondary).MinimumScale = 0
+        ch.Axes(xlValue, xlSecondary).TickLabelPosition = xlTickLabelPositionNone
+        Exit Sub
+    End If
     SmokeStep "fit-axes"
     ch.HasAxis(xlCategory, xlSecondary) = True
     ch.HasAxis(xlValue, xlSecondary) = True
@@ -214,10 +247,12 @@ Private Sub FitTraces(ByVal ch As Chart, ByVal src As Worksheet, ByVal extra As 
         .Format.Line.Visible = msoFalse
     End With
 End Sub
-Private Sub SpecScale(ByVal host As Worksheet, ByVal rowNo As Long, ByVal limits As Dictionary)
+Private Sub SpecScale(ByVal host As Worksheet, ByVal rowNo As Long, ByVal limits As Dictionary, Optional ByVal linkedCol As Long = 0, Optional ByVal lane As Long = 1)
     Dim obj As ChartObject, ch As Chart, lineSeries As Series, k As Variant, pad As Double
+    Dim linkRow As Long
+    linkRow = 18
     SmokeStep "spec-scale"
-    Set obj = host.ChartObjects.Add(0, host.Cells(rowNo, 1).Top, host.Cells(rowNo, 1).Resize(1, 8).Width - 8, 82)
+    Set obj = host.ChartObjects.Add(host.Cells(rowNo, lane).Left, host.Cells(rowNo, lane).Top, host.Cells(rowNo, lane).Resize(1, 8).Width - 8, 82)
     Set ch = obj.Chart
     ch.ChartType = xlXYScatterLinesNoMarkers
     Do While ch.SeriesCollection.Count > 0
@@ -240,8 +275,13 @@ Private Sub SpecScale(ByVal host As Worksheet, ByVal rowNo As Long, ByVal limits
                     .Format.Line.ForeColor.RGB = IIf(k = "target", RGB(196, 114, 18), RGB(196, 49, 56))
                     .Format.Line.Weight = 2
                 End If
+                If linkedCol > 0 Then
+                    .XValues = host.Cells(linkRow, linkedCol).Resize(2, 1)
+                    If k <> "min" Then .Name = UCase$(k)
+                End If
             End With
         End If
+        linkRow = linkRow + 2
     Next
     ch.HasLegend = True
     ch.Legend.Position = xlLegendPositionTop
@@ -256,6 +296,10 @@ Private Sub SpecScale(ByVal host As Worksheet, ByVal rowNo As Long, ByVal limits
         .Format.Line.Visible = msoFalse
         .MajorTickMark = xlTickMarkNone
     End With
+    If linkedCol > 0 Then
+        ch.PlotVisibleOnly = False
+        Exit Sub
+    End If
     pad = (limits("high") - limits("low")) * 0.04
     With ch.Axes(xlCategory)
         .MaximumScale = limits("high") + pad
@@ -264,13 +308,13 @@ Private Sub SpecScale(ByVal host As Worksheet, ByVal rowNo As Long, ByVal limits
         .TickLabels.NumberFormat = "General"
     End With
 End Sub
-Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fieldCount As Long, Optional ByVal gallery As Worksheet = Nothing, Optional ByVal chartTop As Double, Optional ByVal chartWidth As Double, Optional ByVal chartHeight As Double)
-    Dim box As ChartObject, ch As Chart, s As Series, src As Worksheet, extra As Dictionary, k As Variant
+Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fieldCount As Long, Optional ByVal gallery As Worksheet = Nothing, Optional ByVal chartTop As Double, Optional ByVal chartWidth As Double, Optional ByVal chartHeight As Double, Optional ByVal firstCol As Long = 1, Optional ByVal lane As Long = 1)
+    Dim box As ChartObject, ch As Chart, s As Series, src As Range, extra As Dictionary, k As Variant
     Dim kind As String, n As Long, first As Long, last As Long, axis As Range, j As Long, label As String
     Dim seq As Long
     Set extra = spec("extra")
-    Set src = ws
-    If extra.Exists("source") Then Set src = ws.Parent.Worksheets(extra("source"))
+    Set src = ws.Cells(1, firstCol)
+    If extra.Exists("source") Then Set src = ws.Parent.Worksheets(extra("source")).Cells(1, 1)
     first = spec("start")
     last = spec("end")
     n = last - first + 1
@@ -280,13 +324,15 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
     If gallery Is Nothing Then
         Set box = ws.ChartObjects.Add(ws.Cells(1, fieldCount + 2).Left, 12 + ws.ChartObjects.Count * 248, 460, 234)
     Else
-        Set box = gallery.ChartObjects.Add(0, chartTop, chartWidth, chartHeight)
+        Set box = gallery.ChartObjects.Add(gallery.Cells(1, lane).Left, chartTop, chartWidth, chartHeight)
     End If
     Set ch = box.Chart
     Do While ch.SeriesCollection.Count > 0
         ch.SeriesCollection(1).Delete
     Loop
     Select Case kind
+    Case "dots"
+        ch.ChartType = xlXYScatter
     Case "scatter"
         ch.ChartType = xlXYScatterLinesNoMarkers
     Case "fit"
@@ -310,8 +356,8 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
         s.Values = src.Cells(first, k).Resize(n, 1)
         If seq = 1 Then
             If kind = "bar" Or kind = "fit" Or kind = "pareto" Then ch.ChartGroups(1).GapWidth = 0
-            StyleSeries s, kind, seq, src.Cells(first, k).Resize(n, 1)
-            If kind = "pareto" Then
+            StyleSeries s, kind, seq, src.Cells(first, k).Resize(n, 1), extra.Exists("linked")
+            If kind = "pareto" And Not extra.Exists("linked") Then
                 For j = 1 To n
                     If Len(src.Cells(first + j - 1, 5).Value2) Then
                         s.Points(j).Format.Fill.ForeColor.RGB = RGB(12, 118, 122)
@@ -324,21 +370,30 @@ Private Sub DrawChart(ByVal ws As Worksheet, ByVal spec As Dictionary, ByVal fie
             s.ChartType = xlLine
             s.AxisGroup = xlSecondary
             ch.Axes(xlValue, xlSecondary).MinimumScale = 0
-            ch.Axes(xlValue, xlSecondary).MaximumScale = 1.1
+            ch.Axes(xlValue, xlSecondary).MaximumScale = 1
             ch.Axes(xlValue, xlSecondary).MajorUnit = 0.2
             ch.Axes(xlValue, xlSecondary).TickLabels.NumberFormat = "0%"
         End If
-        If seq > 1 Then StyleSeries s, kind, seq, src.Cells(first, k).Resize(n, 1)
+        If seq > 1 Then StyleSeries s, kind, seq, src.Cells(first, k).Resize(n, 1), extra.Exists("linked")
+        If kind = "control" And extra.Exists("linked") And seq > 1 Then s.Name = Choose(seq - 1, Tr("CL"), Tr("LCL"), Tr("UCL"))
     Next
 seriesReady:
+    If firstCol > 1 Then ch.PlotVisibleOnly = False
     ch.DisplayBlanksAs = xlNotPlotted
     ch.HasTitle = True
     ch.ChartTitle.Text = Left$(CStr(spec("title")), 200)
     ch.HasLegend = (seq > 1)
     SmokeStep "style-" & kind
     StyleChart ch, kind, n
-    If kind = "fit" And extra.Exists("traces") Then ch.Axes(xlCategory, xlPrimary).TickLabelPosition = xlTickLabelPositionNone
-    If kind = "line" Or kind = "control" Or kind = "scatter" Then
+    If kind = "fit" And extra.Exists("traces") Then
+        If extra.Exists("linked") Then
+            ch.Axes(xlCategory, xlPrimary).TickLabels.NumberFormat = "0.000"
+        Else
+            ch.Axes(xlCategory, xlPrimary).TickLabelPosition = xlTickLabelPositionNone
+        End If
+    End If
+    ' First MR is intentionally #N/A. Linked charts use automatic scaling.
+    If Not extra.Exists("linked") And (kind = "line" Or kind = "control" Or kind = "scatter") Then
         Dim lo As Double, hi As Double, margin As Double, yRange As Range
         For Each k In spec("y")
             Set yRange = src.Cells(first, k).Resize(n, 1)
@@ -360,6 +415,20 @@ seriesReady:
         End If
     End If
     If kind = "control" Then
+        If extra.Exists("signalCol") Then
+            Set s = ch.SeriesCollection.NewSeries
+            s.Name = Tr("Signals")
+            s.XValues = axis
+            SmokeStep "bind-signal"
+            s.Values = src.Cells(first, extra("signalCol")).Resize(n, 1)
+            s.Format.Line.Visible = msoFalse
+            s.MarkerStyle = xlMarkerStyleCircle
+            s.MarkerSize = 8
+            s.MarkerForegroundColor = RGB(193, 57, 48)
+            s.MarkerBackgroundColor = RGB(193, 57, 48)
+            SmokeStep "signal-ready"
+            Exit Sub
+        End If
         SmokeStep "control-labels"
         Set s = ch.SeriesCollection(1)
         For j = 1 To n
@@ -397,22 +466,74 @@ Private Sub Vertical(ByVal ch As Chart, ByVal ratio As Double, ByVal caption As 
     Set obj = ch.Shapes.AddTextbox(msoTextOrientationHorizontal, Application.Min(x, ch.ChartArea.Width - 88), y, 80, 16)
     obj.TextFrame.Characters.Text = caption
 End Sub
-Private Sub DrawFish(ByVal ws As Worksheet, ByVal n As Long)
+Public Sub DrawFish(ByVal ws As Worksheet, ByVal n As Long, Optional ByVal lane As Long = 1)
     Dim i As Long, j As Long, x As Double, y As Double, group As Variant, text As String, sh As Shape
-    ws.Shapes.AddLine 450, 230, 1170, 230
+    Dim originX As Double, owner As String, height As Double, spine As Double
+    Dim boxes As New Collection, groupText As String
+    ws.Columns(lane).Resize(, 4).AutoFit
+    For j = lane To lane + 3
+        If ws.Columns(j).ColumnWidth > 40 Then ws.Columns(j).ColumnWidth = 40
+    Next
+    originX = ws.Cells(1, lane + 6).Left
+    owner = "EngTools.H04." & WorkTag(ws, "Run") & "." & lane
+    For j = ws.Shapes.Count To 1 Step -1
+        If ws.Shapes(j).AlternativeText = owner Or ws.Shapes(j).AlternativeText = "Effect." & owner Then ws.Shapes(j).Delete
+    Next
+    ' A different prefix keeps the effect box out of the six cause boxes.
+    height = 110
     For Each group In Split(Tr("People|Machine|Material|Method|Measurement|Environment"), "|")
-        x = 440 + (i Mod 3) * 235
-        y = IIf(i < 3, 40, 420)
-        ws.Shapes.AddLine x, y, x + 170, 230
-        text = group
+        x = originX + (i Mod 3) * 235
+        groupText = group
         For j = 2 To n
-            If ws.Cells(j, 1).Value2 = group Then text = text & vbLf & ws.Cells(j, 2).Value2 & " - " & ws.Cells(j, 3).Value2
+            If ws.Cells(j, lane).Value2 = group Then groupText = groupText & vbLf & ws.Cells(j, lane + 1).Value2 & " - " & ws.Cells(j, lane + 2).Value2
         Next
-        Set sh = ws.Shapes.AddTextbox(msoTextOrientationHorizontal, x, IIf(i < 3, y, y - 105), 192, 110)
-        sh.TextFrame.Characters.Text = text
+        Set sh = ws.Shapes.AddTextbox(msoTextOrientationHorizontal, x, 20, 220, 110)
+        sh.AlternativeText = owner
+        sh.TextFrame2.WordWrap = msoTrue
+        sh.TextFrame2.TextRange.Text = groupText
+        sh.TextFrame2.TextRange.Font.Size = 11
+        sh.Height = Application.Max(110, sh.TextFrame2.TextRange.BoundHeight + 18)
+        height = Application.Max(height, sh.Height)
         sh.Fill.ForeColor.RGB = RGB(220, 245, 243)
+        boxes.Add sh
         i = i + 1
     Next
+    spine = height + 83
+    ws.Shapes.AddLine(originX, spine, originX + 720, spine).AlternativeText = owner
+    For i = 1 To boxes.Count
+        Set sh = boxes(i)
+        sh.Top = IIf(i <= 3, 20 + height - sh.Height, spine + 63)
+        y = IIf(i <= 3, sh.Top + sh.Height, sh.Top)
+        ws.Shapes.AddLine(sh.Left + 40, y, sh.Left + 170, spine).AlternativeText = owner
+    Next
+    Set sh = ws.Shapes.AddTextbox(msoTextOrientationHorizontal, originX + 720, spine - 30, 110, 60)
+    sh.AlternativeText = "Effect." & owner
+    sh.TextFrame2.WordWrap = msoTrue
+    sh.TextFrame2.TextRange.Text = "Problem / Effect"
+    sh.TextFrame2.TextRange.Font.Size = 12
+    sh.TextFrame2.TextRange.Font.Bold = msoTrue
+    sh.Fill.ForeColor.RGB = RGB(255, 246, 222)
+End Sub
+
+Public Sub PageFish(ByVal ws As Worksheet, ByVal lane As Long)
+    Dim item As Shape, lastRow As Long, lastColumn As Long
+    For Each item In ws.Shapes
+        If InStr(item.AlternativeText, "EngTools.H04.") > 0 Then
+            lastRow = Application.Max(lastRow, item.BottomRightCell.Row)
+            lastColumn = Application.Max(lastColumn, item.BottomRightCell.Column)
+        End If
+    Next
+    If lastRow = 0 Then Exit Sub
+    ' Page setup needs a printer driver; the diagram stays valid without one.
+    On Error Resume Next
+    With ws.PageSetup
+        .PrintArea = ws.Range(ws.Cells(1, lane), ws.Cells(lastRow + 1, lastColumn + 1)).Address
+        .Orientation = xlLandscape
+        .Zoom = False
+        .FitToPagesWide = 1
+        .FitToPagesTall = 1
+    End With
+    On Error GoTo 0
 End Sub
 Private Sub ReportCell(ByVal dest As Range, ByVal label As String, ByVal fg As Long, ByVal bg As Long, ByVal fontSize As Long, ByVal strong As Boolean)
     With dest
@@ -440,49 +561,146 @@ Private Sub MetricCell(ByVal dest As Range, ByVal info As Dictionary, ByVal key 
     dest.Cells(1, 1).Value2 = CDbl(numbers(key))
     If fontSize < 15 Then dest.HorizontalAlignment = xlRight
 End Sub
-Private Sub CapabilityCard(ByVal host As Worksheet, ByVal topRow As Long, ByVal info As Dictionary)
+Private Sub CapabilityCard(ByVal host As Worksheet, ByVal topRow As Long, ByVal info As Dictionary, Optional ByVal lane As Long = 1)
     Dim i As Long, col As Long, tint As Long, ink As Long, colorText As Long
     Dim metrics As Variant, fields As Variant, headings As Variant, r As Long, msg As String
     metrics = Array("cpk", "ppk", "cp", "pp")
     fields = Array("count", "average", "within", "overall", "low", "target", "high", "miss", "min", "median", "max")
     headings = Array("Sample size", "Mean", "Within SD", "Overall SD", "LSL", "Target", "USL", "Out of spec", "Minimum", "Median", "Maximum")
     ink = RGB(19, 51, 79)
-    host.Cells(topRow, 1).Resize(33, 1).RowHeight = 15
+    host.Cells(topRow, lane).Resize(33, 1).RowHeight = 15
     host.Cells(topRow, 1).RowHeight = 28
-    ReportCell host.Cells(topRow, 1).Resize(1, 12), Tr("Capability") & "    /    " & info("tag"), vbWhite, ink, 13, True
+    ReportCell host.Cells(topRow, lane).Resize(1, 12), Tr("Capability") & "    /    " & info("tag"), vbWhite, ink, 14, True
     For i = 0 To 3
         col = 1 + 3 * i
-        tint = IIf(i = 0, RGB(221, 244, 240), RGB(241, 246, 250))
-        colorText = IIf(i = 0, RGB(0, 100, 92), ink)
-        ReportCell host.Cells(topRow + 1, col).Resize(1, 3), Tr(Choose(i + 1, "Cpk", "Ppk", "Cp", "Pp")), colorText, tint, 10, True
-        MetricCell host.Cells(topRow + 2, col).Resize(2, 3), info, CStr(metrics(i)), colorText, tint, 19
+        tint = RGB(241, 246, 250)
+        colorText = ink
+        ReportCell host.Cells(topRow + 1, lane + col - 1).Resize(1, 3), Tr(Choose(i + 1, "Cpk", "Ppk", "Cp", "Pp")), colorText, tint, 10, True
+        MetricCell host.Cells(topRow + 2, lane + col - 1).Resize(2, 3), info, CStr(metrics(i)), colorText, tint, 19
     Next
-    ReportCell host.Cells(topRow + 5, 9).Resize(2, 4), Tr("Study details"), vbWhite, ink, 11, True
+    ReportCell host.Cells(topRow + 5, lane + 8).Resize(2, 4), Tr("Study details"), vbWhite, ink, 11, True
     For i = 0 To 10
         r = topRow + 7 + i * 2
         tint = IIf(i Mod 2 = 0, RGB(239, 245, 249), RGB(249, 251, 253))
-        ReportCell host.Cells(r, 9).Resize(2, 2), Tr(CStr(headings(i))), ink, tint, 10, False
-        MetricCell host.Cells(r, 11).Resize(2, 2), info, CStr(fields(i)), ink, tint, 10
+        ReportCell host.Cells(r, lane + 8).Resize(2, 2), Tr(CStr(headings(i))), ink, tint, 10, False
+        MetricCell host.Cells(r, lane + 10).Resize(2, 2), info, CStr(fields(i)), ink, tint, 10
     Next
     msg = CStr(info("verdict"))
+    ReportCell host.Cells(topRow + 4, lane).Resize(1, 12), msg, RGB(81, 64, 32), RGB(255, 246, 222), 10, True
+    host.Cells(topRow + 4, lane).MergeArea.WrapText = True
+    host.Rows(topRow + 4).RowHeight = 30
 
-    ReportCell host.Cells(topRow + 30, 1).Resize(2, 12), msg, RGB(81, 64, 32), RGB(255, 246, 222), 10, True
+    ReportCell host.Cells(topRow + 30, lane).Resize(2, 12), msg, RGB(81, 64, 32), RGB(255, 246, 222), 10, True
 End Sub
-Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
+Private Sub ColorStatus(ByVal ws As Worksheet, ByVal n As Long, ByVal w As Long, Optional ByVal lane As Long = 1)
+    If n > 1 Then
+        With ws.Cells(2, lane).Resize(n - 1, w)
+            .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Signals") & """").Interior.Color = RGB(255, 192, 176)
+            .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Stable") & """").Interior.Color = RGB(173, 233, 221)
+            .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Unacceptable") & """").Interior.Color = RGB(255, 192, 176)
+            .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Acceptable") & """").Interior.Color = RGB(173, 233, 221)
+            .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Conditionally acceptable") & """").Interior.Color = RGB(255, 233, 160)
+        End With
+    End If
+End Sub
+
+Public Sub RenderQuick(ByVal result As Dictionary, ByVal target As Worksheet, ByVal action As String, ByVal area As Range, ByVal request As Dictionary, Optional ByVal lane As Long = 1)
+    Dim offsets As New Dictionary, page As Variant, panel As Variant, ix As Long, pos As Long
+    Dim firstCol As Long, w As Long, n As Long, nextRow As Long, summaryName As String
+    Require result("pages").Count > 0, Tr("Invalid settings")
+    If action = "dashboard" Then summaryName = Tr("Dashboard")
+    If action = "gage" Then summaryName = Tr("Variation")
+    For Each page In result("pages")
+        If Not offsets.Exists(page("name")) Then offsets.Add page("name"), 0
+    Next
+    nextRow = 1
+    Dim inputs As Range, meta As New Dictionary, config As Range, firstHidden As Long, inputRow As Long
+    inputRow = 3
+    For Each page In result("pages")
+        Select Case page("kind")
+        Case "fit": inputRow = inputRow + 33
+        Case "pareto": inputRow = inputRow + 25
+        Case Else: inputRow = inputRow + 18
+        End Select
+    Next
+    For Each panel In result("sheets")
+        If panel("name") = summaryName Then inputRow = inputRow + panel("count") + 1
+    Next
+    If area.Parent Is target Then
+        If area.Rows.Count = request("a")("ids").Count + 1 Then
+            Set inputs = area
+        Else
+            Set inputs = LinkedInputs(target, area, request, Application.Max(inputRow, area.Row + area.Rows.Count + 2))
+        End If
+    Else
+        Set inputs = LinkedInputs(target, area, request, inputRow)
+    End If
+    meta.Add "mode", action
+    meta.Add "options", request("options")
+    firstHidden = Application.Max(lane + 13, inputs.Column + inputs.Columns.Count + 1)
+    firstCol = firstHidden
+    For Each panel In result("sheets")
+        If panel("name") = summaryName Or offsets.Exists(panel("name")) Then
+            w = panel("width")
+            n = panel("count")
+            Require n <= target.Rows.Count - 2 And firstCol + w - 1 <= target.Columns.Count, Tr("Report exceeds worksheet capacity")
+            If panel("name") = summaryName Then
+                pos = lane
+                nextRow = n + 2
+                SmokeStep "format-status"
+                ColorStatus target, n, w, lane
+                SmokeStep "status-ready"
+                With target.Cells(1, lane).Resize(1, w)
+                    .Interior.Color = Navy
+                    .Font.Color = vbWhite
+                    .Font.Bold = True
+                End With
+            Else
+                pos = firstCol
+                firstCol = firstCol + w
+            End If
+            offsets(panel("name")) = pos
+            Require firstCol <= target.Columns.Count, Tr("Report exceeds worksheet capacity")
+            Set config = target.Cells(1, firstCol).Resize(2, 1)
+            config.NumberFormat = "@"
+            config.Cells(1, 1).Value2 = JsonConverter.ConvertToJson(meta)
+            config.Cells(2, 1).Value2 = panel("name")
+            firstCol = firstCol + 1
+            BindGrid target.Cells(1, pos).Resize(n, w), inputs, config, ix
+        End If
+        ix = ix + 1
+    Next
+    ChartPages result, target.Parent, target, offsets, nextRow, lane
+    target.Cells(1, firstHidden).Resize(1, firstCol - firstHidden).EntireColumn.Hidden = True
+    target.Calculate
+End Sub
+
+Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook, Optional ByVal target As Worksheet = Nothing, Optional ByVal offsets As Dictionary = Nothing, Optional ByVal startRow As Long = 1, Optional ByVal lane As Long = 1, Optional ByVal standaloneXlsx As Boolean = False)
     Dim front As Worksheet, details As Worksheet, gallery As Worksheet, dataSheet As Worksheet, page As Variant, spec As Dictionary
     Dim panel As Dictionary, caption As String, band As Range, rowNo As Long, height As Long
     If result("pages").Count = 0 Then Exit Sub
-    Set gallery = book.Worksheets.Add(Before:=book.Worksheets(1))
-    gallery.Name = Tr("Charts")
+    Dim firstCol As Long
+    firstCol = 1
+    If target Is Nothing Then
+        Set gallery = book.Worksheets.Add(Before:=book.Worksheets(1))
+        gallery.Name = Tr("Charts")
+    Else
+        Set gallery = target
+    End If
     gallery.Tab.Color = RGB(0, 129, 123)
-    gallery.Columns("A:L").ColumnWidth = 11
-    gallery.Columns("A:L").Font.Name = "Segoe UI"
+    gallery.Cells(1, lane).Resize(1, 12).EntireColumn.ColumnWidth = 11
+    gallery.Cells(1, lane).Resize(startRow + result("pages").Count * 33, 12).Font.Name = "Segoe UI"
     gallery.Activate
     book.Windows(1).DisplayGridlines = False
     Set front = gallery
-    rowNo = 1
+    rowNo = startRow
+    If startRow > 1 Then
+        gallery.Cells(1, lane).Resize(1, 12).EntireColumn.ColumnWidth = 15
+        gallery.Cells(1, lane).Resize(startRow - 1, 12).WrapText = True
+        gallery.Cells(1, lane).Resize(startRow - 1, 12).Rows.AutoFit
+    End If
     For Each page In result("pages")
-        If page("diagnostic") And details Is Nothing Then
+        If target Is Nothing And page("diagnostic") And details Is Nothing Then
             Set details = book.Worksheets.Add(After:=front)
             details.Name = Tr("Diagnostics")
             details.Columns("A:L").ColumnWidth = 11
@@ -491,7 +709,13 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
             Set gallery = details
             rowNo = 1
         End If
-        Set dataSheet = book.Worksheets(page("name"))
+        If target Is Nothing Then
+            Set dataSheet = book.Worksheets(page("name"))
+        Else
+            Set dataSheet = target
+            firstCol = offsets(page("name"))
+            Require firstCol > 0 And rowNo <= target.Rows.Count - 33, Tr("Report exceeds worksheet capacity")
+        End If
         Set panel = Nothing
         For Each spec In result("sheets")
             If spec("name") = page("name") Then
@@ -502,20 +726,25 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
         Set spec = panel("charts")(page("number"))
         If page("kind") = "fit" Then
             SmokeStep "capability-card"
-            CapabilityCard gallery, rowNo, page("panel")
+            CapabilityCard gallery, rowNo, page("panel"), lane
+            If Not target Is Nothing Then BindCard gallery, rowNo, gallery.Cells(2, firstCol + 13), lane
             height = 354
             If spec("extra").Exists("scale") Then height = 270
-            DrawChart dataSheet, spec, panel("width"), gallery, gallery.Cells(rowNo + 5, 1).Top, gallery.Cells(rowNo, 1).Resize(1, 8).Width - 8, height
-            If height = 270 Then SpecScale gallery, rowNo + 23, spec("extra")("scale")
+            DrawChart dataSheet, spec, panel("width"), gallery, gallery.Cells(rowNo + 5, lane).Top, gallery.Cells(rowNo, lane).Resize(1, 8).Width - 8, height, firstCol, lane
+            If height = 270 Then SpecScale gallery, rowNo + 23, spec("extra")("scale"), IIf(target Is Nothing, 0, firstCol + 13), lane
             rowNo = rowNo + 33
             GoTo nextPage
         End If
         caption = CStr(page("summary"))
         If Len(caption) = 0 Then caption = dataSheet.Name
-        Set band = gallery.Cells(rowNo, 1).Resize(1, 12)
+        Set band = gallery.Cells(rowNo, lane).Resize(1, 12)
         band.Merge
         band.NumberFormat = "@"
         band.Cells(1, 1).Value2 = "  " & Tr("EngTools") & "     /     " & caption
+        If Not target Is Nothing Then
+            band.NumberFormat = "General"
+            band.Cells(1, 1).Formula = "=" & gallery.Cells(page("number") + 1, firstCol + spec("extra")("captionCol") - 1).Address
+        End If
         band.Interior.Color = RGB(19, 51, 79)
         band.Font.Color = vbWhite
         band.Font.Bold = True
@@ -523,8 +752,8 @@ Private Sub ChartPages(ByVal result As Dictionary, ByVal book As Workbook)
         band.RowHeight = 24
         height = 16
         If page("kind") = "pareto" Or page("kind") = "fit" Then height = 23
-        gallery.Cells(rowNo + 1, 1).Resize(height, 1).RowHeight = 15
-        DrawChart dataSheet, spec, panel("width"), gallery, band.Top + band.Height, band.Width, height * 15
+        gallery.Cells(rowNo + 1, lane).Resize(height, 1).RowHeight = 15
+        DrawChart dataSheet, spec, panel("width"), gallery, band.Top + band.Height, band.Width, height * 15, firstCol, lane
         rowNo = rowNo + height + 2
 nextPage:
     Next
@@ -539,11 +768,13 @@ nextPage:
         .Zoom = False
         .FitToPagesWide = 1
         .FitToPagesTall = False
-        .PrintArea = gallery.Range("A1:L" & (rowNo - 1)).Address
+        If result("pages").Count = 1 And result("pages")(1)("kind") = "fit" Then .FitToPagesTall = 1
+        ' Excel stores PrintArea as a sheet-scoped defined name. Standalone XLSX forbids names.
+        If Not standaloneXlsx Then .PrintArea = gallery.Range("A1:L" & (rowNo - 1)).Offset(0, lane - 1).Address
     End With
     On Error GoTo 0
 End Sub
-Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal folder As String, Optional ByVal tablesOnly As Boolean = False)
+Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal folder As String, Optional ByVal tablesOnly As Boolean = False, Optional ByVal standaloneXlsx As Boolean = False)
     Dim p As Variant, spec As Variant, ws As Worksheet, ix As Long, i As Long, w As Long, n As Long, col As Range
     Dim tmp As Workbook, path As String, msg As String, errNo As Long, origin As String
     On Error GoTo failed
@@ -573,15 +804,7 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
             col.AutoFit
             col.ColumnWidth = Application.Max(12, Application.Min(45, col.ColumnWidth + 2))
         Next
-        If n > 1 Then
-            With ws.Cells(2, 1).Resize(n - 1, w)
-                .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Signals") & """").Interior.Color = RGB(255, 192, 176)
-                .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Stable") & """").Interior.Color = RGB(173, 233, 221)
-                .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Unacceptable") & """").Interior.Color = RGB(255, 192, 176)
-                .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Acceptable") & """").Interior.Color = RGB(173, 233, 221)
-                .FormatConditions.Add(xlCellValue, xlEqual, "=""" & Tr("Conditionally acceptable") & """").Interior.Color = RGB(255, 233, 160)
-            End With
-        End If
+        ColorStatus ws, n, w
         For Each spec In p("charts")
             SmokeStep "chart-" & CStr(ix + 1)
             If Not tablesOnly And spec("extra").Exists("source") Then DrawChart ws, spec, w
@@ -591,9 +814,7 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
             Set tmp = Application.Workbooks.Add(xlWBATWorksheet)
             ws.Copy Before:=tmp.Worksheets(1)
             path = FreeFileName(folder, p("file"), ".xlsx")
-            tmp.SaveAs path, xlOpenXMLWorkbook
-            tmp.Close False
-            Set tmp = Nothing
+            SaveGenerated tmp, path, n
             Audit "split", "saved", 0, n
         End If
         ix = ix + 1
@@ -603,7 +824,7 @@ Public Sub Render(ByVal result As Dictionary, ByVal book As Workbook, ByVal fold
         Exit Sub
     End If
     SmokeStep "gallery"
-    ChartPages result, book
+    ChartPages result, book, standaloneXlsx:=standaloneXlsx
     book.Worksheets(1).Activate
     Exit Sub
 failed:
@@ -614,4 +835,141 @@ failed:
     If Not tmp Is Nothing Then tmp.Close False
     On Error GoTo 0
     Err.Raise errNo, origin, msg
+End Sub
+
+Public Sub RenderSnapshot(ByVal result As Dictionary, ByVal ws As Worksheet, ByVal lane As Long, ByVal tablesOnly As Boolean, ByVal folder As String, ByRef fishLane As Long, ByRef fishRows As Long)
+    Dim panel As Variant, spec As Variant, ix As Long, i As Long, w As Long, n As Long, chartRow As Long
+    Dim region As Range, tmp As Workbook, reason As String, code As Long
+    On Error GoTo failed
+    chartRow = 2
+    For Each panel In result("sheets")
+        w = panel("width")
+        n = panel("count")
+        Require lane + w - 1 <= ws.Columns.Count And n <= ws.Rows.Count, Tr("Report exceeds worksheet capacity")
+        For i = 0 To n - 1 Step 2000
+            PasteBlock ws, ix, i, w, lane
+        Next
+        Set region = ws.Cells(1, lane).Resize(n, w)
+        Select Case panel("name")
+        Case Tr("Frozen"): ws.CustomProperties.Add "EngTools1Frozen", region.Address
+        Case Tr("History"): ws.CustomProperties.Add "EngTools1History", region.Address
+        Case Tr("Baseline"): ws.CustomProperties.Add "EngTools1Baseline", region.Address
+        End Select
+        region.Rows(1).Interior.Color = Navy
+        region.Rows(1).Font.Color = vbWhite
+        region.Rows(1).Font.Bold = True
+        region.ColumnWidth = 16
+        region.Font.Size = 10
+        region.Rows(1).WrapText = True
+        region.Rows(1).Rows.AutoFit
+        region.Cells(1, 1).AddComment CStr(panel("name")) & " / " & Tr("Snapshot")
+        ColorStatus ws, n, w, lane
+        If Not tablesOnly Then
+            For Each spec In panel("charts")
+                If Not spec("extra").Exists("source") Then
+                    Require lane + w + 13 <= ws.Columns.Count, Tr("Report exceeds worksheet capacity")
+                    DrawChart ws, spec, w, ws, ws.Cells(chartRow, lane).Top, 520, 232, lane, lane + w + 1
+                    chartRow = chartRow + 20
+                End If
+            Next
+        End If
+        If Len(folder) > 0 And Len(panel("file")) > 0 Then
+            Set tmp = Application.Workbooks.Add(xlWBATWorksheet)
+            region.Copy Destination:=tmp.Worksheets(1).Range("A1")
+            Dim targetPath As String
+            targetPath = FreeFileName(folder, panel("file"), ".xlsx")
+            SaveGenerated tmp, targetPath, n
+            Audit "export", "saved", 0, n
+        End If
+        If panel("fish") Then
+            fishLane = lane
+            fishRows = n
+            lane = lane + 18
+        End If
+        lane = lane + w + 2
+        If chartRow > 2 Then lane = lane + 12
+        ix = ix + 1
+    Next
+    Exit Sub
+failed:
+    code = Err.Number
+    reason = Err.Description
+    If Not tmp Is Nothing Then tmp.Close False
+    Err.Raise code, "RenderSnapshot", reason
+End Sub
+
+Public Function StyleOutput(ByVal ws As Worksheet, ByVal inputs As Range, ByVal lane As Long, ByVal kind As String, ByVal live As Boolean, ByVal id As String) As Range
+    Dim first As Range, strip As Range
+    If id = "B13" Or id = "A10" Or id = "C10" Then
+        If Not inputs Is Nothing Then Set StyleOutput = inputs.Cells(1, 1)
+        Exit Function
+    End If
+    Set first = ws.Cells(1, lane)
+    If IsEmpty(first.Value2) Then Exit Function
+    Set StyleOutput = first
+    If kind = "audit" Or kind = "data" Then
+        Dim headingWidth As Long
+        headingWidth = 1
+        Do While lane + headingWidth <= ws.Columns.Count
+            If IsEmpty(ws.Cells(1, lane + headingWidth).Value2) Then Exit Do
+            headingWidth = headingWidth + 1
+        Loop
+        With first.Resize(1, headingWidth)
+            .Font.Size = 11
+            .Font.Bold = True
+            .Font.Color = vbWhite
+            .Interior.Color = RGB(19, 51, 79)
+            .WrapText = True
+            .Rows.AutoFit
+        End With
+    End If
+    If inputs Is Nothing Or lane < 3 Then Exit Function
+    ' Use one previously empty gutter column only on this new working sheet.
+    If lane - 2 < inputs.Column + inputs.Columns.Count Then Exit Function
+    Set strip = ws.Cells(1, lane - 2).Resize(5, 1)
+    If Application.CountA(strip) <> 0 Then Exit Function
+    strip.ColumnWidth = 26
+    strip.Font.Name = "Segoe UI"
+    strip.Font.Size = 10
+    strip.Font.Color = RGB(23, 56, 73)
+    strip.Interior.Color = RGB(241, 246, 250)
+    strip.WrapText = True
+    strip.NumberFormat = "@"
+    strip.Cells(1, 1).Value2 = Tr(id)
+    strip.Cells(1, 1).Font.Bold = True
+    strip.Cells(1, 1).Font.Size = 14
+    strip.Cells(1, 1).Font.Color = vbWhite
+    strip.Cells(1, 1).Interior.Color = RGB(19, 51, 79)
+    strip.Cells(2, 1).Value2 = Tr("output.source") & " / " & WorkTag(ws, "Family")
+    strip.Cells(3, 1).Value2 = Tr("output.working") & " / " & ws.Name
+    strip.Cells(4, 1).Value2 = IIf(live, Tr("output.live"), Tr("output.snapshot"))
+    ws.Hyperlinks.Add Anchor:=strip.Cells(5, 1), Address:="", SubAddress:="'" & Replace(ws.Name, "'", "''") & "'!" & inputs.Cells(1, 1).Address, TextToDisplay:=Tr("output.back_source")
+    If live Then
+        strip.ColumnWidth = 38
+        strip.Cells(1, 1).ShrinkToFit = True
+    Else
+        strip.Rows.AutoFit
+    End If
+    Set StyleOutput = strip.Cells(1, 1)
+End Function
+
+Public Sub ShowOutput(ByVal anchor As Range, ByVal owner As Workbook)
+    On Error GoTo unavailable
+    If Not (Application.ActiveWorkbook Is owner) Then Exit Sub
+    If Not (anchor.Parent.Parent Is owner) Then Exit Sub
+    If anchor.Parent.Visible <> xlSheetVisible Or Len(WorkTag(anchor.Parent, "Run")) = 0 Then Exit Sub
+    If anchor.EntireColumn.Hidden Or anchor.EntireRow.Hidden Then Exit Sub
+    Application.Goto Reference:=anchor, Scroll:=True
+    Exit Sub
+unavailable:
+    Audit "report", "navigation", Err.Number, 0
+End Sub
+
+Public Sub ValidationRedraw()
+    Dim ws As Worksheet
+    Set ws = Application.ActiveSheet
+    Require Len(ws.Parent.Path) = 0 And ws.Name = "A_01" And WorkTag(ws, "Mode") = "fish", "Synthetic fishbone only"
+    Require ws.Parent.Names("_ETValidation").RefersTo = "=146438", "Validation marker"
+    Require ws.Range("G1").Value2 = "6M" And ws.Range("H2").Value2 = ws.Range("B2").Value2, "Fishbone fixture"
+    DrawFish ws, 2, 7
 End Sub

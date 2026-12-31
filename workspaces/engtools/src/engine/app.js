@@ -90,17 +90,18 @@ function run(q){
  switch(mode){
  case "inspect":case "clean":inspect(a,mode==="clean");break;
  case "split":case "stack":case "unstack":reshape(a,mode);break;
- case "merge":case "compare":case "bom":join(a,b,mode);break;
+ case "merge":case "compare":case "bom":join(a,b,mode,q);break;
  case "combine":case "combineOpen":combine(q.files);break;
  case "workflow":workflow(q.files,q.saved);break;
  case "fill":fill(a);break;
- case "spc":case "capability":case "dashboard":case "update":control(a,mode,b,q.history?table(q.history):null,mode==="capability"&&q.tablesOnly===true);break;
- case "gage":gage(a);break;
+ case "spc":case "capability":case "dashboard":case "update":control(a,mode,b,q.history?table(q.history):null,mode==="capability"&&q.tablesOnly===true,q.quick===true&&mode==="capability");break;
+ case "gage":gage(a,q.quick===true);break;
  case "design":design();break;
  case "pareto":pareto(a);break;
  case "fish":fish(a);break;
  default:engineering(a,mode);
  }
+ if(q.linked===true)linkPanels();
  var info=sheet("Run Info","Parameter|Value");
  note("EngTools","1.0");note("Schema",2);note("Preset",q.name||"");note("Source",q.source||"");note("Time",new Date().toISOString());note("Command",mode);
  Object.keys(cfg).forEach(function(k){note(k,cfg[k]);});info.rows=info.rows.concat(notes);
@@ -121,7 +122,10 @@ function bridge(text){
  try{
   var q=JSON.parse(text);
   switch(q.op){
+   case "feature":return JSON.stringify(feature(q));
+   case "references":return JSON.stringify(changeReferences(q));
    case "sample":return JSON.stringify(sampleData(q.kind,q.seed));
+   case "grid":return JSON.stringify(linkedGrid(q));
    case "live":return JSON.stringify(liveSpec(q.size,q.count));
    case "init":labels=q.labels;return "OK";
    case "smoke":cfg={decimal:",",thousands:"no"};var comma=number("1,5")===1.5;cfg.decimal=".";return comma&&number("1.5")===1.5&&number("1,234")===null&&parseCSV('a,"b,c"')[0][1]==="b,c"&&norm("A")==="a"?"OK":"FAIL";
@@ -131,6 +135,7 @@ function bridge(text){
    case "csv":
     // Keep literal backslashes intact. Unicode escapes avoid VBA-JSON expanding LF to CRLF.
     return JSON.stringify(encodeCSV(q.rows)).replace(/\\(\\|n)/g,function(m,c){return c==="n"?"\\u000a":m;});
+   case "productivity":return JSON.stringify(etPlan(q));
    case "file":return JSON.stringify(readFileData(q));
    case "run":return JSON.stringify(run(q));
   }

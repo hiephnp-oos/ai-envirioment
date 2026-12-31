@@ -1,3 +1,10 @@
+## Ribbon and Help Center acceptance
+
+1. On the EngTools tab check Start, groups A through I and Support. Try a wide and a narrow window at 100% and 125% scaling. Excel can collapse groups as space decreases.
+2. Open group E and check the 23 tool results. Search for E13. Switch to Vietnamese and Simplified Chinese. Verify the selected ID stays put, the English name and instruction are bold, the translation is on a separate line and the title bar reads EngTools / Help Center.
+3. Open Help Center, search for A13 and check the AB12 and AB13 example. Use Up, Down, Page Up and Page Down in the search field. Clear the filter, move to the bottom, and select I20. Click both lines of a row. Check pinning, recent tools, example availability, no-match state and Cancel.
+4. Compare C01, C05, C10, D01, D04, D07, G03, G10 and G13 shortcuts with their finder entries using identical disposable selections. Check Cpk / Ppk and SPC / Xbar-R with the same examples as before. Keep a copy of the last passing add-in until validation finishes.
+
 ## Current Analysis entry points
 SPC / Xbar-R opens one small range dialog and adds an editable chart sheet adjacent to the source. Use Advanced SPC or Shift for the full report. Sample Data creates a fresh selected range in a new tab. Suggested practice steps are in QUICK-VI.md. Unambiguous Capability, Dashboard, MSA ANOVA and Pareto inputs bypass the picker. Hold Shift to choose mappings explicitly. Other reports remain snapshots.
 

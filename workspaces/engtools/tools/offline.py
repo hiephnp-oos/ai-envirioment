@@ -1,6 +1,9 @@
 """Assemble the separate Windows build kit. Never add native files to the source repo."""
 import hashlib
 import io
+import tempfile
+import subprocess
+import json
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile, ZipInfo
@@ -25,7 +28,15 @@ def verified(spec):
 def offline():
     assemble()
     dist = ROOT / 'dist'
-    dest = dist / 'EngTools-Windows-x64-Offline.zip'
+    final = dist / 'Engtools-v1.0.zip'
+    with tempfile.TemporaryDirectory(dir=dist) as temp:
+        staged = Path(temp) / final.name
+        populate(staged,dist)
+        staged.replace(final)
+    print(final, digest(final.read_bytes()))
+
+
+def populate(dest,dist):
     manifest = {}
 
     with ZipFile(dist / 'EngTools-v1.0-source.zip') as source, verified(PYTHON) as py, verified(WIN32) as wheel, ZipFile(dest, 'w') as archive:
@@ -50,16 +61,20 @@ def offline():
                 add('runtime/' + name, wheel.read(name))
         add('runtime/PROVENANCE.txt', ('CPython embeddable 3.13.17 and selected pywin32 311 modules. Original license files alongside modules.\n' +
             ''.join(url+'\nSHA256 '+sha+'\n' for url,sha in (PYTHON, WIN32))).encode())
+        try:
+            revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
+        except (OSError, subprocess.CalledProcessError):
+            revision = 'local source'
+        add('BUILD.json', json.dumps(dict(product='EngTools',version='1.0',source=revision,
+            baseline='a426d5609082',qa_full_baseline='a426d5609082',prior_source_sha256='22b7a6aa89719e924024cf56b0fd99691ce0e1d3fbf00820b8f9d4fadfa0f88f',
+            help_delta_sha256='4eb1a94bdbf948fed7d9c8b5765664ec14b176fc3d4593ab2712eed4b36a8bb4',
+            ribbon='Modular V2',qa_delta_sha256='aacfaf19557e76e7ea223dae9a14d562a926dede0351f6034aa16d8238756bce',
+            coverage='docs/validation/RunnerCoverage.csv',excel='PENDING',status='Excel validation candidate',seed_count=438,tool_count=146,xlam_sha256=None,regression='NOT RUN',payloads=len(manifest)),indent=2).encode())
         add('SHA256SUMS.txt', ''.join(f'{h}  {n}\n' for n,h in manifest.items()).encode())
 
     with ZipFile(dest) as z:
         need(z.testzip() is None, 'ZIP integrity')
         for name,h in manifest.items():
             need(digest(z.read(name)) == h, name)
-    checksum = hashlib.sha256(dest.read_bytes()).hexdigest()
-    dest.with_suffix('.zip.sha256').write_bytes((checksum+'  '+dest.name+'\n').encode())
-    print(dest, checksum)
-
-
 if __name__ == '__main__':
     offline()

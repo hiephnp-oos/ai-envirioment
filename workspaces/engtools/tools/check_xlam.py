@@ -13,10 +13,20 @@ def need(ok,reason):
 def xml(z,p):
     try:return ET.fromstring(z.read(p))
     except Exception as ex:raise ValueError(p+': '+str(ex)) from ex
+def icon(node):
+    base=ROOT/'src/ribbon'
+    key=node.get('id')
+    tag=node.get('tag','')
+    if re.fullmatch('[A-I][0-9]{2}',tag):
+        size='PNG32' if node.get('size')=='large' else 'PNG16'
+        return base/'v2'/size/(tag+'.png')
+    return base/'icons'/({'workspaceMenu':'settings','center':'help'}.get(key,key)+'.png')
+
 def ribbon(tree,source):
     need(tree.get("onLoad")=="Loaded" and "Public Sub Loaded(ByVal ui As Office.IRibbonUI)" in source,"onLoad")
     need(tree.tag=='{http://schemas.microsoft.com/office/2009/07/customui}customUI','customUI14 root')
     seen=set()
+    checked=set()
     for el in tree.iter():
         if 'id' in el.attrib:
             key=el.attrib['id'];need(key not in seen,'duplicate '+key);seen.add(key)
@@ -24,6 +34,12 @@ def ribbon(tree,source):
             if k=="onLoad":continue
             if not k.startswith(('on','get','loadImage')):continue
             tail={'onAction':'','getLabel':r'\s*,\s*ByRef \w+ As Variant','getEnabled':r'\s*,\s*ByRef \w+ As Variant'}
+            tail['getTitle']=tail['getLabel']
+            tail['getScreentip']=tail['getSupertip']=tail['getVisible']=tail['getPressed']=tail['getLabel']
+            if el.tag.endswith('}checkBox'):tail['onAction']=r'\s*,\s*ByVal \w+ As Boolean'
+            signature=(k,v,tail.get(k))
+            if signature in checked:continue
+            checked.add(signature)
             need(k in tail and re.fullmatch(r'\w+',v) and len(re.findall(r'^Public Sub '+v+r'\((?:ByVal )?\w+ As (?:Office\.)?IRibbonControl'+tail[k]+r'\)',source,re.I|re.M))==1,'callback '+k+' '+v)
     need(seen,'empty Ribbon')
 def source():
@@ -63,7 +79,7 @@ def check(path):
                 pixels=32 if el.get('size')=='large' else 16
                 png=z.read(part)
                 need(png[:8]==bytes.fromhex('89504e470d0a1a0a') and png[16:24]==pixels.to_bytes(4,'big')*2 and png[25]==6,part+' expected RGBA PNG')
-                need(png==(ROOT/'src/ribbon/icons'/(el.get('id')+'.png')).read_bytes(),part+' unexpected icon')
+                need(png==icon(el).read_bytes(),part+' unexpected icon')
 
 CONTENT='http://schemas.openxmlformats.org/package/2006/content-types'
 RIBBON='customUI/customUI14.xml'
@@ -81,12 +97,12 @@ def embed(src,dst):
     rels=ET.Element('{'+REL+'}Relationships')
     assets={}
     for node in tree.iter():
-        if node.tag.split('}')[-1] not in ('menu','button'):continue
+        if not node.get('image'):continue
         name=node.attrib['id']
         need(re.fullmatch(r'[A-Za-z0-9_]+',name) and node.get('image')=='ico_'+name,name+' missing image')
         relative='images/'+name+'.png'
         ET.SubElement(rels,'{'+REL+'}Relationship',Id='ico_'+name,Type=IMAGES,Target=relative)
-        assets['customUI/'+relative]=(ROOT/'src/ribbon/icons'/(name+'.png')).read_bytes()
+        assets['customUI/'+relative]=icon(node).read_bytes()
     with ZipFile(src) as a:
         need(not any('signature' in n.lower() for n in a.namelist()),'Signed package: use an unsigned build')
         root=xml(a,'_rels/.rels')

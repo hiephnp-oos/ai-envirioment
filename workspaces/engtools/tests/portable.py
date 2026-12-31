@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 from openpyxl import Workbook,load_workbook
 sys.path.insert(0,'tools')
 from check_xlam import check,embed,MAIN,ROOT,REL,UI,ribbon,source
-from build import payloads
+from build import payloads, validate_payloads
 def check_negative(stream):
     try:check(stream)
     except (ValueError,KeyError,zipfile.BadZipFile):return
@@ -31,15 +31,15 @@ def package_tests(real=None):
             with zipfile.ZipFile(dest) as z:parts={k:z.read(k) for k in z.namelist()}
     check(archive(parts));check_negative(archive(parts,True))
     ui='customUI/customUI14.xml'
-    for k,old,new in [('[Content_Types].xml',MAIN,'application/vnd.ms-excel.sheet.macroEnabled.main+xml'),('_rels/.rels',ui,'missing.xml'),(ui,'ButtonLabel','BogusCallback'),(ui,'id="save"','id="newrun"'),(ui,'image="ico_save"','image="missing"') if b'ico_save' in parts[ui] else (ui,'id="save"','id="save" image="missing"'),('xl/_rels/workbook.xml.rels','vbaProject.bin','gone.bin')]:
+    for k,old,new in [('[Content_Types].xml',MAIN,'application/vnd.ms-excel.sheet.macroEnabled.main+xml'),('_rels/.rels',ui,'missing.xml'),(ui,'ButtonLabel','BogusCallback'),(ui,'id="goA01"','id="goA02"'),(ui,'image="ico_goA01"','image="missing"') if b'ico_goA01' in parts[ui] else (ui,'id="goA01"','id="goA01" image="missing"'),('xl/_rels/workbook.xml.rels','vbaProject.bin','gone.bin')]:
         assert old.encode() in parts[k],old
         check_negative(archive({**parts,k:parts[k].replace(old.encode(),new.encode())}))
     check_negative(archive({**parts,ui:b'<'}));check_negative(archive({**parts,'xl/vbaProject.bin':b''}))
     check_negative(archive({k:v for k,v in parts.items() if k!='xl/vbaProject.bin'}))
-    if b'ico_menuRun' in parts[ui]:
-        png='customUI/images/menuRun.png'
+    if b'ico_groupA' in parts[ui]:
+        png='customUI/images/groupA.png'
         check_negative(archive({k:v for k,v in parts.items() if k!=png}))
-        check_negative(archive({**parts,png:parts['customUI/images/newrun.png']}))
+        check_negative(archive({**parts,png:parts['customUI/images/goA01.png']}))
         check_negative(archive({**parts,png:b'broken image'}))
         check_negative(archive({**parts,'[Content_Types].xml':parts['[Content_Types].xml'].replace(b'image/png',b'image/svg')}))
         print('Four icon rejection checks passed')
@@ -58,6 +58,20 @@ def check_string_bridge(module):
         assert count*2<=0x7fffffff
     print('VBA string bridge static regression check passed')
 
+def linked_binding_checks():
+    runtime = Path('src/vba/Runtime.bas').read_text('ascii')
+    linked = Path('src/vba/Linked.bas').read_text('ascii')
+    build = Path('tools/build.py').read_text()
+    assert 'CurrentRegion' not in runtime
+    assert 'assetSheet.Range("F1").Value2' in runtime and "sheet.Range('F1').Value2=len(rows)" in build
+    assert 'If Len(engineScript) = 0 Then' in runtime
+    assert 'gridStatus = "returned"' in runtime and 'Err.Description' in runtime.split('Public Function ETGrid(')[1]
+    bind = linked.split('Public Sub BindGrid(')[1].split('End Sub')[0]
+    assert bind.index('probeResult = ETGrid(') < bind.index('zone.FormulaArray') < bind.index('zone.Calculate')
+    assert 'If gridStatus <> "not called" Then Exit For' in bind
+    assert 'HasArray' in bind and 'zone.Value2 =' not in bind
+    print('Static ETGrid asset loading, formula binding and diagnostic guards passed')
+
 def progress_checks():
     from progress import follow
     with tempfile.TemporaryDirectory() as d:
@@ -72,10 +86,80 @@ def progress_checks():
         assert events==['Excel VBA / begin-inspection','Excel VBA / capture-range','Excel VBA / chart-5']
     print('Stage reporting, sanitization and interruption checks passed')
 
+def declarations():
+    from vba_check import check_modules, check_declarations
+    files,entries = check_modules(ROOT)
+    with tempfile.TemporaryDirectory() as folder:
+        sample = Path(folder)/'Runtime.bas'
+        for code, reason in [
+            ('Require (folder.Attributes And 1024) = 0, "Unsupported folder link"', 'ambiguous Require'),
+            ('Require (item.Attributes And 1024) = 0, "Unsupported file link"', 'ambiguous Require'),
+            ('If active Then require (flags And 1024) <> 0, "link"', 'ambiguous Require'),
+            ('Private Function AssetTable() As Variant\nEnd Function\nPrivate rooted As Boolean','after procedure'),
+            ('Dim tab As Worksheet','reserved VBA'),
+            ('Public Function ReferencePreview(ByVal area As Range) As Collection\n'
+             'Set ReferencePreview = response("formulas")\n'
+             'If MsgBox(ReferencePreview(1)(3)) <> vbOK Then Err.Raise 18\nEnd Function',
+             'ambiguous result indexing'),
+            ('Public Sub Loaded()\nEnd Sub\nPublic Sub loaded()','duplicate public')
+        ]:
+            sample.write_text(code)
+            try:
+                check_declarations([sample])
+            except ValueError as exc:
+                assert reason in str(exc)
+            else:
+                raise AssertionError(code)
+        sample.write_text('Private rooted As Boolean\nPublic Sub Paint()\nSheet1.Tab.Color = 0\nEnd Sub')
+        assert 'paint' in check_declarations([sample])
+        sample.write_text('Call Require((folder.Attributes And 1024) = 0, "Unsupported folder link")\n'
+                          'Require (Len(name) = 0), "allowed"\n'
+                          'If (item.Attributes And 1024) = 0 Then Visit item\n'
+                          'Debug.Print "Require (x And 1024) = 0, why"')
+        check_declarations([sample])
+        intake = (ROOT / 'src/vba/InputData.bas').read_text('ascii')
+        for obj, kind in [('folder', 'folder'), ('item', 'file')]:
+            guard = f'Call Require(({obj}.Attributes And 1024) = 0, "Unsupported {kind} link")'
+            assert intake.count(guard) == 1, guard
+    print(f'VBA declarations passed for {files} files, {entries} public procedures and negative cases')
+
+
+def ribbon_startup_checks():
+    # VBA evaluates all arguments, including error text on a successful Require.
+    code = source()
+    def body(name):
+        match = re.search(r'(?ims)^Public (Function|Sub) ' + name + r'\(.*?^End \1', code)
+        assert match, name
+        return match[0]
+    for name in ('Home', 'Preference', 'UiLanguage', 'Audit', 'CachedLabel'):
+        assert not re.search(r'(?i)\bTr\s*\(', body(name)), name + ' re-enters Ribbon translation'
+    tr = body('Tr')
+    assert tr.index('UiLanguage()') < tr.index('For i =') < tr.index('Next') < tr.index('Set labels =')
+    assert tr.count('UiLanguage()') == 1
+    print('Ribbon startup static checks passed: language lookup, label cache and nonrecursive logging')
+
+def family_startup_checks():
+    code = Path("src/vba/Working.bas").read_text("ascii")
+    start = code.split("Public Sub StartWork(")[1].split("End Sub")[0]
+    assert "familyID = anchor.CodeName" not in start, "Blank CodeName can match an untagged original"
+    assert start.index("Require Len(familyID) > 0") < start.index("For Each item In")
+    assert 'Require Len(WorkTag(member, "Run")) > 0' in start
+    assert 'FamilyKey(anchor.CodeName, anchor.Name)' in start
+    print("Working family guards passed for missing CodeName and malformed run tags")
+
 def static():
+    family_startup_checks()
+    ribbon_startup_checks()
+    declarations()
     progress_checks()
+    subprocess.run([sys.executable, 'tests/excel_busy.py'], check=True)
+    linked_binding_checks()
     check_string_bridge(Path("src/vba/Runtime.bas").read_text("ascii"))
-    s=source();assert 'VBProject' not in s and 'Shell(' not in s
+    s=source()
+    # HasVBProject is a Boolean safety check. Project access remains build-only.
+    forbidden=re.compile(r'\b(?:VBProject|ActiveVBProject|VBComponents|VBE|Shell)\b',re.I)
+    assert all(forbidden.search(t) for t in ['book.vbproject','editor.ActiveVBProject','Shell ("x")'])
+    assert not forbidden.search(s+'\n'+'\n'.join(p.read_text('ascii') for p in Path('src/forms').glob('*.vba')))
     for p in [*Path('src/vba').glob('*.bas'),*Path('src/forms').glob('*.vba')]:
         module=p.read_text('ascii');assert module.startswith('Option Explicit')
         assert max(map(len,module.splitlines()))<1023
@@ -100,27 +184,133 @@ def static():
     keys=json.loads(subprocess.check_output(['node','-e',"""const fs=require('fs'),vm=require('vm'),ctx=vm.createContext({});vm.runInContext(fs.readFileSync('src/engine/app.js','utf8'),ctx);console.log(JSON.stringify([...Object.keys(ctx.defaults),...Object.values(ctx.schema).flatMap(Object.keys)]))"""]))
     assert all("opt_"+key in labels for key in keys)
     print("Picker fields, captions and form bounds checked")
-    assert all(v['en'] and v['vi']==v['zh-Hans']=='' for v in labels.values())
+    assert all(v['en'] and set(v)=={'en','vi','zh-Hans'} for v in labels.values())
     tree=ET.parse('src/ribbon/customUI14.xml').getroot();ribbon(tree,s)
-    for elem in tree.iter():
-        if elem.get('id'):assert elem.get('id') in labels
-    menus=tree.findall('.//{*}menu')
+    from ribbon_v2 import mapping,generate,layout
+    xml,translations=generate()
+    assert Path('src/ribbon/customUI14.xml').read_text()==xml
+    assert translations==json.loads(Path('src/ribbon/v2/labels.json').read_text())
+    labels.update(translations)
+    tabs=tree.findall('.//{*}tab')
+    assert len(tabs)==5 and not tabs[0].get('getVisible')
+    assert not layout['default_optional_tabs']
+    assert all(t.get('getVisible')=='WorkspaceState' for t in tabs[1:])
+    assert [len(t.findall('.//{*}button')) for t in tabs[1:]]==[46,34,44,39]
+    footers=json.loads(Path('src/ribbon/v2/GroupLabels.json').read_text('utf8'))
+    groups=tree.findall('.//{*}group')
+    assert len(groups)==len(footers)==35 and {g.get('id') for g in groups}==set(footers)
+    assert all(g.get('getLabel')=='ButtonLabel' and labels[g.get('id')]==footers[g.get('id')] for g in groups)
+    assert all(e.get('id') in labels for e in tree.iter() if e.get('getLabel'))
+    assert len(tabs[0].findall('.//{*}menu'))==10
+    assert len(tree.findall('.//{*}checkBox'))==7
     buttons=tree.findall('.//{*}button')
-    assert len(menus)==7 and len(buttons)==53
-    assert {node.get('image') for node in menus+buttons}=={'ico_'+p.stem for p in Path('src/ribbon/icons').glob('*.png')}
-    assert all(m.get('size')=='large' for m in menus)
-    ids={b.get("id") for b in buttons}
+    tools=[b for b in buttons if re.fullmatch('[A-I][0-9]{2}',b.get('tag',''))]
+    for prefix in ('quick','direct','go'):
+        expected=[k for k,r in mapping.items() if prefix!='quick' or r['main_shortcut']=='True']
+        selected=[b for b in tools if b.get('id').startswith(prefix)]
+        assert sorted(b.get('tag') for b in selected)==sorted(expected)
+        for b in selected:
+            k=b.get('tag')
+            assert b.get('id')==prefix+k and b.get('image')=='ico_'+prefix+k
+            assert b.get('size','normal')==(mapping[k]['optional_size'] if prefix=='direct' else 'normal')
+            assert all(k not in label and label.strip() for label in labels[prefix+k].values())
+    assert len(tools)==353 and all(b.get('onAction')=='Click' and b.get('getEnabled')=='Enabled' for b in tools)
+    cmd=Path('src/vba/Commands.bas').read_text()
+    assert 'Dispatch "go" & ctl.Tag' in cmd and 'OpenTemplate' not in cmd
     template_ids={'T%02d'%i for i in range(1,21)}
-    direct={'samples','newrun','save','preset','help','rangePdf','rangeCsv','pdf','csv'}
-    cmd=Path("src/vba/Commands.bas").read_text()
-    assert all('"'+k+'"' in cmd for k in direct) and 'Like "T##"' in cmd
     assert {p.stem for p in Path("templates").glob("*.xlsx")}==template_ids
-    modes=json.loads(subprocess.check_output(['node','-e',"""const fs=require('fs'),vm=require('vm'),ctx=vm.createContext({});vm.runInContext(fs.readFileSync('src/engine/app.js','utf8'),ctx);console.log(JSON.stringify(Object.keys(ctx.schema)))"""]))
-    assert ids==template_ids|direct|(set(modes)-{'inspect'}) and len(ids)==53
-    print('53 command IDs resolved to VBA routes, templates or engine configuration')
-    print('All seven menus and 53 commands mapped to icons')
-    engine,*assets=list(payloads());assert len(assets)==20
-    for key in re.findall(r'\b(?:Tr|T|rowLabels|note|sheet)\("([^"]+)"',s+engine[1]):
+    retired=template_ids|set("bom tolerance convert spec oee".split())
+    assert not {b.get('id') for b in buttons} & retired
+    assert 'toolID = Right$(action, 3)' in cmd
+    assets=list(payloads())
+    validate_payloads(assets)
+    for i in range(len(assets)):
+        try:validate_payloads(assets[:i]+assets[i+1:])
+        except ValueError:pass
+        else:raise AssertionError("Accepted missing asset")
+    assert 'build.validate_payloads(build.payloads())' in Path('tools/runtime_check.py').read_text()
+    engine,registry,examples=assets[:3]
+    approved=Path('src/ribbon/v2/HelpContentDelta.json').read_bytes()
+    assert hashlib.sha256(approved).hexdigest()=='9865f4beedb2a38faa371fa3004beee79d8ddc4899aea5abec43b60bb85f0626'
+    assert hashlib.sha256(Path('src/ribbon/v2/GroupLabels.json').read_bytes()).hexdigest()=='2b496fa15f8ce11398f228dbc12f2899702ddb4ef1e51a0c6a076e63e66e8254'
+    assert assets[3][1]==Path('src/ribbon/v2/RibbonTooltips.json').read_text('utf8')
+    previews=dict(assets[4:])
+    titles=json.loads(registry[1])
+    lessons=json.loads(Path('src/ribbon/v2/HelpContentDelta.json').read_text('utf8'))
+    assert len(previews)==len(lessons['tools'])==146
+    old_invalid=grids=mode_count=0
+    affected=set()
+    for tool in lessons['tools']:
+        assert titles[tool['id']]['Title']==[tool['title'][k] for k in ('en','vi','zh-Hans')]
+        lesson=json.loads(previews['Help'+tool['id']])
+        assert 'validationStatus' not in lesson
+        for lang,idx in (('vi',1),('zh-Hans',2)):
+            mode_count+=1
+            assert all(titles[tool['id']]['Sections'][i][idx].strip() for i in (1,3))
+            for words in [tool['title'],lesson['purpose'],lesson['quickUse'],lesson['example'].get('note',tool['title'])]:
+                assert words['en'].strip() and words[lang].strip()
+            for block in lesson['example']['before']+lesson['example']['after']:
+                if 'title' in block:assert block['title']['en'].strip() and block['title'][lang].strip()
+        for field in ('purpose','quickUse','input','output'):
+            assert lesson[field]==tool[field] and all(lesson[field][lang].strip() for lang in ('en','vi','zh-Hans'))
+        for side in ('before','after'):
+            assert lesson['example'][side]
+            for b in lesson['example'][side]:
+                if b['type']=='chart':
+                    assert b['description'] and all(0<=x<x+w<=216 and 0<=y<y+h<=72 for x,y,w,h,c in b['shapes'])
+                elif b['type'] in ('table','heatmap'):
+                    grids+=1
+                    assert len(b['grid'])==len(b['rows'])
+                    cols=max(len(row) for row in b['rows'])
+                    for lang in ('vi','zh-Hans'):
+                        assert tool['title'][lang] and lesson['purpose'][lang] and lesson['quickUse'][lang]
+                        for size,cells in b['grid']:
+                            for j,_,_,span in cells:
+                                if lang=='vi' and j>=b['grid'][0][0]:
+                                    old_invalid+=1
+                                    affected.add(tool['id'])
+                                x=216*j/cols
+                                width=(216-x if j==size-1 else 216/cols)-1
+                                assert span>0 and 0<width and x+width<=216,(tool['id'],lang,j,width)
+                    for row,(size,cells) in zip(b['rows'],b['grid']):
+                        assert size==len(row) and all(str(row[j])==text for j,text,_,_ in cells)
+                else:assert b['type']=='fishbone' and b['branches']
+    assert mode_count==292
+    assert (grids,old_invalid,len(affected))==(285,24,14)
+    form=Path('src/forms/ToolFinder.vba').read_text()
+    assert 'If row(1) > cols Then cols = row(1)' in form and 'cols = block("grid")(1)(1)' not in form
+    assert 'For secondaryIndex = 0 To 1' in Path('src/vba/Acceptance.bas').read_text()
+    print("285 grids per language pair, 24 prior invalid widths reproduced, zero after correction")
+    print("146 bilingual Help previews and 19 localized footers verified")
+    catalog=json.loads(registry[1])
+    tables=json.loads(examples[1])
+    core={k for k,v in catalog.items() if v['Route']=='feature'}
+    assert len(core)==70 and core<=tables.keys()
+    assert set(tables)=={k for k,v in catalog.items() if v['Example']=='table'}
+    assert sum(bool(v['Example']) for v in catalog.values())>=122
+    assert all(len(v['Sections'])==5 and all(len(a)==3 and all(a) for a in v['Sections']) for v in catalog.values())
+    assert len(catalog)==146 and registry[0]=='Catalog'
+    assert all(len(set(v['Title']))>=1 and len(v['Help'])==3 and all(v['Help']) and v['Route'] not in retired for v in catalog.values())
+    assert {k:v['Route'] for k,v in catalog.items()}=={k:v['route'] for k,v in mapping.items()}
+    assert all(k in v['Search'] and all(v['Guide']) and len(v['Guide'])==3 for k,v in catalog.items())
+    for i,locale in enumerate(('en','vi','zh-Hans')):
+        manual=Path('docs/validation/Help-'+locale+'.md').read_text('utf8')
+        for v in catalog.values():
+            assert v['Help'][i] in manual
+            assert '**'+v['Guide'][0]+'**' in v['Help'][i] and v['Guide'][i] in v['Help'][i]
+    spec=json.loads(Path('src/forms/ToolFinder.json').read_text())
+    ui=Path('src/forms/ToolFinder.vba').read_text()
+    assert 'Me.Caption = "EngTools  /  Help Center"' in ui
+    assert 'primary.Font.Bold = selected' in ui and 'PairLines y, content("quickUse")' in ui and 'Details.ScrollBars = 2' in ui and 'HelpTopic' not in ui
+    for i,(_,name,x,y,w,h) in enumerate(spec['controls']):
+        assert 0<=x<x+w<=spec['Width']-12 and 0<=y<y+h<=spec['Height']-30
+        for _,other,a,b,c,d in spec['controls'][:i]:
+            assert x+w<=a or a+c<=x or y+h<=b or b+d<=y,(name,other)
+        if name.startswith(('English','LocalName')) and name[-1].isdigit():
+            assert 'Sub '+name+'_Click()' in ui
+    print("146 trilingual guides, bilingual headings, clickable rows and control bounds checked")
+    print("343 mapped Ribbon controls, 5 tabs, 146 catalog items, 25 retired commands excluded")
+    for key in re.findall(r'\b(?:Tr|CachedLabel|T|rowLabels|note|sheet)\("([^"]+)"',s+engine[1]):
         assert key in labels,key
     assert not re.search(r'\b(?:MsgBox|InputBox)\s*\(?\s*"',s)
     for p in Path('templates').glob('*.xlsx'):
@@ -159,6 +349,15 @@ if __name__=='__main__':
           if n=='xl/workbook.xml':b=re.sub(rb'(<sheet [^>]+/>)(<sheet [^>]+/>)',rb'\2\1',b)
           target.writestr(n,b)
         subprocess.run(['node','tests/capability.cjs'],check=True)
+        subprocess.run(['node','tests/waves.cjs'],check=True)
+        subprocess.run([sys.executable,'tests/routes.py'],check=True)
+        subprocess.run([sys.executable,'tests/qa_delta.py'],check=True)
+        subprocess.run([sys.executable,'tests/boundaries.py'],check=True)
+        subprocess.run([sys.executable,'tests/runner.py'],check=True)
+        subprocess.run([sys.executable,'tests/windows90.py'],check=True)
+        subprocess.run([sys.executable,'tests/benchmarks.py'],check=True)
+        subprocess.run(['node','tests/dashboard.cjs'],check=True)
+        subprocess.run(['node','tests/linked.cjs'],check=True)
         subprocess.run(['node','tests/audit.cjs','',ordered],check=True)
         bad=Path(d)/'macro.zip';bad.write_bytes(archive({**parts,'xl/macrosheets/sheet1.xml':'<untrusted/>'}).getvalue())
         subprocess.run(['node','tests/engine.js',f,bad],check=True)
