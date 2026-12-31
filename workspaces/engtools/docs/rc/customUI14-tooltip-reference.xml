@@ -1,0 +1,407 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Loaded">
+  <ribbon>
+    <tabs>
+      <tab id="engTab" getLabel="ButtonLabel">
+        <group id="bandA" getLabel="ButtonLabel">
+          <menu id="groupA" getLabel="ButtonLabel" size="large" image="ico_groupA" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goA01" getLabel="ButtonLabel" tag="A01" image="ico_goA01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA02" getLabel="ButtonLabel" tag="A02" image="ico_goA02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA03" getLabel="ButtonLabel" tag="A03" image="ico_goA03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA04" getLabel="ButtonLabel" tag="A04" image="ico_goA04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA05" getLabel="ButtonLabel" tag="A05" image="ico_goA05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA06" getLabel="ButtonLabel" tag="A06" image="ico_goA06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA07" getLabel="ButtonLabel" tag="A07" image="ico_goA07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA08" getLabel="ButtonLabel" tag="A08" image="ico_goA08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA09" getLabel="ButtonLabel" tag="A09" image="ico_goA09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA10" getLabel="ButtonLabel" tag="A10" image="ico_goA10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA11" getLabel="ButtonLabel" tag="A11" image="ico_goA11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA12" getLabel="ButtonLabel" tag="A12" image="ico_goA12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA13" getLabel="ButtonLabel" tag="A13" image="ico_goA13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA14" getLabel="ButtonLabel" tag="A14" image="ico_goA14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA15" getLabel="ButtonLabel" tag="A15" image="ico_goA15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goA16" getLabel="ButtonLabel" tag="A16" image="ico_goA16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickA05" getLabel="ButtonLabel" tag="A05" image="ico_quickA05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickA10" getLabel="ButtonLabel" tag="A10" image="ico_quickA10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickA04" getLabel="ButtonLabel" tag="A04" image="ico_quickA04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="bandB" getLabel="ButtonLabel">
+          <menu id="groupB" getLabel="ButtonLabel" size="large" image="ico_groupB" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goB01" getLabel="ButtonLabel" tag="B01" image="ico_goB01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB02" getLabel="ButtonLabel" tag="B02" image="ico_goB02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB03" getLabel="ButtonLabel" tag="B03" image="ico_goB03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB04" getLabel="ButtonLabel" tag="B04" image="ico_goB04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB05" getLabel="ButtonLabel" tag="B05" image="ico_goB05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB06" getLabel="ButtonLabel" tag="B06" image="ico_goB06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB07" getLabel="ButtonLabel" tag="B07" image="ico_goB07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB08" getLabel="ButtonLabel" tag="B08" image="ico_goB08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB09" getLabel="ButtonLabel" tag="B09" image="ico_goB09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB10" getLabel="ButtonLabel" tag="B10" image="ico_goB10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB11" getLabel="ButtonLabel" tag="B11" image="ico_goB11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB12" getLabel="ButtonLabel" tag="B12" image="ico_goB12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB13" getLabel="ButtonLabel" tag="B13" image="ico_goB13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB14" getLabel="ButtonLabel" tag="B14" image="ico_goB14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB15" getLabel="ButtonLabel" tag="B15" image="ico_goB15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goB16" getLabel="ButtonLabel" tag="B16" image="ico_goB16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickB01" getLabel="ButtonLabel" tag="B01" image="ico_quickB01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickB04" getLabel="ButtonLabel" tag="B04" image="ico_quickB04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickB07" getLabel="ButtonLabel" tag="B07" image="ico_quickB07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="bandC" getLabel="ButtonLabel">
+          <menu id="groupC" getLabel="ButtonLabel" size="large" image="ico_groupC" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goC01" getLabel="ButtonLabel" tag="C01" image="ico_goC01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC02" getLabel="ButtonLabel" tag="C02" image="ico_goC02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC03" getLabel="ButtonLabel" tag="C03" image="ico_goC03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC04" getLabel="ButtonLabel" tag="C04" image="ico_goC04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC05" getLabel="ButtonLabel" tag="C05" image="ico_goC05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC06" getLabel="ButtonLabel" tag="C06" image="ico_goC06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC07" getLabel="ButtonLabel" tag="C07" image="ico_goC07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC08" getLabel="ButtonLabel" tag="C08" image="ico_goC08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC09" getLabel="ButtonLabel" tag="C09" image="ico_goC09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC10" getLabel="ButtonLabel" tag="C10" image="ico_goC10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC11" getLabel="ButtonLabel" tag="C11" image="ico_goC11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goC12" getLabel="ButtonLabel" tag="C12" image="ico_goC12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickC01" getLabel="ButtonLabel" tag="C01" image="ico_quickC01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickC05" getLabel="ButtonLabel" tag="C05" image="ico_quickC05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickC06" getLabel="ButtonLabel" tag="C06" image="ico_quickC06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="bandD" getLabel="ButtonLabel">
+          <menu id="groupD" getLabel="ButtonLabel" size="large" image="ico_groupD" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goD01" getLabel="ButtonLabel" tag="D01" image="ico_goD01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD02" getLabel="ButtonLabel" tag="D02" image="ico_goD02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD03" getLabel="ButtonLabel" tag="D03" image="ico_goD03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD04" getLabel="ButtonLabel" tag="D04" image="ico_goD04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD05" getLabel="ButtonLabel" tag="D05" image="ico_goD05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD06" getLabel="ButtonLabel" tag="D06" image="ico_goD06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD07" getLabel="ButtonLabel" tag="D07" image="ico_goD07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD08" getLabel="ButtonLabel" tag="D08" image="ico_goD08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD09" getLabel="ButtonLabel" tag="D09" image="ico_goD09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD10" getLabel="ButtonLabel" tag="D10" image="ico_goD10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD11" getLabel="ButtonLabel" tag="D11" image="ico_goD11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD12" getLabel="ButtonLabel" tag="D12" image="ico_goD12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD13" getLabel="ButtonLabel" tag="D13" image="ico_goD13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD14" getLabel="ButtonLabel" tag="D14" image="ico_goD14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goD15" getLabel="ButtonLabel" tag="D15" image="ico_goD15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickD01" getLabel="ButtonLabel" tag="D01" image="ico_quickD01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickD04" getLabel="ButtonLabel" tag="D04" image="ico_quickD04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickD07" getLabel="ButtonLabel" tag="D07" image="ico_quickD07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="bandE" getLabel="ButtonLabel">
+          <menu id="groupE" getLabel="ButtonLabel" size="large" image="ico_groupE" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goE01" getLabel="ButtonLabel" tag="E01" image="ico_goE01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE02" getLabel="ButtonLabel" tag="E02" image="ico_goE02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE03" getLabel="ButtonLabel" tag="E03" image="ico_goE03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE04" getLabel="ButtonLabel" tag="E04" image="ico_goE04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE05" getLabel="ButtonLabel" tag="E05" image="ico_goE05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE06" getLabel="ButtonLabel" tag="E06" image="ico_goE06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE07" getLabel="ButtonLabel" tag="E07" image="ico_goE07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE08" getLabel="ButtonLabel" tag="E08" image="ico_goE08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE09" getLabel="ButtonLabel" tag="E09" image="ico_goE09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE10" getLabel="ButtonLabel" tag="E10" image="ico_goE10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE11" getLabel="ButtonLabel" tag="E11" image="ico_goE11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE12" getLabel="ButtonLabel" tag="E12" image="ico_goE12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE13" getLabel="ButtonLabel" tag="E13" image="ico_goE13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE14" getLabel="ButtonLabel" tag="E14" image="ico_goE14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE15" getLabel="ButtonLabel" tag="E15" image="ico_goE15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE16" getLabel="ButtonLabel" tag="E16" image="ico_goE16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE17" getLabel="ButtonLabel" tag="E17" image="ico_goE17" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE18" getLabel="ButtonLabel" tag="E18" image="ico_goE18" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE19" getLabel="ButtonLabel" tag="E19" image="ico_goE19" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE20" getLabel="ButtonLabel" tag="E20" image="ico_goE20" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE21" getLabel="ButtonLabel" tag="E21" image="ico_goE21" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE22" getLabel="ButtonLabel" tag="E22" image="ico_goE22" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goE23" getLabel="ButtonLabel" tag="E23" image="ico_goE23" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickE02" getLabel="ButtonLabel" tag="E02" image="ico_quickE02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickE03" getLabel="ButtonLabel" tag="E03" image="ico_quickE03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickE13" getLabel="ButtonLabel" tag="E13" image="ico_quickE13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="bandF" getLabel="ButtonLabel">
+          <menu id="groupF" getLabel="ButtonLabel" size="large" image="ico_groupF" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goF01" getLabel="ButtonLabel" tag="F01" image="ico_goF01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF02" getLabel="ButtonLabel" tag="F02" image="ico_goF02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF03" getLabel="ButtonLabel" tag="F03" image="ico_goF03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF04" getLabel="ButtonLabel" tag="F04" image="ico_goF04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF05" getLabel="ButtonLabel" tag="F05" image="ico_goF05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF06" getLabel="ButtonLabel" tag="F06" image="ico_goF06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF07" getLabel="ButtonLabel" tag="F07" image="ico_goF07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF08" getLabel="ButtonLabel" tag="F08" image="ico_goF08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF09" getLabel="ButtonLabel" tag="F09" image="ico_goF09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF10" getLabel="ButtonLabel" tag="F10" image="ico_goF10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF11" getLabel="ButtonLabel" tag="F11" image="ico_goF11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF12" getLabel="ButtonLabel" tag="F12" image="ico_goF12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF13" getLabel="ButtonLabel" tag="F13" image="ico_goF13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF14" getLabel="ButtonLabel" tag="F14" image="ico_goF14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF15" getLabel="ButtonLabel" tag="F15" image="ico_goF15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goF16" getLabel="ButtonLabel" tag="F16" image="ico_goF16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickF01" getLabel="ButtonLabel" tag="F01" image="ico_quickF01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickF03" getLabel="ButtonLabel" tag="F03" image="ico_quickF03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickF05" getLabel="ButtonLabel" tag="F05" image="ico_quickF05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="bandG" getLabel="ButtonLabel">
+          <menu id="groupG" getLabel="ButtonLabel" size="large" image="ico_groupG" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goG01" getLabel="ButtonLabel" tag="G01" image="ico_goG01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG02" getLabel="ButtonLabel" tag="G02" image="ico_goG02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG03" getLabel="ButtonLabel" tag="G03" image="ico_goG03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG04" getLabel="ButtonLabel" tag="G04" image="ico_goG04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG05" getLabel="ButtonLabel" tag="G05" image="ico_goG05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG06" getLabel="ButtonLabel" tag="G06" image="ico_goG06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG07" getLabel="ButtonLabel" tag="G07" image="ico_goG07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG08" getLabel="ButtonLabel" tag="G08" image="ico_goG08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG09" getLabel="ButtonLabel" tag="G09" image="ico_goG09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG10" getLabel="ButtonLabel" tag="G10" image="ico_goG10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG11" getLabel="ButtonLabel" tag="G11" image="ico_goG11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG12" getLabel="ButtonLabel" tag="G12" image="ico_goG12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG13" getLabel="ButtonLabel" tag="G13" image="ico_goG13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG14" getLabel="ButtonLabel" tag="G14" image="ico_goG14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG15" getLabel="ButtonLabel" tag="G15" image="ico_goG15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goG16" getLabel="ButtonLabel" tag="G16" image="ico_goG16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickG03" getLabel="ButtonLabel" tag="G03" image="ico_quickG03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickG10" getLabel="ButtonLabel" tag="G10" image="ico_quickG10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickG13" getLabel="ButtonLabel" tag="G13" image="ico_quickG13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="bandH" getLabel="ButtonLabel">
+          <menu id="groupH" getLabel="ButtonLabel" size="large" image="ico_groupH" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goH01" getLabel="ButtonLabel" tag="H01" image="ico_goH01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH02" getLabel="ButtonLabel" tag="H02" image="ico_goH02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH03" getLabel="ButtonLabel" tag="H03" image="ico_goH03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH04" getLabel="ButtonLabel" tag="H04" image="ico_goH04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH05" getLabel="ButtonLabel" tag="H05" image="ico_goH05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH06" getLabel="ButtonLabel" tag="H06" image="ico_goH06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH07" getLabel="ButtonLabel" tag="H07" image="ico_goH07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH08" getLabel="ButtonLabel" tag="H08" image="ico_goH08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH09" getLabel="ButtonLabel" tag="H09" image="ico_goH09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH10" getLabel="ButtonLabel" tag="H10" image="ico_goH10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH11" getLabel="ButtonLabel" tag="H11" image="ico_goH11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goH12" getLabel="ButtonLabel" tag="H12" image="ico_goH12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickH01" getLabel="ButtonLabel" tag="H01" image="ico_quickH01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickH04" getLabel="ButtonLabel" tag="H04" image="ico_quickH04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickH09" getLabel="ButtonLabel" tag="H09" image="ico_quickH09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="bandI" getLabel="ButtonLabel">
+          <menu id="groupI" getLabel="ButtonLabel" size="large" image="ico_groupI" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <button id="goI01" getLabel="ButtonLabel" tag="I01" image="ico_goI01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI02" getLabel="ButtonLabel" tag="I02" image="ico_goI02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI03" getLabel="ButtonLabel" tag="I03" image="ico_goI03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI04" getLabel="ButtonLabel" tag="I04" image="ico_goI04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI05" getLabel="ButtonLabel" tag="I05" image="ico_goI05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI06" getLabel="ButtonLabel" tag="I06" image="ico_goI06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI07" getLabel="ButtonLabel" tag="I07" image="ico_goI07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI08" getLabel="ButtonLabel" tag="I08" image="ico_goI08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI09" getLabel="ButtonLabel" tag="I09" image="ico_goI09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI10" getLabel="ButtonLabel" tag="I10" image="ico_goI10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI11" getLabel="ButtonLabel" tag="I11" image="ico_goI11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI12" getLabel="ButtonLabel" tag="I12" image="ico_goI12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI13" getLabel="ButtonLabel" tag="I13" image="ico_goI13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI14" getLabel="ButtonLabel" tag="I14" image="ico_goI14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI15" getLabel="ButtonLabel" tag="I15" image="ico_goI15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI16" getLabel="ButtonLabel" tag="I16" image="ico_goI16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI17" getLabel="ButtonLabel" tag="I17" image="ico_goI17" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI18" getLabel="ButtonLabel" tag="I18" image="ico_goI18" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI19" getLabel="ButtonLabel" tag="I19" image="ico_goI19" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="goI20" getLabel="ButtonLabel" tag="I20" image="ico_goI20" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="quickI05" getLabel="ButtonLabel" tag="I05" image="ico_quickI05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickI06" getLabel="ButtonLabel" tag="I06" image="ico_quickI06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="quickI07" getLabel="ButtonLabel" tag="I07" image="ico_quickI07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="supportGroup" getLabel="ButtonLabel">
+          <button id="findTools" getLabel="ButtonLabel" image="ico_findTools" size="large" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <menu id="workspaceMenu" getLabel="ButtonLabel" image="ico_workspaceMenu" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" >
+            <checkBox id="show0" getLabel="ButtonLabel" getPressed="WorkspaceState" onAction="ToggleWorkspace" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <checkBox id="show1" getLabel="ButtonLabel" getPressed="WorkspaceState" onAction="ToggleWorkspace" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <checkBox id="show2" getLabel="ButtonLabel" getPressed="WorkspaceState" onAction="ToggleWorkspace" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <checkBox id="show3" getLabel="ButtonLabel" getPressed="WorkspaceState" onAction="ToggleWorkspace" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="presetView0" getLabel="ButtonLabel" onAction="WorkspaceChoice" tag="0000" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="presetView1" getLabel="ButtonLabel" onAction="WorkspaceChoice" tag="1100" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="presetView2" getLabel="ButtonLabel" onAction="WorkspaceChoice" tag="0011" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="presetView3" getLabel="ButtonLabel" onAction="WorkspaceChoice" tag="1111" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <checkBox id="uiLang0" getLabel="ButtonLabel" getPressed="WorkspaceState" onAction="ToggleWorkspace" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <checkBox id="uiLang1" getLabel="ButtonLabel" getPressed="WorkspaceState" onAction="ToggleWorkspace" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <checkBox id="uiLang2" getLabel="ButtonLabel" getPressed="WorkspaceState" onAction="ToggleWorkspace" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+            <button id="settings" getLabel="ButtonLabel" onAction="Click" getEnabled="Enabled" image="ico_settings" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          </menu>
+          <button id="center" getLabel="ButtonLabel" image="ico_center" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+      </tab>
+      <tab id="workspace0" getLabel="ButtonLabel" getVisible="WorkspaceState">
+        <group id="toolsA" getLabel="ButtonLabel">
+          <button id="directA01" getLabel="ButtonLabel" tag="A01" image="ico_directA01" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA05" getLabel="ButtonLabel" tag="A05" image="ico_directA05" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA02" getLabel="ButtonLabel" tag="A02" image="ico_directA02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA03" getLabel="ButtonLabel" tag="A03" image="ico_directA03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA11" getLabel="ButtonLabel" tag="A11" image="ico_directA11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA04" getLabel="ButtonLabel" tag="A04" image="ico_directA04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA09" getLabel="ButtonLabel" tag="A09" image="ico_directA09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA10" getLabel="ButtonLabel" tag="A10" image="ico_directA10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA12" getLabel="ButtonLabel" tag="A12" image="ico_directA12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA06" getLabel="ButtonLabel" tag="A06" image="ico_directA06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA07" getLabel="ButtonLabel" tag="A07" image="ico_directA07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA08" getLabel="ButtonLabel" tag="A08" image="ico_directA08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA13" getLabel="ButtonLabel" tag="A13" image="ico_directA13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA14" getLabel="ButtonLabel" tag="A14" image="ico_directA14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA15" getLabel="ButtonLabel" tag="A15" image="ico_directA15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directA16" getLabel="ButtonLabel" tag="A16" image="ico_directA16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="toolsB" getLabel="ButtonLabel">
+          <button id="directB01" getLabel="ButtonLabel" tag="B01" image="ico_directB01" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB04" getLabel="ButtonLabel" tag="B04" image="ico_directB04" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB02" getLabel="ButtonLabel" tag="B02" image="ico_directB02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB06" getLabel="ButtonLabel" tag="B06" image="ico_directB06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB07" getLabel="ButtonLabel" tag="B07" image="ico_directB07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB05" getLabel="ButtonLabel" tag="B05" image="ico_directB05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB12" getLabel="ButtonLabel" tag="B12" image="ico_directB12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB16" getLabel="ButtonLabel" tag="B16" image="ico_directB16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB14" getLabel="ButtonLabel" tag="B14" image="ico_directB14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB03" getLabel="ButtonLabel" tag="B03" image="ico_directB03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB08" getLabel="ButtonLabel" tag="B08" image="ico_directB08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB09" getLabel="ButtonLabel" tag="B09" image="ico_directB09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB13" getLabel="ButtonLabel" tag="B13" image="ico_directB13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB10" getLabel="ButtonLabel" tag="B10" image="ico_directB10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB11" getLabel="ButtonLabel" tag="B11" image="ico_directB11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directB15" getLabel="ButtonLabel" tag="B15" image="ico_directB15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+      </tab>
+      <tab id="workspace1" getLabel="ButtonLabel" getVisible="WorkspaceState">
+        <group id="toolsC" getLabel="ButtonLabel">
+          <button id="directC01" getLabel="ButtonLabel" tag="C01" image="ico_directC01" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC05" getLabel="ButtonLabel" tag="C05" image="ico_directC05" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC02" getLabel="ButtonLabel" tag="C02" image="ico_directC02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC03" getLabel="ButtonLabel" tag="C03" image="ico_directC03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC04" getLabel="ButtonLabel" tag="C04" image="ico_directC04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC08" getLabel="ButtonLabel" tag="C08" image="ico_directC08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC06" getLabel="ButtonLabel" tag="C06" image="ico_directC06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC07" getLabel="ButtonLabel" tag="C07" image="ico_directC07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC10" getLabel="ButtonLabel" tag="C10" image="ico_directC10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC09" getLabel="ButtonLabel" tag="C09" image="ico_directC09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC11" getLabel="ButtonLabel" tag="C11" image="ico_directC11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directC12" getLabel="ButtonLabel" tag="C12" image="ico_directC12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="toolsI" getLabel="ButtonLabel">
+          <button id="directI02" getLabel="ButtonLabel" tag="I02" image="ico_directI02" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI12" getLabel="ButtonLabel" tag="I12" image="ico_directI12" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI01" getLabel="ButtonLabel" tag="I01" image="ico_directI01" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI03" getLabel="ButtonLabel" tag="I03" image="ico_directI03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI04" getLabel="ButtonLabel" tag="I04" image="ico_directI04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI20" getLabel="ButtonLabel" tag="I20" image="ico_directI20" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI05" getLabel="ButtonLabel" tag="I05" image="ico_directI05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI06" getLabel="ButtonLabel" tag="I06" image="ico_directI06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI07" getLabel="ButtonLabel" tag="I07" image="ico_directI07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI08" getLabel="ButtonLabel" tag="I08" image="ico_directI08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI09" getLabel="ButtonLabel" tag="I09" image="ico_directI09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI10" getLabel="ButtonLabel" tag="I10" image="ico_directI10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI11" getLabel="ButtonLabel" tag="I11" image="ico_directI11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI13" getLabel="ButtonLabel" tag="I13" image="ico_directI13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI14" getLabel="ButtonLabel" tag="I14" image="ico_directI14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI19" getLabel="ButtonLabel" tag="I19" image="ico_directI19" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI17" getLabel="ButtonLabel" tag="I17" image="ico_directI17" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI15" getLabel="ButtonLabel" tag="I15" image="ico_directI15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI16" getLabel="ButtonLabel" tag="I16" image="ico_directI16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directI18" getLabel="ButtonLabel" tag="I18" image="ico_directI18" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+      </tab>
+      <tab id="workspace2" getLabel="ButtonLabel" getVisible="WorkspaceState">
+        <group id="toolsD" getLabel="ButtonLabel">
+          <button id="directD01" getLabel="ButtonLabel" tag="D01" image="ico_directD01" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD02" getLabel="ButtonLabel" tag="D02" image="ico_directD02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD03" getLabel="ButtonLabel" tag="D03" image="ico_directD03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD13" getLabel="ButtonLabel" tag="D13" image="ico_directD13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD04" getLabel="ButtonLabel" tag="D04" image="ico_directD04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD05" getLabel="ButtonLabel" tag="D05" image="ico_directD05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD06" getLabel="ButtonLabel" tag="D06" image="ico_directD06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD07" getLabel="ButtonLabel" tag="D07" image="ico_directD07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD14" getLabel="ButtonLabel" tag="D14" image="ico_directD14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD15" getLabel="ButtonLabel" tag="D15" image="ico_directD15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD10" getLabel="ButtonLabel" tag="D10" image="ico_directD10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD08" getLabel="ButtonLabel" tag="D08" image="ico_directD08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD09" getLabel="ButtonLabel" tag="D09" image="ico_directD09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD11" getLabel="ButtonLabel" tag="D11" image="ico_directD11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directD12" getLabel="ButtonLabel" tag="D12" image="ico_directD12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="toolsG" getLabel="ButtonLabel">
+          <button id="directG01" getLabel="ButtonLabel" tag="G01" image="ico_directG01" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG02" getLabel="ButtonLabel" tag="G02" image="ico_directG02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG03" getLabel="ButtonLabel" tag="G03" image="ico_directG03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG04" getLabel="ButtonLabel" tag="G04" image="ico_directG04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG09" getLabel="ButtonLabel" tag="G09" image="ico_directG09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG05" getLabel="ButtonLabel" tag="G05" image="ico_directG05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG06" getLabel="ButtonLabel" tag="G06" image="ico_directG06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG07" getLabel="ButtonLabel" tag="G07" image="ico_directG07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG08" getLabel="ButtonLabel" tag="G08" image="ico_directG08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG10" getLabel="ButtonLabel" tag="G10" image="ico_directG10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG11" getLabel="ButtonLabel" tag="G11" image="ico_directG11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG12" getLabel="ButtonLabel" tag="G12" image="ico_directG12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG13" getLabel="ButtonLabel" tag="G13" image="ico_directG13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG14" getLabel="ButtonLabel" tag="G14" image="ico_directG14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG16" getLabel="ButtonLabel" tag="G16" image="ico_directG16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directG15" getLabel="ButtonLabel" tag="G15" image="ico_directG15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="toolsH" getLabel="ButtonLabel">
+          <button id="directH01" getLabel="ButtonLabel" tag="H01" image="ico_directH01" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH02" getLabel="ButtonLabel" tag="H02" image="ico_directH02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH03" getLabel="ButtonLabel" tag="H03" image="ico_directH03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH04" getLabel="ButtonLabel" tag="H04" image="ico_directH04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH07" getLabel="ButtonLabel" tag="H07" image="ico_directH07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH05" getLabel="ButtonLabel" tag="H05" image="ico_directH05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH11" getLabel="ButtonLabel" tag="H11" image="ico_directH11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH12" getLabel="ButtonLabel" tag="H12" image="ico_directH12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH09" getLabel="ButtonLabel" tag="H09" image="ico_directH09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH06" getLabel="ButtonLabel" tag="H06" image="ico_directH06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH08" getLabel="ButtonLabel" tag="H08" image="ico_directH08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directH10" getLabel="ButtonLabel" tag="H10" image="ico_directH10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+      </tab>
+      <tab id="workspace3" getLabel="ButtonLabel" getVisible="WorkspaceState">
+        <group id="toolsE" getLabel="ButtonLabel">
+          <button id="directE01" getLabel="ButtonLabel" tag="E01" image="ico_directE01" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE13" getLabel="ButtonLabel" tag="E13" image="ico_directE13" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE02" getLabel="ButtonLabel" tag="E02" image="ico_directE02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE03" getLabel="ButtonLabel" tag="E03" image="ico_directE03" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE04" getLabel="ButtonLabel" tag="E04" image="ico_directE04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE05" getLabel="ButtonLabel" tag="E05" image="ico_directE05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE06" getLabel="ButtonLabel" tag="E06" image="ico_directE06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE09" getLabel="ButtonLabel" tag="E09" image="ico_directE09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE07" getLabel="ButtonLabel" tag="E07" image="ico_directE07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE08" getLabel="ButtonLabel" tag="E08" image="ico_directE08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE10" getLabel="ButtonLabel" tag="E10" image="ico_directE10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE11" getLabel="ButtonLabel" tag="E11" image="ico_directE11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE12" getLabel="ButtonLabel" tag="E12" image="ico_directE12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE14" getLabel="ButtonLabel" tag="E14" image="ico_directE14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE15" getLabel="ButtonLabel" tag="E15" image="ico_directE15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE16" getLabel="ButtonLabel" tag="E16" image="ico_directE16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE17" getLabel="ButtonLabel" tag="E17" image="ico_directE17" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE19" getLabel="ButtonLabel" tag="E19" image="ico_directE19" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE18" getLabel="ButtonLabel" tag="E18" image="ico_directE18" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE20" getLabel="ButtonLabel" tag="E20" image="ico_directE20" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE21" getLabel="ButtonLabel" tag="E21" image="ico_directE21" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE22" getLabel="ButtonLabel" tag="E22" image="ico_directE22" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directE23" getLabel="ButtonLabel" tag="E23" image="ico_directE23" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+        <group id="toolsF" getLabel="ButtonLabel">
+          <button id="directF01" getLabel="ButtonLabel" tag="F01" image="ico_directF01" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF03" getLabel="ButtonLabel" tag="F03" image="ico_directF03" onAction="Click" getEnabled="Enabled" size="large" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF02" getLabel="ButtonLabel" tag="F02" image="ico_directF02" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF16" getLabel="ButtonLabel" tag="F16" image="ico_directF16" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF04" getLabel="ButtonLabel" tag="F04" image="ico_directF04" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF11" getLabel="ButtonLabel" tag="F11" image="ico_directF11" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF12" getLabel="ButtonLabel" tag="F12" image="ico_directF12" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF05" getLabel="ButtonLabel" tag="F05" image="ico_directF05" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF06" getLabel="ButtonLabel" tag="F06" image="ico_directF06" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF07" getLabel="ButtonLabel" tag="F07" image="ico_directF07" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF08" getLabel="ButtonLabel" tag="F08" image="ico_directF08" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF09" getLabel="ButtonLabel" tag="F09" image="ico_directF09" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF10" getLabel="ButtonLabel" tag="F10" image="ico_directF10" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF13" getLabel="ButtonLabel" tag="F13" image="ico_directF13" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF14" getLabel="ButtonLabel" tag="F14" image="ico_directF14" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+          <button id="directF15" getLabel="ButtonLabel" tag="F15" image="ico_directF15" onAction="Click" getEnabled="Enabled" getScreentip="HelpScreenTip" getSupertip="HelpSuperTip" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

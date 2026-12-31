@@ -37,6 +37,12 @@ const cap=rows('Capability')[0];near([cap[2],cap[3],cap[8],cap[9],cap[13],cap[14
 let v=ctx.indices([14,16,18],2,8,20,16,.95);near([v.c.width,v.c.k,v.c.high,v.c.low],e.nist,1e-9);
 for(const [type,sizes,kind] of [['measurement',[1],'I-MR'],['measurement',[2],'Xbar-R'],['measurement',[11],'Xbar-S'],['measurement',[2,3],'Xbar-S'],['defects',[3],'c'],['defects',[2,3],'u'],['defectives',[3],'np'],['defectives',[2,3],'p']])assert.equal(ctx.recommend(type,sizes),kind);
 for(const type of ['defects','defectives']){
+ const staged={rows:[['Count','Size','Stage'],[1,10,'A'],[3,10,'A'],[2,30,'B'],[4,20,'B']]};
+ const params={type,measure:'Count',rowOrder:'yes',stage:'Stage'};
+ run('spc',staged,params);
+ near(rows('Control').map(r=>r[5]),[.1,.3,2/30,.2]);
+ near(rows('Control').map(r=>r[6]),[.2,.2,.12,.12]);
+ reject(()=>run('spc',staged,{...params,chart:type==='defects'?'c':'np'}));
  let options={type,measure:'Count',rowOrder:'yes'};run('spc','attributes',options);let a=fixture('attributes');a.rows.slice(1).forEach(r=>r[1]=10);run('spc',a,options);
 }
 run('spc','stable',{...opts,subgroup:'Batch',chart:'Xbar-S'});assert.equal(rows('Control').length,30);
@@ -73,6 +79,11 @@ let initial=run('spc',base,{...opts,freeze:'yes'}),lock=ctx.readPreset(rows('Fro
 let history=initial.find(x=>x.name==='History');
 let one=run('update',{rows:next.rows.slice(0,7)},lock.options,base,{history});
 let pre=rows('Control')[0][6];history=one.find(x=>x.name==='History');
+run('update',{rows:next.rows.slice(0,7)},lock.options,base,{history});
+assert.equal(rows('History').length,106);
+let changed=JSON.parse(JSON.stringify(next.rows.slice(0,2)));
+changed[1][changed[0].indexOf('Measurement')]=999;
+assert.throws(()=>run('update',{rows:changed},lock.options,base,{history}),/Existing reading changed/);
 run('update',{rows:[next.rows[0],...next.rows.slice(7)]},lock.options,base,{history});
 assert.equal(rows('Control').length,112);near(rows('Control')[111][6],pre);
 reject(()=>run('gage',{rows:fixture('gage').rows.slice(0,-1)}));

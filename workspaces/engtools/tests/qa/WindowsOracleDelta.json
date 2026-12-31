@@ -1,0 +1,57 @@
+{
+  "gage_crossed": {
+    "10": {
+      "before": {
+        "EV": 0.7692307692307693,
+        "AV": 0.9743589743589743,
+        "interaction": 0,
+        "PV": 916.5811965811967,
+        "GRR": 1.7435897435897436,
+        "Total": 918.3247863247864,
+        "ndc": 32,
+        "interaction_p": 1.0,
+        "pooled": true
+      },
+      "after_D2_plus_5": {
+        "EV": 0.9188034188034185,
+        "AV": 0.8119658119658141,
+        "interaction": 0,
+        "PV": 911.039886039886,
+        "GRR": 1.7307692307692326,
+        "Total": 912.7706552706553,
+        "ndc": 32,
+        "interaction_p": 0.9990066384253323,
+        "pooled": true
+      }
+    },
+    "1000": {
+      "before": {
+        "EV": 0.7501875468867217,
+        "AV": 0.9997499374843711,
+        "interaction": 0,
+        "PV": 8341666.583312495,
+        "GRR": 1.7499374843710929,
+        "Total": 8341668.333249979,
+        "ndc": 3078,
+        "interaction_p": 1.0,
+        "pooled": true
+      },
+      "after_D2_plus_5": {
+        "EV": 0.751715012086355,
+        "AV": 0.9980836875882247,
+        "interaction": 0,
+        "PV": 8341661.027895861,
+        "GRR": 1.7497986996745798,
+        "Total": 8341662.777694561,
+        "ndc": 3078,
+        "interaction_p": 1.0,
+        "pooled": true
+      }
+    }
+  },
+  "B02_expected": {
+    "functional_rows": 100,
+    "benchmark_rows": 50000,
+    "row_mapping": "Each row i,i+1; provenance A if i < n/2 else Lookup; source row i+2 or i-n/2+2. Order contract must be explicitly declared; validate complete data and provenance independently of ordering."
+  }
+}

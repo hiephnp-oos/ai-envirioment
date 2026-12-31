@@ -25,3 +25,17 @@ Use only isolated test inputs. Never attach to a running Excel session, close us
 - Follow the brief for Unicode NFC, locale-independent parsing, unit aliases, data types, grouping and bins. UTF-8 via late-bound ADODB.Stream for JSON and logs. User-facing non-ASCII text comes from the string table defined in the brief, not from VBA literals. Use ChrW only for single symbols such as the micro sign. Never turn input into formulas or executable commands.
 - Build forms from source in Excel with `VBComponents.Add(vbext_ct_MSForm)`, `Designer.Controls.Add` and CodeModule. Never synthesize .frx bytes. Keep exported .frm/.frx pairs together. No VBProject access at runtime.
 - Treat presets and workflows as untrusted data. Validate allowed keys, types, schema versions and paths. Keep macros, arbitrary expressions and shell commands out of them.
+
+## Local Windows Excel automation for baseline and expansion
+
+On the owner's Windows machine these instructions take precedence over the cloud-only manual workflow.
+1. Use existing Python, pywin32 and Excel COM by default.
+2. Reuse the existing build and automated test harness before interacting manually.
+3. Use Windows UI Automation for native UserForm controls where supported.
+4. Batch operations in local scripts to reduce model interaction.
+5. Return compact JSON or CSV summaries. Inspect detailed logs for FAIL or BLOCKED cases only.
+6. Capture screenshots only for required visual acceptance or failure diagnosis.
+7. Use Computer Use only when COM and UI Automation cannot verify the behavior.
+8. Reuse compatible owned Excel test sessions. Isolate security-sensitive cases and preserve user workbooks.
+9. Install no additional AI add-ins, MCP servers or automation frameworks without a demonstrated limitation of the existing stack.
+10. Maintain these rules in AGENTS.md for future sessions. Preserve all assertions, independent oracles, test coverage, security controls, owner confirmations and release criteria for both 146 and 163 tools.

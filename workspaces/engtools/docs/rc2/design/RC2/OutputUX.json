@@ -1,0 +1,1812 @@
+{
+  "schema": "EngTools.OutputUX/1",
+  "status": "Owner approved design specification; not implemented or Windows validated",
+  "baseline": "098e68ca6ce0c10ccafedcdea3b78e415498b6ddf0b41d6d7a32963134270f6e",
+  "language": "Use existing report/Ribbon language policy; Help English + VN or ZH remains unchanged. Route new strings through existing Tr/string table.",
+  "tokens": {
+    "navy": "#13334F",
+    "teal": "#007C78",
+    "surface": "#FFFFFF",
+    "subtle": "#F1F6FA",
+    "text": "#173849",
+    "muted": "#536975",
+    "warning_bg": "#FFF6DE",
+    "warning_text": "#514020",
+    "error_bg": "#FFE2DD",
+    "error_text": "#8C2B23",
+    "font": "Segoe UI or existing Excel report font",
+    "title_pt": 14,
+    "section_pt": 11,
+    "body_pt": 10,
+    "metric_pt": 18
+  },
+  "patterns": {
+    "direct": {
+      "placement": "Existing selection/dialog/launcher; StatusBar for short success if safe",
+      "sheet": "None unless existing contract explicitly requires one"
+    },
+    "data": {
+      "placement": "Numbered working copy; transformed table plus compact summary or change log",
+      "sheet": "One owned copy per workflow"
+    },
+    "audit": {
+      "placement": "Existing owned report lane; affected count and findings, addresses/evidence; navigation links where already supported",
+      "sheet": "One owned working copy; original untouched"
+    },
+    "analysis": {
+      "placement": "Existing owned report lane or accepted chart-first layout; summary then charts/details; native cells and charts",
+      "sheet": "One owned working copy; preserve live vs snapshot and frozen settings"
+    },
+    "file": {
+      "placement": "Existing file operation/result summary with success/failed/skipped as actually observed and destination",
+      "sheet": "No extra workbook sheet merely to announce export; preserve approved result sheet when operation needs it"
+    }
+  },
+  "tools": [
+    {
+      "id": "A01",
+      "name": "Advanced Selection",
+      "route": "selectCells",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Selected cells",
+        "criterion"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A02",
+      "name": "Filter by List",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Kept records",
+        "excluded records",
+        "exact membership"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A03",
+      "name": "Select Same/Different",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Match/difference mode",
+        "matching records"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A04",
+      "name": "Duplicate Manager",
+      "route": "feature",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Duplicate groups",
+        "affected rows",
+        "excess rows"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A05",
+      "name": "Smart Data Cleaning",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Changed cells",
+        "unchanged cells",
+        "cleaning rules"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A06",
+      "name": "Text Toolkit",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Selected text action",
+        "transformed fields",
+        "exceptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A07",
+      "name": "Number Conversion",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Converted values",
+        "rejected values",
+        "numeric policy"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A08",
+      "name": "Date Conversion",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Parsed dates",
+        "invalid dates",
+        "declared date order"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A09",
+      "name": "Fill Blank Cells",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Filled blanks",
+        "skipped cells",
+        "group boundaries"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A10",
+      "name": "Unmerge & Fill",
+      "route": "copyData",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Expanded merged areas",
+        "populated cells"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A11",
+      "name": "Visible Cells Only",
+      "route": "selectCells",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Visible selected cells"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A12",
+      "name": "Advanced Find & Replace",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Matches",
+        "replacements",
+        "scope"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A13",
+      "name": "Fuzzy Matching",
+      "route": "feature",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Candidate pairs",
+        "similarity score",
+        "ties for review"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A14",
+      "name": "Random Sampling",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Requested sample size",
+        "actual sample size",
+        "seed"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A15",
+      "name": "Advanced Sorting",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Sort keys",
+        "order",
+        "records"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "A16",
+      "name": "Data Validation Inspector",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Validation findings",
+        "affected addresses",
+        "unknown rules"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B01",
+      "name": "Combine Files",
+      "route": "combine",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Files processed",
+        "rows appended",
+        "source log",
+        "rejected files"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B02",
+      "name": "Combine Worksheets",
+      "route": "combineOpen",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Sheets included",
+        "rows appended",
+        "source log"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B03",
+      "name": "Split Data",
+      "route": "split",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Partitions",
+        "row reconciliation",
+        "optional file results"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "File output optional per existing approved split behavior; preserve partition contract."
+    },
+    {
+      "id": "B04",
+      "name": "Advanced Compare",
+      "route": "compare",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Added",
+        "removed",
+        "changed",
+        "comparison key"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B05",
+      "name": "Compare with Tolerance",
+      "route": "feature",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Differences",
+        "within/outside tolerance",
+        "tolerance policy"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B06",
+      "name": "Merge by Key",
+      "route": "merge",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Matched/unmatched primary rows",
+        "unused lookup keys"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B07",
+      "name": "Stack / Unstack",
+      "route": "stack",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Stack/unstack mode",
+        "input/output dimensions",
+        "exceptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B08",
+      "name": "Batch Rename Sheets",
+      "route": "aliases",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Requested aliases or approved working-sheet names",
+        "collisions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B09",
+      "name": "Worksheet Index",
+      "route": "history",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Visible sheets",
+        "navigation targets"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Preserve accepted navigation/index behavior and original scope; do not remove an existing output required by acceptance."
+    },
+    {
+      "id": "B10",
+      "name": "Batch PDF Export",
+      "route": "pdf",
+      "primary_output_type": "file",
+      "summary_focus": [
+        "PDF files created",
+        "failed exports",
+        "destination"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B11",
+      "name": "CSV Export",
+      "route": "csv",
+      "primary_output_type": "file",
+      "summary_focus": [
+        "CSV files created",
+        "unsafe-text warnings",
+        "destination"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B12",
+      "name": "Snapshot & Compare",
+      "route": "compare",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Changed values",
+        "changed formulas",
+        "drift warning"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B13",
+      "name": "Workbook Cleanup",
+      "route": "copyData",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Working copy",
+        "preserved items",
+        "skipped unsafe items"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B14",
+      "name": "Sheet Manager",
+      "route": "navigate",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Available sheets",
+        "selected destination"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B15",
+      "name": "Batch File Converter",
+      "route": "convertCsv",
+      "primary_output_type": "file",
+      "summary_focus": [
+        "CSV to XLSX conversion",
+        "skipped/failed files",
+        "destination"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "B16",
+      "name": "Column Mapping",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Column mapping",
+        "ambiguous/missing targets"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C01",
+      "name": "Formula Inconsistency",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Inconsistent formulas",
+        "addresses",
+        "evidence"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C02",
+      "name": "Hardcoded Cell Detection",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Constants in formula regions",
+        "addresses"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C03",
+      "name": "Missing Formula",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Missing formulas",
+        "addresses"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C04",
+      "name": "Formula Heatmap",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Formula classes",
+        "cell types",
+        "legend"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C05",
+      "name": "Error Scanner",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Formula errors",
+        "types",
+        "addresses"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C06",
+      "name": "External Link Scanner",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Possible external references",
+        "scan scope",
+        "unresolved sources"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C07",
+      "name": "Hidden Data Inspector",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Filtered/manual/unknown hidden rows",
+        "hidden columns and sheets"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C08",
+      "name": "Hardcoded Number in Formula",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Numeric literals",
+        "formula addresses"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C09",
+      "name": "Formula to Value",
+      "route": "audit",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Frozen formula values",
+        "excluded unsafe cells"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C10",
+      "name": "Reference Switch",
+      "route": "audit",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Reference mode",
+        "updated formulas",
+        "unsupported references"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C11",
+      "name": "Formula Dependency",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Precedents/dependents",
+        "cycles",
+        "unknown links"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "C12",
+      "name": "Workbook Audit Report",
+      "route": "audit",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Affected cells",
+        "distinct findings",
+        "internal jump links"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D01",
+      "name": "Quick Statistics",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Count",
+        "mean",
+        "median",
+        "range",
+        "sample SD"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D02",
+      "name": "Data Profiling",
+      "route": "feature",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Valid/blank/error/type counts",
+        "reconciliation"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D03",
+      "name": "Descriptive Statistics Report",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Group counts",
+        "quartiles",
+        "spread",
+        "confidence interval when computed"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D04",
+      "name": "Histogram",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Bin edges",
+        "counts",
+        "included/excluded readings"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D05",
+      "name": "Boxplot by Group",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Group median",
+        "IQR",
+        "outlier flags"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D06",
+      "name": "Dot Plot",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Observations",
+        "category",
+        "dot marks"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D07",
+      "name": "Scatter Plot",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Paired observations",
+        "exclusions",
+        "X/Y labels"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D08",
+      "name": "Correlation Matrix",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Correlation",
+        "pair counts",
+        "undefined pairs"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D09",
+      "name": "Outlier Detection",
+      "route": "feature",
+      "primary_output_type": "audit",
+      "summary_focus": [
+        "Outlier flags",
+        "selected method",
+        "reason"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D10",
+      "name": "Normality Test",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "AD statistic",
+        "p-value",
+        "assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D11",
+      "name": "Probability Plot",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Ordered observations",
+        "theoretical quantiles"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D12",
+      "name": "Distribution Fitting",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Model",
+        "parameters",
+        "fit diagnostics",
+        "excluded models"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D13",
+      "name": "Confidence Interval",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Parameter",
+        "confidence level",
+        "lower/upper bounds",
+        "method"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D14",
+      "name": "Run Chart",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Ordered readings",
+        "median",
+        "sequence"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "D15",
+      "name": "Multi-Vari Chart",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Within/between/time variation",
+        "missing combinations"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E01",
+      "name": "Control Chart Wizard",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Recommended chart",
+        "rationale",
+        "selected method"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E02",
+      "name": "I-MR Chart",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "I and MR charts",
+        "center/limits",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E03",
+      "name": "Xbar-R Chart",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Xbar and R charts",
+        "subgroup size",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E04",
+      "name": "Xbar-S Chart",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Xbar and S charts",
+        "subgroup-specific limits",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E05",
+      "name": "p/np Chart",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "p/np method",
+        "inspected count",
+        "defective units",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E06",
+      "name": "c/u Chart",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "c/u method",
+        "exposure",
+        "defect count",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E07",
+      "name": "Nelson Rules",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Rule IDs",
+        "signal points",
+        "windows"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E08",
+      "name": "Phase I / Phase II",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Phase",
+        "baseline state",
+        "limits",
+        "warnings"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E09",
+      "name": "Update Chart",
+      "route": "update",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Appended points",
+        "frozen limits",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E10",
+      "name": "Staged Control Chart",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Stage",
+        "per-stage limits",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E11",
+      "name": "EWMA",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "EWMA",
+        "parameters",
+        "limits",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E12",
+      "name": "CUSUM",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "CUSUM",
+        "parameters",
+        "limits",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "E13",
+      "name": "Process Capability",
+      "route": "capability",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Cpk/Ppk/Cp/Pp when applicable",
+        "study validity",
+        "verdict"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E14",
+      "name": "Multiple Cpk Analysis",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "CTQ-by-CTQ indices",
+        "missing specifications"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E15",
+      "name": "Capability Snapshot",
+      "route": "capability",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Capability snapshot",
+        "validity",
+        "withheld verdict reason"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E16",
+      "name": "One-sided Capability",
+      "route": "capability",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Applicable one-sided indices",
+        "specified limit",
+        "validity"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E17",
+      "name": "Non-normal Capability",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Non-normal model",
+        "fit validity",
+        "applicable indices"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E18",
+      "name": "Observed & Expected PPM",
+      "route": "capability",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Observed PPM",
+        "eligible modeled PPM",
+        "assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E19",
+      "name": "Multi-group Capability",
+      "route": "capability",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Group-specific indices",
+        "units",
+        "validity"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E20",
+      "name": "Capability Ranking",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Comparable index type",
+        "rank",
+        "ties",
+        "invalid studies"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E21",
+      "name": "Capability Confidence Interval",
+      "route": "capability",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Index",
+        "interval",
+        "method",
+        "sample validity"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E22",
+      "name": "Statistical Validity Check",
+      "route": "capability",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Prerequisite checks",
+        "failed reasons",
+        "withheld verdict"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "E23",
+      "name": "Calculation Details",
+      "route": "capability",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Method",
+        "constants",
+        "intermediate values",
+        "precision"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F01",
+      "name": "MSA Study Generator",
+      "route": "design",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Study slots",
+        "parts/operators/repeats",
+        "seed"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F02",
+      "name": "Randomized Measurement Order",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Randomized sequence",
+        "seed",
+        "slot completeness"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F03",
+      "name": "Gage R&R ANOVA",
+      "route": "gage",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "GRR",
+        "EV/AV/PV",
+        "ndc",
+        "model assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "F04",
+      "name": "Gage R&R Average & Range",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "GRR",
+        "EV/AV",
+        "range method and constants"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F05",
+      "name": "Attribute Agreement Analysis",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Agreement",
+        "repeatability",
+        "reference coverage"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F06",
+      "name": "False Accept / False Reject",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "False accept/reject",
+        "denominators",
+        "reference"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F07",
+      "name": "Cohen / Fleiss Kappa",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Applicable kappa method",
+        "observed/expected agreement"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F08",
+      "name": "Bias Study",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Bias",
+        "reference",
+        "uncertainty"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F09",
+      "name": "Linearity Study",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Bias slope",
+        "reference levels",
+        "model validity"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F10",
+      "name": "Stability Study",
+      "route": "spc",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Baseline",
+        "stability chart",
+        "signals"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F11",
+      "name": "Type 1 Gage Study",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Cg/Cgk",
+        "reference",
+        "tolerance",
+        "validity"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F12",
+      "name": "Nested Gage R&R",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Nested variance components",
+        "design validity"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F13",
+      "name": "Measurement Method Comparison",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Matched pairs",
+        "differences",
+        "missing IDs"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F14",
+      "name": "Bland-Altman Plot",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Bias",
+        "agreement limits",
+        "warnings"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F15",
+      "name": "Deming Regression",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Slope/intercept",
+        "error variance ratio",
+        "assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "F16",
+      "name": "MSA Diagnosis",
+      "route": "gage",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Dominant variance components",
+        "suggested checks, not root causes"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G01",
+      "name": "Statistical Test Wizard",
+      "route": "testWizard",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Selected test",
+        "method rationale",
+        "assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G02",
+      "name": "One-Sample t-test",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Mean difference",
+        "t",
+        "df",
+        "p",
+        "CI when available"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G03",
+      "name": "Two-Sample t-test",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Independent-group difference",
+        "Welch method",
+        "df/p"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G04",
+      "name": "Paired t-test",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Paired difference",
+        "complete pairs",
+        "df/p"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G05",
+      "name": "One-Proportion Test",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Successes/trials",
+        "null proportion",
+        "exact p"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G06",
+      "name": "Two-Proportion Test",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Group rates",
+        "risk difference",
+        "test and assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G07",
+      "name": "Chi-square",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Chi-square",
+        "expected counts",
+        "df/p"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G08",
+      "name": "Fisher Exact",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "2x2 counts",
+        "alternative",
+        "exact p"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G09",
+      "name": "Variance Test",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Variance test method",
+        "statistic",
+        "validity"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G10",
+      "name": "One-way ANOVA",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Group counts",
+        "ANOVA table",
+        "assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G11",
+      "name": "Two-way ANOVA",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Factors",
+        "interaction",
+        "ANOVA table",
+        "assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G12",
+      "name": "Non-parametric Tests",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Applicable rank test",
+        "ties/zeros",
+        "p-value method"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G13",
+      "name": "Linear Regression",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Slope/intercept",
+        "fit",
+        "residual diagnostics"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G14",
+      "name": "Multiple Regression",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Predictors",
+        "coefficients",
+        "rank",
+        "residual diagnostics"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G15",
+      "name": "Sample Size & Power",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Required sample size",
+        "effect",
+        "alpha/power assumptions"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "G16",
+      "name": "DOE",
+      "route": "feature",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Design matrix",
+        "factors/levels",
+        "replicates",
+        "seed",
+        "response status"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H01",
+      "name": "Pareto Chart",
+      "route": "pareto",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Category counts",
+        "cumulative share",
+        "total"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H02",
+      "name": "Drill-down Pareto",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Selected parent",
+        "child counts",
+        "reconciliation"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H03",
+      "name": "Weighted Pareto",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Weighted count",
+        "weight definition",
+        "ranking"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H04",
+      "name": "Fishbone Generator",
+      "route": "fish",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "6M cause diagram",
+        "status",
+        "evidence",
+        "redraw ownership"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H05",
+      "name": "Stratification Analysis",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Stratum counts/rates",
+        "denominators"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H06",
+      "name": "Before/After Effectiveness",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Before/after effect",
+        "CI",
+        "pairing and limits"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H07",
+      "name": "Defect Heatmap",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Defect heatmap",
+        "count/rate",
+        "unavailable exposure"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H08",
+      "name": "Trend Analysis",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Chronological trend",
+        "exposure",
+        "missing-period gaps"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H09",
+      "name": "Quality Dashboard",
+      "route": "dashboard",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Quality KPIs",
+        "linked charts",
+        "validity"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H10",
+      "name": "AQL Sampling",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Approved plan revision",
+        "sample/Ac/Re",
+        "lot decision only when valid"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "verdict_policy": "Only show a positive verdict if the method-specific gate and required evidence are valid; otherwise show unavailable/review required and actual reasons."
+    },
+    {
+      "id": "H11",
+      "name": "Defect Concentration Analysis",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Location counts",
+        "spatial bins",
+        "out-of-map records"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "H12",
+      "name": "Screening Effectiveness",
+      "route": "feature",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Escapes/false rejects",
+        "verified denominator",
+        "unverified units"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I01",
+      "name": "Save Preset",
+      "route": "save",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Saved preset name",
+        "validation status"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I02",
+      "name": "Run Preset",
+      "route": "preset",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Preset",
+        "schema mapping",
+        "actual downstream output"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Composite: dispatch actual downstream type and preserve one copy per workflow; no duplicate summary sheets."
+    },
+    {
+      "id": "I03",
+      "name": "Saved Workflow",
+      "route": "workflow",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Validated workflow",
+        "step outcomes",
+        "downstream results"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Composite: dispatch actual downstream type and preserve one copy per workflow; no duplicate summary sheets."
+    },
+    {
+      "id": "I04",
+      "name": "Batch Processing",
+      "route": "workflow",
+      "primary_output_type": "data",
+      "summary_focus": [
+        "Input files",
+        "processed/failed/skipped",
+        "batch log"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Composite: dispatch actual downstream type and preserve one copy per workflow; no duplicate summary sheets."
+    },
+    {
+      "id": "I05",
+      "name": "Favorite Tools",
+      "route": "finder",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Pinned tool IDs"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I06",
+      "name": "Recent Tools",
+      "route": "finder",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Most recent successful tool IDs"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I07",
+      "name": "Search Tool",
+      "route": "finder",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Matching tool IDs",
+        "selected tool"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I08",
+      "name": "Custom Keyboard Shortcuts",
+      "route": "shortcut",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Shortcut mapping",
+        "conflict status"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I09",
+      "name": "Preview Before Apply",
+      "route": "preview",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Proposed scope",
+        "output location",
+        "cancellation"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Explicit preview/confirmation allowed; no new copy merely to display preview, no unsafe deletion."
+    },
+    {
+      "id": "I10",
+      "name": "Safe Output",
+      "route": "preview",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Original sheet",
+        "intended working copy",
+        "safety status"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Explicit preview/confirmation allowed; no new copy merely to display preview, no unsafe deletion."
+    },
+    {
+      "id": "I11",
+      "name": "Undo Last Operation",
+      "route": "undoOutput",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Owned copy eligible/not eligible",
+        "confirmation outcome"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Explicit preview/confirmation allowed; no new copy merely to display preview, no unsafe deletion."
+    },
+    {
+      "id": "I12",
+      "name": "Live Report",
+      "route": "dashboard",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Live metrics",
+        "source dependency",
+        "refresh status"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I13",
+      "name": "Standalone Report",
+      "route": "standalone",
+      "primary_output_type": "file",
+      "summary_focus": [
+        "Standalone XLSX location",
+        "export status",
+        "independence note"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I14",
+      "name": "Export Report PDF",
+      "route": "pdf",
+      "primary_output_type": "file",
+      "summary_focus": [
+        "PDF location",
+        "page count",
+        "export status"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I15",
+      "name": "Settings Import/Export",
+      "route": "transfer",
+      "primary_output_type": "file",
+      "summary_focus": [
+        "Settings import validation or export destination"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Import: validated settings confirmation, no workbook copy; export: file summary."
+    },
+    {
+      "id": "I16",
+      "name": "Diagnostic Log",
+      "route": "help",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Redacted run ID",
+        "version",
+        "stage",
+        "diagnostic code"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I17",
+      "name": "Help & Example Data",
+      "route": "finder",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Help",
+        "teaching preview",
+        "runnable example availability"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Existing Help V3; Load example creates a fixture only when explicitly invoked and available."
+    },
+    {
+      "id": "I18",
+      "name": "English / Vietnamese / Chinese",
+      "route": "finder",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Selected language",
+        "unchanged data/decimal policy"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    },
+    {
+      "id": "I19",
+      "name": "Refresh Analysis",
+      "route": "refresh",
+      "primary_output_type": "analysis",
+      "summary_focus": [
+        "Validated source/schema",
+        "actual refreshed report"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed.",
+      "override": "Composite: dispatch actual downstream type and preserve one copy per workflow; no duplicate summary sheets."
+    },
+    {
+      "id": "I20",
+      "name": "Analysis History",
+      "route": "history",
+      "primary_output_type": "direct",
+      "summary_focus": [
+        "Run history",
+        "available/missing output",
+        "navigation"
+      ],
+      "rule": "Use actual supported output and existing acceptance contract; do not add a metric or behavior merely because a label is listed."
+    }
+  ]
+}

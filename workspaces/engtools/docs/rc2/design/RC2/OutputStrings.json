@@ -1,0 +1,142 @@
+{
+  "output.summary": {
+    "en": "Result summary",
+    "vi": "Tóm tắt kết quả",
+    "zh-Hans": "结果摘要"
+  },
+  "output.details": {
+    "en": "Details",
+    "vi": "Chi tiết",
+    "zh-Hans": "详细信息"
+  },
+  "output.diagnostics": {
+    "en": "Diagnostics",
+    "vi": "Thông tin kiểm tra",
+    "zh-Hans": "诊断信息"
+  },
+  "output.source": {
+    "en": "Source",
+    "vi": "Dữ liệu nguồn",
+    "zh-Hans": "源数据"
+  },
+  "output.working": {
+    "en": "Working sheet",
+    "vi": "Sheet làm việc",
+    "zh-Hans": "工作表副本"
+  },
+  "output.review": {
+    "en": "Review required",
+    "vi": "Cần kiểm tra",
+    "zh-Hans": "需要复核"
+  },
+  "output.withheld": {
+    "en": "Verdict withheld: {reason}",
+    "vi": "Chưa kết luận: {reason}",
+    "zh-Hans": "暂不判定：{reason}"
+  },
+  "output.na": {
+    "en": "Not evaluated",
+    "vi": "Chưa đánh giá",
+    "zh-Hans": "未评估"
+  },
+  "output.snapshot": {
+    "en": "Snapshot — rerun after input changes.",
+    "vi": "Kết quả tĩnh — chạy lại khi dữ liệu thay đổi.",
+    "zh-Hans": "静态结果：输入变更后请重新运行。"
+  },
+  "output.live": {
+    "en": "Live report — keep EngTools loaded.",
+    "vi": "Báo cáo động — cần giữ EngTools đang hoạt động.",
+    "zh-Hans": "动态报告：请保持 EngTools 加载。"
+  },
+  "output.original_safe": {
+    "en": "Original data unchanged.",
+    "vi": "Dữ liệu gốc không thay đổi.",
+    "zh-Hans": "原始数据未更改。"
+  },
+  "output.go_summary": {
+    "en": "Go to results",
+    "vi": "Đến kết quả",
+    "zh-Hans": "转到结果"
+  },
+  "output.back_source": {
+    "en": "Back to input",
+    "vi": "Về dữ liệu đầu vào",
+    "zh-Hans": "返回输入数据"
+  },
+  "output.files": {
+    "en": "Exported: {ok}; Failed: {failed}; Skipped: {skipped}.",
+    "vi": "Đã xuất: {ok}; Lỗi: {failed}; Bỏ qua: {skipped}.",
+    "zh-Hans": "已导出：{ok}；失败：{failed}；跳过：{skipped}。"
+  },
+  "output.destination": {
+    "en": "Destination: {folder}",
+    "vi": "Vị trí lưu: {folder}",
+    "zh-Hans": "保存位置：{folder}"
+  },
+  "output.error": {
+    "en": "Unable to complete this action. {reason} Diagnostic: {code}.",
+    "vi": "Không thể hoàn thành thao tác. {reason} Mã chẩn đoán: {code}.",
+    "zh-Hans": "无法完成操作。{reason} 诊断代码：{code}。"
+  },
+  "output.undo_confirm": {
+    "en": "Remove this unchanged EngTools working copy? The original sheet will be kept.",
+    "vi": "Xóa bản sao EngTools chưa bị chỉnh sửa? Sheet gốc sẽ được giữ nguyên.",
+    "zh-Hans": "删除此未更改的 EngTools 工作副本？原始工作表将保留。"
+  },
+  "output.undo_blocked": {
+    "en": "Cannot verify an unchanged disposable copy. No sheet was removed.",
+    "vi": "Không xác minh được bản sao an toàn, chưa chỉnh sửa. Không có sheet nào bị xóa.",
+    "zh-Hans": "无法确认副本未更改且可安全删除。未删除任何工作表。"
+  },
+  "action.stack": {
+    "en": "Stack",
+    "vi": "Xếp chồng",
+    "zh-Hans": "堆叠"
+  },
+  "action.unstack": {
+    "en": "Unstack",
+    "vi": "Tách cột",
+    "zh-Hans": "取消堆叠"
+  },
+  "action.paired": {
+    "en": "Paired t-test",
+    "vi": "t-test ghép cặp",
+    "zh-Hans": "配对 t 检验"
+  },
+  "action.welch": {
+    "en": "Independent (Welch)",
+    "vi": "Độc lập (Welch)",
+    "zh-Hans": "独立样本（Welch）"
+  },
+  "action.all_rows": {
+    "en": "All rows",
+    "vi": "Tất cả dòng",
+    "zh-Hans": "所有行"
+  },
+  "action.visible_rows": {
+    "en": "Visible rows only",
+    "vi": "Chỉ dòng hiển thị",
+    "zh-Hans": "仅可见行"
+  },
+  "action.cancel": {
+    "en": "Cancel",
+    "vi": "Hủy",
+    "zh-Hans": "取消"
+  },
+  "action.close": {
+    "en": "Close",
+    "vi": "Đóng",
+    "zh-Hans": "关闭"
+  },
+  "action.confirm": {
+    "en": "Confirm",
+    "vi": "Xác nhận",
+    "zh-Hans": "确认"
+  },
+  "action.delete_copy": {
+    "en": "Remove working copy",
+    "vi": "Xóa bản sao làm việc",
+    "zh-Hans": "删除工作副本"
+  }
+}

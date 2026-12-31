@@ -1,0 +1,814 @@
+[
+ {
+  "candidate": "J01",
+  "target": "A17",
+  "en": "Auto Format Table",
+  "vi": "Định dạng bảng",
+  "zh": "表格格式化",
+  "input_en": "Range + style",
+  "input_vi": "Vùng ô + kiểu",
+  "input_zh": "区域与样式",
+  "steps_en": "Choose range and style; preview header, borders and number formats.",
+  "steps_vi": "Chọn vùng và kiểu; xem trước tiêu đề, viền và định dạng số.",
+  "steps_zh": "选择区域和样式；预览表头、边框和数字格式。",
+  "example": "Plain A1:C4 → styled table; formulas and values unchanged.",
+  "icon_concept": "table brush",
+  "screenTip": {
+   "en": "Auto Format Table",
+   "vi": "Định dạng bảng",
+   "zh-Hans": "表格格式化"
+  },
+  "superTip": {
+   "en": "Choose range and style; preview header, borders and number formats.",
+   "vi": "Chọn vùng và kiểu; xem trước tiêu đề, viền và định dạng số.",
+   "zh-Hans": "选择区域和样式；预览表头、边框和数字格式。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J02",
+  "target": "A18",
+  "en": "Image Manager",
+  "vi": "Quản lý hình ảnh",
+  "zh": "图片管理",
+  "input_en": "Folder + key column + target range",
+  "input_vi": "Thư mục + cột khóa + vùng đích",
+  "input_zh": "文件夹、键列和目标区域",
+  "steps_en": "Match embedded PNG/JPEG files by exact filename stem; preview unmatched and duplicate keys.",
+  "steps_vi": "Ghép ảnh PNG/JPEG nhúng theo tên tệp; kiểm tra mã thiếu và trùng.",
+  "steps_zh": "按文件名匹配嵌入式 PNG/JPEG；检查缺失和重复键。",
+  "example": "P01.jpg + P01 → one embedded image in target cell.",
+  "icon_concept": "picture",
+  "screenTip": {
+   "en": "Image Manager",
+   "vi": "Quản lý hình ảnh",
+   "zh-Hans": "图片管理"
+  },
+  "superTip": {
+   "en": "Match embedded PNG/JPEG files by exact filename stem; preview unmatched and duplicate keys.",
+   "vi": "Ghép ảnh PNG/JPEG nhúng theo tên tệp; kiểm tra mã thiếu và trùng.",
+   "zh-Hans": "按文件名匹配嵌入式 PNG/JPEG；检查缺失和重复键。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J03",
+  "target": "A18",
+  "en": "Resize & Align Images",
+  "vi": "Căn chỉnh ảnh",
+  "zh": "调整对齐图片",
+  "input_en": "Selected images + cell bounds",
+  "input_vi": "Ảnh chọn + giới hạn ô",
+  "input_zh": "选中图片与单元格边界",
+  "steps_en": "Choose Fit or Align; preserve aspect ratio and existing nonselected objects.",
+  "steps_vi": "Chọn Fit hoặc Align; giữ tỷ lệ và đối tượng không chọn.",
+  "steps_zh": "选择适应或对齐；保持宽高比及未选对象。",
+  "example": "200×100 image in 80×80 area → 80×40 centered.",
+  "icon_concept": "picture resize",
+  "screenTip": {
+   "en": "Resize & Align Images",
+   "vi": "Căn chỉnh ảnh",
+   "zh-Hans": "调整对齐图片"
+  },
+  "superTip": {
+   "en": "Choose Fit or Align; preserve aspect ratio and existing nonselected objects.",
+   "vi": "Chọn Fit hoặc Align; giữ tỷ lệ và đối tượng không chọn.",
+   "zh-Hans": "选择适应或对齐；保持宽高比及未选对象。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J04",
+  "target": "B17",
+  "en": "Batch Print Setup",
+  "vi": "Thiết lập in hàng loạt",
+  "zh": "批量页面设置",
+  "input_en": "Selected sheets + print options",
+  "input_vi": "Sheet chọn + tùy chọn in",
+  "input_zh": "选中工作表与打印选项",
+  "steps_en": "Preview orientation, margins, scaling and print areas on working sheets.",
+  "steps_vi": "Xem trước hướng giấy, lề, tỷ lệ và vùng in trên sheet làm việc.",
+  "steps_zh": "预览工作副本的方向、边距、缩放及打印区域。",
+  "example": "Two copies → landscape, fit one page wide; original settings retained.",
+  "icon_concept": "printer",
+  "screenTip": {
+   "en": "Batch Print Setup",
+   "vi": "Thiết lập in hàng loạt",
+   "zh-Hans": "批量页面设置"
+  },
+  "superTip": {
+   "en": "Preview orientation, margins, scaling and print areas on working sheets.",
+   "vi": "Xem trước hướng giấy, lề, tỷ lệ và vùng in trên sheet làm việc.",
+   "zh-Hans": "预览工作副本的方向、边距、缩放及打印区域。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J05",
+  "target": "A19",
+  "en": "Copy Multiple Ranges",
+  "vi": "Sao chép nhiều vùng",
+  "zh": "复制多个区域",
+  "input_en": "Ranges + destination + layout",
+  "input_vi": "Các vùng + đích + bố cục",
+  "input_zh": "多个区域、目标及布局",
+  "steps_en": "Select ranges and stack vertically or horizontally; check dimensions and collisions.",
+  "steps_vi": "Chọn vùng, ghép dọc hoặc ngang; kiểm tra kích thước và chồng lấn.",
+  "steps_zh": "选择区域并纵向或横向排列；检查尺寸和冲突。",
+  "example": "A1:A2 + C1:C2 → four rows in selected order.",
+  "icon_concept": "overlapping ranges",
+  "screenTip": {
+   "en": "Copy Multiple Ranges",
+   "vi": "Sao chép nhiều vùng",
+   "zh-Hans": "复制多个区域"
+  },
+  "superTip": {
+   "en": "Select ranges and stack vertically or horizontally; check dimensions and collisions.",
+   "vi": "Chọn vùng, ghép dọc hoặc ngang; kiểm tra kích thước và chồng lấn.",
+   "zh-Hans": "选择区域并纵向或横向排列；检查尺寸和冲突。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J06",
+  "target": "A20",
+  "en": "Paste Special Plus",
+  "vi": "Dán nâng cao",
+  "zh": "增强选择性粘贴",
+  "input_en": "Source range + target + mode",
+  "input_vi": "Vùng nguồn + đích + chế độ",
+  "input_zh": "源区域、目标及模式",
+  "steps_en": "Choose values, formats, transpose or skip blanks; preview destination footprint.",
+  "steps_vi": "Chọn giá trị, định dạng, chuyển vị hoặc bỏ ô trống; xem trước vùng đích.",
+  "steps_zh": "选择值、格式、转置或跳过空白；预览目标范围。",
+  "example": "[1,blank] over [9,8], skip blanks → [1,8].",
+  "icon_concept": "clipboard",
+  "screenTip": {
+   "en": "Paste Special Plus",
+   "vi": "Dán nâng cao",
+   "zh-Hans": "增强选择性粘贴"
+  },
+  "superTip": {
+   "en": "Choose values, formats, transpose or skip blanks; preview destination footprint.",
+   "vi": "Chọn giá trị, định dạng, chuyển vị hoặc bỏ ô trống; xem trước vùng đích.",
+   "zh-Hans": "选择值、格式、转置或跳过空白；预览目标范围。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J07",
+  "target": "A21",
+  "en": "Insert Rows / Columns",
+  "vi": "Chèn hàng hoặc cột",
+  "zh": "插入行列",
+  "input_en": "Range + interval + count",
+  "input_vi": "Vùng + khoảng cách + số lượng",
+  "input_zh": "区域、间隔与数量",
+  "steps_en": "Choose axis and interval; preview inserted positions and check worksheet bounds.",
+  "steps_vi": "Chọn hướng và khoảng cách; xem trước vị trí chèn và giới hạn sheet.",
+  "steps_zh": "选择方向及间隔；预览插入位置并检查工作表边界。",
+  "example": "4 data rows; insert after every 2 → two new blank rows.",
+  "icon_concept": "grid plus",
+  "screenTip": {
+   "en": "Insert Rows / Columns",
+   "vi": "Chèn hàng hoặc cột",
+   "zh-Hans": "插入行列"
+  },
+  "superTip": {
+   "en": "Choose axis and interval; preview inserted positions and check worksheet bounds.",
+   "vi": "Chọn hướng và khoảng cách; xem trước vị trí chèn và giới hạn sheet.",
+   "zh-Hans": "选择方向及间隔；预览插入位置并检查工作表边界。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J08",
+  "target": "A01/A02",
+  "en": "Conditional Row Manager",
+  "vi": "Quản lý dòng theo điều kiện",
+  "zh": "条件行管理",
+  "input_en": "Table + conditions + action",
+  "input_vi": "Bảng + điều kiện + thao tác",
+  "input_zh": "表、条件与操作",
+  "steps_en": "Combine conditions; select, filter or remove matching whole records after preview.",
+  "steps_vi": "Kết hợp điều kiện; chọn, lọc hoặc xóa cả dòng sau khi xem trước.",
+  "steps_zh": "组合条件；预览后选择、筛选或删除整行记录。",
+  "example": "Status=NG AND Qty>2 → only matching records; headers retained.",
+  "icon_concept": "filter",
+  "screenTip": {
+   "en": "Conditional Row Manager",
+   "vi": "Quản lý dòng theo điều kiện",
+   "zh-Hans": "条件行管理"
+  },
+  "superTip": {
+   "en": "Combine conditions; select, filter or remove matching whole records after preview.",
+   "vi": "Kết hợp điều kiện; chọn, lọc hoặc xóa cả dòng sau khi xem trước.",
+   "zh-Hans": "组合条件；预览后选择、筛选或删除整行记录。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J09",
+  "target": "B18",
+  "en": "Hyperlink Manager",
+  "vi": "Quản lý liên kết",
+  "zh": "超链接管理",
+  "input_en": "Range + link mapping",
+  "input_vi": "Vùng + ánh xạ liên kết",
+  "input_zh": "区域与链接映射",
+  "steps_en": "Preview link creation or edits; inspect addresses without opening external targets.",
+  "steps_vi": "Xem trước tạo/sửa liên kết; kiểm tra địa chỉ mà không mở đích ngoài.",
+  "steps_zh": "预览创建或修改链接；不打开外部目标。",
+  "example": "Part P01 + internal sheet target → one valid hyperlink.",
+  "icon_concept": "chain",
+  "screenTip": {
+   "en": "Hyperlink Manager",
+   "vi": "Quản lý liên kết",
+   "zh-Hans": "超链接管理"
+  },
+  "superTip": {
+   "en": "Preview link creation or edits; inspect addresses without opening external targets.",
+   "vi": "Xem trước tạo/sửa liên kết; kiểm tra địa chỉ mà không mở đích ngoài.",
+   "zh-Hans": "预览创建或修改链接；不打开外部目标。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J10",
+  "target": "A12/C10",
+  "en": "Formula Token Replace",
+  "vi": "Thay token công thức",
+  "zh": "公式标记替换",
+  "input_en": "Formula range + old/new reference",
+  "input_vi": "Vùng công thức + tham chiếu cũ/mới",
+  "input_zh": "公式区域与新旧引用",
+  "steps_en": "Use token-aware reference replacement; skip quoted text and unsupported syntax.",
+  "steps_vi": "Thay tham chiếu theo token; bỏ chuỗi trích dẫn và cú pháp không hỗ trợ.",
+  "steps_zh": "按标记替换引用；跳过引号文本及不支持的语法。",
+  "example": "=A1+\"A1\" → =B1+\"A1\".",
+  "icon_concept": "formula swap",
+  "screenTip": {
+   "en": "Formula Token Replace",
+   "vi": "Thay token công thức",
+   "zh-Hans": "公式标记替换"
+  },
+  "superTip": {
+   "en": "Use token-aware reference replacement; skip quoted text and unsupported syntax.",
+   "vi": "Thay tham chiếu theo token; bỏ chuỗi trích dẫn và cú pháp không hỗ trợ.",
+   "zh-Hans": "按标记替换引用；跳过引号文本及不支持的语法。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J11",
+  "target": "A22",
+  "en": "Advanced Numbering",
+  "vi": "Đánh số nâng cao",
+  "zh": "高级编号",
+  "input_en": "Target + start + step + group",
+  "input_vi": "Đích + số đầu + bước + nhóm",
+  "input_zh": "目标、起始值、步长与分组",
+  "steps_en": "Set start, step, padding and optional group reset; preview text IDs.",
+  "steps_vi": "Đặt số đầu, bước, số chữ số và reset theo nhóm; xem trước mã text.",
+  "steps_zh": "设置起始值、步长、位数及分组重置；预览文本编号。",
+  "example": "Prefix P-, start 1, width 3 → P-001, P-002.",
+  "icon_concept": "numbered list",
+  "screenTip": {
+   "en": "Advanced Numbering",
+   "vi": "Đánh số nâng cao",
+   "zh-Hans": "高级编号"
+  },
+  "superTip": {
+   "en": "Set start, step, padding and optional group reset; preview text IDs.",
+   "vi": "Đặt số đầu, bước, số chữ số và reset theo nhóm; xem trước mã text.",
+   "zh-Hans": "设置起始值、步长、位数及分组重置；预览文本编号。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J12",
+  "target": "A23",
+  "en": "Cross Join",
+  "vi": "Tạo tổ hợp",
+  "zh": "笛卡尔积",
+  "input_en": "Two or more lists",
+  "input_vi": "Hai hoặc nhiều danh sách",
+  "input_zh": "两个或多个列表",
+  "steps_en": "Select lists; preview product of counts before generating combinations.",
+  "steps_vi": "Chọn danh sách; xem trước tích số lượng trước khi tạo tổ hợp.",
+  "steps_zh": "选择列表；生成前预览数量乘积。",
+  "example": "[A,B] × [1,2] → 4 rows.",
+  "icon_concept": "cross grid",
+  "screenTip": {
+   "en": "Cross Join",
+   "vi": "Tạo tổ hợp",
+   "zh-Hans": "笛卡尔积"
+  },
+  "superTip": {
+   "en": "Select lists; preview product of counts before generating combinations.",
+   "vi": "Chọn danh sách; xem trước tích số lượng trước khi tạo tổ hợp.",
+   "zh-Hans": "选择列表；生成前预览数量乘积。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J13",
+  "target": "A09",
+  "en": "Advanced Fill",
+  "vi": "Điền nâng cao",
+  "zh": "高级填充",
+  "input_en": "Range + method + group",
+  "input_vi": "Vùng + phương pháp + nhóm",
+  "input_zh": "区域、方法与分组",
+  "steps_en": "Choose series, repeat pattern or linear interpolation; preserve formulas and group boundaries.",
+  "steps_vi": "Chọn chuỗi, mẫu lặp hoặc nội suy tuyến tính; giữ công thức và ranh giới nhóm.",
+  "steps_zh": "选择序列、重复模式或线性插值；保留公式与分组边界。",
+  "example": "[2,blank,6] → [2,4,6].",
+  "icon_concept": "fill arrow",
+  "screenTip": {
+   "en": "Advanced Fill",
+   "vi": "Điền nâng cao",
+   "zh-Hans": "高级填充"
+  },
+  "superTip": {
+   "en": "Choose series, repeat pattern or linear interpolation; preserve formulas and group boundaries.",
+   "vi": "Chọn chuỗi, mẫu lặp hoặc nội suy tuyến tính; giữ công thức và ranh giới nhóm.",
+   "zh-Hans": "选择序列、重复模式或线性插值；保留公式与分组边界。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J14",
+  "target": "A24",
+  "en": "Batch Notes",
+  "vi": "Ghi chú hàng loạt",
+  "zh": "批量批注",
+  "input_en": "Cell range + note text",
+  "input_vi": "Vùng ô + nội dung ghi chú",
+  "input_zh": "区域与批注文本",
+  "steps_en": "Add, replace or export legacy cell notes; preview existing notes and skip threaded comments.",
+  "steps_vi": "Thêm, thay hoặc xuất Notes; kiểm tra ghi chú cũ và bỏ threaded comments.",
+  "steps_zh": "添加、替换或导出旧式批注；检查现有批注并跳过线程评论。",
+  "example": "Two cells + note OK → two notes; values unchanged.",
+  "icon_concept": "note",
+  "screenTip": {
+   "en": "Batch Notes",
+   "vi": "Ghi chú hàng loạt",
+   "zh-Hans": "批量批注"
+  },
+  "superTip": {
+   "en": "Add, replace or export legacy cell notes; preview existing notes and skip threaded comments.",
+   "vi": "Thêm, thay hoặc xuất Notes; kiểm tra ghi chú cũ và bỏ threaded comments.",
+   "zh-Hans": "添加、替换或导出旧式批注；检查现有批注并跳过线程评论。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J15",
+  "target": "C13",
+  "en": "Named Range Manager",
+  "vi": "Quản lý vùng tên",
+  "zh": "名称管理",
+  "input_en": "Workbook + named ranges",
+  "input_vi": "Workbook + vùng tên",
+  "input_zh": "工作簿与名称区域",
+  "steps_en": "List scope and references; flag broken names; edit only explicitly selected safe names.",
+  "steps_vi": "Liệt kê phạm vi và tham chiếu; đánh dấu tên lỗi; chỉ sửa tên an toàn đã chọn.",
+  "steps_zh": "列出作用域与引用；标记损坏名称；仅编辑明确选择的安全名称。",
+  "example": "Name Bad=#REF! → flagged; no automatic deletion.",
+  "icon_concept": "name tag",
+  "screenTip": {
+   "en": "Named Range Manager",
+   "vi": "Quản lý vùng tên",
+   "zh-Hans": "名称管理"
+  },
+  "superTip": {
+   "en": "List scope and references; flag broken names; edit only explicitly selected safe names.",
+   "vi": "Liệt kê phạm vi và tham chiếu; đánh dấu tên lỗi; chỉ sửa tên an toàn đã chọn.",
+   "zh-Hans": "列出作用域与引用；标记损坏名称；仅编辑明确选择的安全名称。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J16",
+  "target": "A17",
+  "en": "Conditional Format Manager",
+  "vi": "Định dạng có điều kiện",
+  "zh": "条件格式管理",
+  "input_en": "Range + rule + thresholds",
+  "input_vi": "Vùng + quy tắc + ngưỡng",
+  "input_zh": "区域、规则与阈值",
+  "steps_en": "Preview existing rules and add supported threshold rules; do not erase unrelated rules.",
+  "steps_vi": "Xem trước quy tắc cũ và thêm ngưỡng hỗ trợ; không xóa quy tắc khác.",
+  "steps_zh": "预览现有规则并添加支持的阈值规则；保留无关规则。",
+  "example": "Values 4,6; rule >5 → only 6 highlighted.",
+  "icon_concept": "conditional grid",
+  "screenTip": {
+   "en": "Conditional Format Manager",
+   "vi": "Định dạng có điều kiện",
+   "zh-Hans": "条件格式管理"
+  },
+  "superTip": {
+   "en": "Preview existing rules and add supported threshold rules; do not erase unrelated rules.",
+   "vi": "Xem trước quy tắc cũ và thêm ngưỡng hỗ trợ; không xóa quy tắc khác.",
+   "zh-Hans": "预览现有规则并添加支持的阈值规则；保留无关规则。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J17",
+  "target": "D16",
+  "en": "Chart Style Manager",
+  "vi": "Định dạng biểu đồ",
+  "zh": "图表样式管理",
+  "input_en": "Selected charts + style",
+  "input_vi": "Biểu đồ chọn + kiểu",
+  "input_zh": "选中图表与样式",
+  "steps_en": "Apply consistent font, legend and dimensions; preserve series and axes.",
+  "steps_vi": "Đồng bộ font, chú giải và kích thước; giữ series và trục.",
+  "steps_zh": "统一字体、图例及尺寸；保留系列与坐标轴。",
+  "example": "Two charts → same size; data references unchanged.",
+  "icon_concept": "chart brush",
+  "screenTip": {
+   "en": "Chart Style Manager",
+   "vi": "Định dạng biểu đồ",
+   "zh-Hans": "图表样式管理"
+  },
+  "superTip": {
+   "en": "Apply consistent font, legend and dimensions; preserve series and axes.",
+   "vi": "Đồng bộ font, chú giải và kích thước; giữ series và trục.",
+   "zh-Hans": "统一字体、图例及尺寸；保留系列与坐标轴。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J18",
+  "target": "A12",
+  "en": "Find Across Workbooks",
+  "vi": "Tìm trong nhiều workbook",
+  "zh": "跨工作簿查找",
+  "input_en": "Approved files + query",
+  "input_vi": "Tệp đã chọn + từ khóa",
+  "input_zh": "批准文件与查询词",
+  "steps_en": "Search approved read-only files with macros and link refresh disabled; return locations.",
+  "steps_vi": "Tìm trong tệp chỉ đọc đã chọn, tắt macro và refresh link; trả vị trí.",
+  "steps_zh": "只读搜索批准文件，禁用宏及链接刷新；返回位置。",
+  "example": "Two files with NG → two matching locations, source files unchanged.",
+  "icon_concept": "folder search",
+  "screenTip": {
+   "en": "Find Across Workbooks",
+   "vi": "Tìm trong nhiều workbook",
+   "zh-Hans": "跨工作簿查找"
+  },
+  "superTip": {
+   "en": "Search approved read-only files with macros and link refresh disabled; return locations.",
+   "vi": "Tìm trong tệp chỉ đọc đã chọn, tắt macro và refresh link; trả vị trí.",
+   "zh-Hans": "只读搜索批准文件，禁用宏及链接刷新；返回位置。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J19",
+  "target": "B19",
+  "en": "File & Folder Inventory",
+  "vi": "Danh mục tệp thư mục",
+  "zh": "文件夹清单",
+  "input_en": "Folder + recursion option",
+  "input_vi": "Thư mục + tùy chọn đệ quy",
+  "input_zh": "文件夹与递归选项",
+  "steps_en": "List names, extensions, sizes and paths; bound depth and skip reparse points.",
+  "steps_vi": "Liệt kê tên, đuôi, dung lượng và đường dẫn; giới hạn độ sâu, bỏ reparse point.",
+  "steps_zh": "列出名称、扩展名、大小及路径；限制深度并跳过重解析点。",
+  "example": "Folder with 2 files → 2 records; no file opened.",
+  "icon_concept": "folder list",
+  "screenTip": {
+   "en": "File & Folder Inventory",
+   "vi": "Danh mục tệp thư mục",
+   "zh-Hans": "文件夹清单"
+  },
+  "superTip": {
+   "en": "List names, extensions, sizes and paths; bound depth and skip reparse points.",
+   "vi": "Liệt kê tên, đuôi, dung lượng và đường dẫn; giới hạn độ sâu, bỏ reparse point.",
+   "zh-Hans": "列出名称、扩展名、大小及路径；限制深度并跳过重解析点。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J20",
+  "target": "C12",
+  "en": "Workbook Statistics",
+  "vi": "Thống kê workbook",
+  "zh": "工作簿统计",
+  "input_en": "Workbook + scope",
+  "input_vi": "Workbook + phạm vi",
+  "input_zh": "工作簿与范围",
+  "steps_en": "Count sheets, formulas, images and links; distinguish unsupported counts.",
+  "steps_vi": "Đếm sheet, công thức, ảnh và liên kết; ghi rõ mục chưa hỗ trợ.",
+  "steps_zh": "统计工作表、公式、图片及链接；标明不支持的统计。",
+  "example": "2 sheets, 3 formulas → counts 2 and 3.",
+  "icon_concept": "audit tally",
+  "screenTip": {
+   "en": "Workbook Statistics",
+   "vi": "Thống kê workbook",
+   "zh-Hans": "工作簿统计"
+  },
+  "superTip": {
+   "en": "Count sheets, formulas, images and links; distinguish unsupported counts.",
+   "vi": "Đếm sheet, công thức, ảnh và liên kết; ghi rõ mục chưa hỗ trợ.",
+   "zh-Hans": "统计工作表、公式、图片及链接；标明不支持的统计。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J21",
+  "target": "C14",
+  "en": "Formula Generator",
+  "vi": "Tạo công thức",
+  "zh": "公式生成器",
+  "input_en": "Supported formula template + mapped columns",
+  "input_vi": "Mẫu công thức hỗ trợ + cột ánh xạ",
+  "input_zh": "支持的公式模板与映射列",
+  "steps_en": "Choose a fixed allowlisted template and preview formulas before writing to copy.",
+  "steps_vi": "Chọn mẫu cố định được phép và xem trước công thức trước khi ghi bản sao.",
+  "steps_zh": "选择允许的固定模板；预览公式后写入副本。",
+  "example": "Quantity B2 × Price C2 → =B2*C2.",
+  "icon_concept": "fx plus",
+  "screenTip": {
+   "en": "Formula Generator",
+   "vi": "Tạo công thức",
+   "zh-Hans": "公式生成器"
+  },
+  "superTip": {
+   "en": "Choose a fixed allowlisted template and preview formulas before writing to copy.",
+   "vi": "Chọn mẫu cố định được phép và xem trước công thức trước khi ghi bản sao.",
+   "zh-Hans": "选择允许的固定模板；预览公式后写入副本。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J22",
+  "target": "A25",
+  "en": "Unit Conversion",
+  "vi": "Đổi đơn vị",
+  "zh": "单位换算",
+  "input_en": "Values + dimension + from/to units",
+  "input_vi": "Giá trị + đại lượng + đơn vị nguồn/đích",
+  "input_zh": "数值、量纲及源目标单位",
+  "steps_en": "Choose compatible units and precision; reject incompatible dimensions.",
+  "steps_vi": "Chọn đơn vị tương thích và độ chính xác; từ chối khác đại lượng.",
+  "steps_zh": "选择兼容单位与精度；拒绝不同量纲。",
+  "example": "25.4 mm → 1 in; kg→in rejected.",
+  "icon_concept": "ruler arrows",
+  "screenTip": {
+   "en": "Unit Conversion",
+   "vi": "Đổi đơn vị",
+   "zh-Hans": "单位换算"
+  },
+  "superTip": {
+   "en": "Choose compatible units and precision; reject incompatible dimensions.",
+   "vi": "Chọn đơn vị tương thích và độ chính xác; từ chối khác đại lượng.",
+   "zh-Hans": "选择兼容单位与精度；拒绝不同量纲。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J23",
+  "target": "A17",
+  "en": "Custom Table Templates",
+  "vi": "Mẫu định dạng bảng",
+  "zh": "自定义表格模板",
+  "input_en": "Selected table + local style name",
+  "input_vi": "Bảng chọn + tên kiểu cục bộ",
+  "input_zh": "选中表格与本地样式名",
+  "steps_en": "Save layout and formatting only; preview applying it to another working range.",
+  "steps_vi": "Chỉ lưu bố cục và định dạng; xem trước áp dụng lên vùng làm việc khác.",
+  "steps_zh": "仅保存布局和格式；预览应用到另一工作区域。",
+  "example": "Save 3-column style → reuse with different data; no raw data saved.",
+  "icon_concept": "table template",
+  "screenTip": {
+   "en": "Custom Table Templates",
+   "vi": "Mẫu định dạng bảng",
+   "zh-Hans": "自定义表格模板"
+  },
+  "superTip": {
+   "en": "Save layout and formatting only; preview applying it to another working range.",
+   "vi": "Chỉ lưu bố cục và định dạng; xem trước áp dụng lên vùng làm việc khác.",
+   "zh-Hans": "仅保存布局和格式；预览应用到另一工作区域。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J24",
+  "target": "A18",
+  "en": "Watermark & Stamp",
+  "vi": "Dấu trạng thái",
+  "zh": "水印与标记",
+  "input_en": "Working sheet + stamp text",
+  "input_vi": "Sheet làm việc + nội dung dấu",
+  "input_zh": "工作副本与标记文本",
+  "steps_en": "Insert an identified text shape; position and remove only EngTools-owned stamps.",
+  "steps_vi": "Chèn shape chữ có ID; định vị và chỉ xóa dấu do EngTools tạo.",
+  "steps_zh": "插入带标识的文本形状；定位并仅删除 EngTools 标记。",
+  "example": "DRAFT → one printable shape; repeat does not duplicate.",
+  "icon_concept": "stamp",
+  "screenTip": {
+   "en": "Watermark & Stamp",
+   "vi": "Dấu trạng thái",
+   "zh-Hans": "水印与标记"
+  },
+  "superTip": {
+   "en": "Insert an identified text shape; position and remove only EngTools-owned stamps.",
+   "vi": "Chèn shape chữ có ID; định vị và chỉ xóa dấu do EngTools tạo.",
+   "zh-Hans": "插入带标识的文本形状；定位并仅删除 EngTools 标记。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J25",
+  "target": "B09",
+  "en": "Table of Contents",
+  "vi": "Mục lục nâng cao",
+  "zh": "目录",
+  "input_en": "Visible sheets + optional headings",
+  "input_vi": "Sheet hiện + tiêu đề tùy chọn",
+  "input_zh": "可见工作表与可选标题",
+  "steps_en": "Extend index with optional section labels and internal jump links.",
+  "steps_vi": "Mở rộng mục lục bằng nhãn mục và liên kết nội bộ.",
+  "steps_zh": "扩展索引，添加可选章节标签及内部跳转链接。",
+  "example": "Sheet A and B → two working links; hidden sheets excluded.",
+  "icon_concept": "index",
+  "screenTip": {
+   "en": "Table of Contents",
+   "vi": "Mục lục nâng cao",
+   "zh-Hans": "目录"
+  },
+  "superTip": {
+   "en": "Extend index with optional section labels and internal jump links.",
+   "vi": "Mở rộng mục lục bằng nhãn mục và liên kết nội bộ.",
+   "zh-Hans": "扩展索引，添加可选章节标签及内部跳转链接。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J26",
+  "target": "B14",
+  "en": "Sheet Protection Manager",
+  "vi": "Quản lý bảo vệ sheet",
+  "zh": "工作表保护管理",
+  "input_en": "Working sheets + authorized password",
+  "input_vi": "Sheet làm việc + mật khẩu được phép",
+  "input_zh": "工作副本与授权密码",
+  "steps_en": "Inspect protection; protect or unprotect only selected working sheets with supplied credentials.",
+  "steps_vi": "Kiểm tra bảo vệ; chỉ khóa/mở sheet làm việc bằng thông tin được cung cấp.",
+  "steps_zh": "检查保护状态；仅使用提供的凭据保护或解除选中副本。",
+  "example": "Wrong password → unchanged; no password recovery.",
+  "icon_concept": "lock",
+  "screenTip": {
+   "en": "Sheet Protection Manager",
+   "vi": "Quản lý bảo vệ sheet",
+   "zh-Hans": "工作表保护管理"
+  },
+  "superTip": {
+   "en": "Inspect protection; protect or unprotect only selected working sheets with supplied credentials.",
+   "vi": "Kiểm tra bảo vệ; chỉ khóa/mở sheet làm việc bằng thông tin được cung cấp.",
+   "zh-Hans": "检查保护状态；仅使用提供的凭据保护或解除选中副本。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J27",
+  "target": "A26",
+  "en": "Working Day Calculator",
+  "vi": "Tính ngày làm việc",
+  "zh": "工作日计算",
+  "input_en": "Dates + weekend + holiday list",
+  "input_vi": "Ngày + cuối tuần + danh sách nghỉ",
+  "input_zh": "日期、周末及节假日列表",
+  "steps_en": "Choose count or offset; declare inclusive endpoints and holiday calendar.",
+  "steps_vi": "Chọn đếm hoặc cộng ngày; xác định quy tắc tính đầu cuối và lịch nghỉ.",
+  "steps_zh": "选择计数或偏移；明确端点规则与节假日历。",
+  "example": "Mon→Fri inclusive, no holidays → 5 working days.",
+  "icon_concept": "calendar",
+  "screenTip": {
+   "en": "Working Day Calculator",
+   "vi": "Tính ngày làm việc",
+   "zh-Hans": "工作日计算"
+  },
+  "superTip": {
+   "en": "Choose count or offset; declare inclusive endpoints and holiday calendar.",
+   "vi": "Chọn đếm hoặc cộng ngày; xác định quy tắc tính đầu cuối và lịch nghỉ.",
+   "zh-Hans": "选择计数或偏移；明确端点规则与节假日历。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ },
+ {
+  "candidate": "J28",
+  "target": "I17",
+  "en": "Multilingual Glossary",
+  "vi": "Thuật ngữ đa ngôn ngữ",
+  "zh": "多语言术语表",
+  "input_en": "Search term + offline dictionary",
+  "input_vi": "Từ khóa + từ điển offline",
+  "input_zh": "搜索词与离线词典",
+  "steps_en": "Search curated EN/VN/ZH terms within Help; show meaning and source where supplied.",
+  "steps_vi": "Tra thuật ngữ EN/VN/ZH đã biên soạn trong Help; hiển thị nghĩa và nguồn nếu có.",
+  "steps_zh": "在帮助中搜索整理的英越中术语；显示释义及可用来源。",
+  "example": "GRR → Gage Repeatability and Reproducibility / Độ lặp lại và tái lập / 量具重复性和再现性.",
+  "icon_concept": "book",
+  "screenTip": {
+   "en": "Multilingual Glossary",
+   "vi": "Thuật ngữ đa ngôn ngữ",
+   "zh-Hans": "多语言术语表"
+  },
+  "superTip": {
+   "en": "Search curated EN/VN/ZH terms within Help; show meaning and source where supplied.",
+   "vi": "Tra thuật ngữ EN/VN/ZH đã biên soạn trong Help; hiển thị nghĩa và nguồn nếu có.",
+   "zh-Hans": "在帮助中搜索整理的英越中术语；显示释义及可用来源。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "extend"
+ },
+ {
+  "candidate": "J29",
+  "target": "A27",
+  "en": "Advanced Random Generator",
+  "vi": "Tạo dữ liệu ngẫu nhiên",
+  "zh": "高级随机生成器",
+  "input_en": "Mode + parameters + shape + seed",
+  "input_vi": "Chế độ + tham số + kích thước + seed",
+  "input_zh": "模式、参数、输出形状及种子",
+  "steps_en": "Choose distribution, bounds, precision, count and uniqueness; preview fixed values before applying.",
+  "steps_vi": "Chọn phân phối, giới hạn, độ chính xác, số lượng và không trùng; xem trước giá trị cố định.",
+  "steps_zh": "选择分布、边界、精度、数量及唯一性；预览固定值后应用。",
+  "example": "Integer 1–3, count 3, unique, ascending → 1,2,3.",
+  "icon_concept": "dice",
+  "screenTip": {
+   "en": "Advanced Random Generator",
+   "vi": "Tạo dữ liệu ngẫu nhiên",
+   "zh-Hans": "高级随机生成器"
+  },
+  "superTip": {
+   "en": "Choose distribution, bounds, precision, count and uniqueness; preview fixed values before applying.",
+   "vi": "Chọn phân phối, giới hạn, độ chính xác, số lượng và không trùng; xem trước giá trị cố định.",
+   "zh-Hans": "选择分布、边界、精度、数量及唯一性；预览固定值后应用。"
+  },
+  "guard": "Cancel leaves source/output unchanged; invalid input rejected before mutation.",
+  "repeat": "Second run respects working-copy lifecycle; no unintended overwrite or duplicate owned objects.",
+  "action": "new"
+ }
+]

@@ -1,0 +1,2312 @@
+{
+ "engTab": {
+  "en": "EngTools",
+  "vi": "EngTools",
+  "zh-Hans": "EngTools"
+ },
+ "bandA": {
+  "en": "Data",
+  "vi": "Dữ liệu",
+  "zh-Hans": "数据"
+ },
+ "groupA": {
+  "en": "Data",
+  "vi": "Dữ liệu",
+  "zh-Hans": "数据"
+ },
+ "sep_A0": {
+  "en": "Select & Filter",
+  "vi": "Chọn & lọc",
+  "zh-Hans": "选择与筛选"
+ },
+ "goA01": {
+  "en": "Advanced Select",
+  "vi": "Chọn nâng cao",
+  "zh-Hans": "高级选择"
+ },
+ "goA02": {
+  "en": "Filter by List",
+  "vi": "Lọc theo danh sách",
+  "zh-Hans": "按列表筛选"
+ },
+ "goA03": {
+  "en": "Same / Different",
+  "vi": "So khớp vùng",
+  "zh-Hans": "相同与不同"
+ },
+ "goA11": {
+  "en": "Visible Cells",
+  "vi": "Chỉ ô hiển thị",
+  "zh-Hans": "仅可见单元格"
+ },
+ "sep_A1": {
+  "en": "Clean & Edit",
+  "vi": "Làm sạch & sửa",
+  "zh-Hans": "清理与编辑"
+ },
+ "goA05": {
+  "en": "Clean Data",
+  "vi": "Làm sạch dữ liệu",
+  "zh-Hans": "数据清洗"
+ },
+ "goA04": {
+  "en": "Duplicates",
+  "vi": "Quản lý trùng lặp",
+  "zh-Hans": "重复项管理"
+ },
+ "goA09": {
+  "en": "Fill Blanks",
+  "vi": "Điền ô trống",
+  "zh-Hans": "填充空白"
+ },
+ "goA10": {
+  "en": "Unmerge & Fill",
+  "vi": "Tách ô và điền",
+  "zh-Hans": "取消合并并填充"
+ },
+ "goA12": {
+  "en": "Find & Replace",
+  "vi": "Tìm và thay thế",
+  "zh-Hans": "查找替换"
+ },
+ "sep_A2": {
+  "en": "Convert & Transform",
+  "vi": "Chuyển đổi",
+  "zh-Hans": "转换与处理"
+ },
+ "goA06": {
+  "en": "Text Toolkit",
+  "vi": "Xử lý văn bản",
+  "zh-Hans": "文本处理"
+ },
+ "goA07": {
+  "en": "Number Convert",
+  "vi": "Chuyển đổi số",
+  "zh-Hans": "数字转换"
+ },
+ "goA08": {
+  "en": "Date Convert",
+  "vi": "Chuyển đổi ngày",
+  "zh-Hans": "日期转换"
+ },
+ "sep_A3": {
+  "en": "Data Review",
+  "vi": "Kiểm tra dữ liệu",
+  "zh-Hans": "数据检查"
+ },
+ "goA13": {
+  "en": "Fuzzy Match",
+  "vi": "So khớp gần đúng",
+  "zh-Hans": "模糊匹配"
+ },
+ "goA14": {
+  "en": "Random Sample",
+  "vi": "Lấy mẫu ngẫu nhiên",
+  "zh-Hans": "随机抽样"
+ },
+ "goA15": {
+  "en": "Advanced Sort",
+  "vi": "Sắp xếp nâng cao",
+  "zh-Hans": "高级排序"
+ },
+ "goA16": {
+  "en": "Data Validation",
+  "vi": "Kiểm tra xác thực",
+  "zh-Hans": "数据验证检查"
+ },
+ "sep_A4": {
+  "en": "Format & Copy",
+  "vi": "Định dạng & sao chép",
+  "zh-Hans": "格式与复制"
+ },
+ "goA17": {
+  "en": "Auto Format Table",
+  "vi": "Định dạng bảng",
+  "zh-Hans": "表格格式化"
+ },
+ "goA18": {
+  "en": "Image Manager",
+  "vi": "Quản lý hình ảnh",
+  "zh-Hans": "图片管理"
+ },
+ "goA19": {
+  "en": "Copy Multiple Ranges",
+  "vi": "Sao chép nhiều vùng",
+  "zh-Hans": "复制多个区域"
+ },
+ "goA20": {
+  "en": "Paste Special Plus",
+  "vi": "Dán nâng cao",
+  "zh-Hans": "增强选择性粘贴"
+ },
+ "goA21": {
+  "en": "Insert Rows / Columns",
+  "vi": "Chèn hàng hoặc cột",
+  "zh-Hans": "插入行列"
+ },
+ "goA24": {
+  "en": "Batch Notes",
+  "vi": "Ghi chú hàng loạt",
+  "zh-Hans": "批量批注"
+ },
+ "sep_A5": {
+  "en": "Generate & Calculate",
+  "vi": "Tạo & tính toán",
+  "zh-Hans": "生成与计算"
+ },
+ "goA22": {
+  "en": "Advanced Numbering",
+  "vi": "Đánh số nâng cao",
+  "zh-Hans": "高级编号"
+ },
+ "goA23": {
+  "en": "Cross Join",
+  "vi": "Tạo tổ hợp",
+  "zh-Hans": "笛卡尔积"
+ },
+ "goA25": {
+  "en": "Unit Conversion",
+  "vi": "Đổi đơn vị",
+  "zh-Hans": "单位换算"
+ },
+ "goA26": {
+  "en": "Working Day Calculator",
+  "vi": "Tính ngày làm việc",
+  "zh-Hans": "工作日计算"
+ },
+ "goA27": {
+  "en": "Advanced Random Generator",
+  "vi": "Tạo dữ liệu ngẫu nhiên",
+  "zh-Hans": "高级随机生成器"
+ },
+ "quickA05": {
+  "en": "Clean Data",
+  "vi": "Làm sạch dữ liệu",
+  "zh-Hans": "数据清洗"
+ },
+ "quickA10": {
+  "en": "Unmerge & Fill",
+  "vi": "Tách ô và điền",
+  "zh-Hans": "取消合并并填充"
+ },
+ "quickA04": {
+  "en": "Duplicates",
+  "vi": "Quản lý trùng lặp",
+  "zh-Hans": "重复项管理"
+ },
+ "bandB": {
+  "en": "Files",
+  "vi": "Tệp",
+  "zh-Hans": "文件"
+ },
+ "groupB": {
+  "en": "Files",
+  "vi": "Tệp",
+  "zh-Hans": "文件"
+ },
+ "sep_B0": {
+  "en": "Combine & Merge",
+  "vi": "Gộp dữ liệu",
+  "zh-Hans": "合并数据"
+ },
+ "goB01": {
+  "en": "Combine Files",
+  "vi": "Gộp tệp",
+  "zh-Hans": "合并文件"
+ },
+ "goB02": {
+  "en": "Combine Sheets",
+  "vi": "Gộp trang tính",
+  "zh-Hans": "合并工作表"
+ },
+ "goB06": {
+  "en": "Merge by Key",
+  "vi": "Ghép theo khóa",
+  "zh-Hans": "按键合并"
+ },
+ "goB07": {
+  "en": "Stack / Unstack",
+  "vi": "Xếp chồng dữ liệu",
+  "zh-Hans": "堆叠与还原"
+ },
+ "sep_B1": {
+  "en": "Compare & Map",
+  "vi": "So sánh & ánh xạ",
+  "zh-Hans": "比较与映射"
+ },
+ "goB04": {
+  "en": "Compare Data",
+  "vi": "So sánh nâng cao",
+  "zh-Hans": "高级比较"
+ },
+ "goB05": {
+  "en": "Compare Tolerance",
+  "vi": "So sánh theo sai số",
+  "zh-Hans": "容差比较"
+ },
+ "goB12": {
+  "en": "Snapshot Compare",
+  "vi": "Ảnh chụp và so sánh",
+  "zh-Hans": "快照比较"
+ },
+ "goB16": {
+  "en": "Column Mapping",
+  "vi": "Ánh xạ cột",
+  "zh-Hans": "列映射"
+ },
+ "sep_B2": {
+  "en": "Workbooks & Sheets",
+  "vi": "Sổ & trang tính",
+  "zh-Hans": "工作簿与工作表"
+ },
+ "goB14": {
+  "en": "Sheet Manager",
+  "vi": "Quản lý trang tính",
+  "zh-Hans": "工作表管理"
+ },
+ "goB03": {
+  "en": "Split Data",
+  "vi": "Tách dữ liệu",
+  "zh-Hans": "拆分数据"
+ },
+ "goB08": {
+  "en": "Rename Sheets",
+  "vi": "Đổi tên hàng loạt",
+  "zh-Hans": "批量重命名"
+ },
+ "goB09": {
+  "en": "Sheet Index",
+  "vi": "Mục lục trang tính",
+  "zh-Hans": "工作表目录"
+ },
+ "goB13": {
+  "en": "Workbook Cleanup",
+  "vi": "Dọn sổ làm việc",
+  "zh-Hans": "清理工作簿"
+ },
+ "goB17": {
+  "en": "Batch Print Setup",
+  "vi": "Thiết lập in hàng loạt",
+  "zh-Hans": "批量页面设置"
+ },
+ "goB18": {
+  "en": "Hyperlink Manager",
+  "vi": "Quản lý liên kết",
+  "zh-Hans": "超链接管理"
+ },
+ "sep_B3": {
+  "en": "Export & Convert",
+  "vi": "Xuất & chuyển đổi",
+  "zh-Hans": "导出与转换"
+ },
+ "goB10": {
+  "en": "Batch PDF",
+  "vi": "Xuất PDF hàng loạt",
+  "zh-Hans": "批量导出PDF"
+ },
+ "goB11": {
+  "en": "CSV Export",
+  "vi": "Xuất CSV",
+  "zh-Hans": "导出CSV"
+ },
+ "goB15": {
+  "en": "File Converter",
+  "vi": "Đổi định dạng tệp",
+  "zh-Hans": "批量转换"
+ },
+ "goB19": {
+  "en": "File & Folder Inventory",
+  "vi": "Danh mục tệp thư mục",
+  "zh-Hans": "文件夹清单"
+ },
+ "quickB01": {
+  "en": "Combine Files",
+  "vi": "Gộp tệp",
+  "zh-Hans": "合并文件"
+ },
+ "quickB04": {
+  "en": "Compare Data",
+  "vi": "So sánh nâng cao",
+  "zh-Hans": "高级比较"
+ },
+ "quickB07": {
+  "en": "Stack / Unstack",
+  "vi": "Xếp chồng dữ liệu",
+  "zh-Hans": "堆叠与还原"
+ },
+ "bandC": {
+  "en": "Formulas",
+  "vi": "Công thức",
+  "zh-Hans": "公式"
+ },
+ "groupC": {
+  "en": "Formulas",
+  "vi": "Công thức",
+  "zh-Hans": "公式"
+ },
+ "sep_C0": {
+  "en": "Formula Inspection",
+  "vi": "Kiểm tra công thức",
+  "zh-Hans": "公式检查"
+ },
+ "goC01": {
+  "en": "Formula Audit",
+  "vi": "Công thức khác mẫu",
+  "zh-Hans": "公式不一致"
+ },
+ "goC02": {
+  "en": "Hardcoded Cells",
+  "vi": "Phát hiện hằng số",
+  "zh-Hans": "常量检测"
+ },
+ "goC03": {
+  "en": "Missing Formula",
+  "vi": "Thiếu công thức",
+  "zh-Hans": "缺少公式"
+ },
+ "goC04": {
+  "en": "Formula Heatmap",
+  "vi": "Bản đồ công thức",
+  "zh-Hans": "公式热图"
+ },
+ "goC08": {
+  "en": "Hardcoded Numbers",
+  "vi": "Số trong công thức",
+  "zh-Hans": "公式中的数字"
+ },
+ "sep_C1": {
+  "en": "Errors & Links",
+  "vi": "Lỗi & liên kết",
+  "zh-Hans": "错误与链接"
+ },
+ "goC05": {
+  "en": "Error Scanner",
+  "vi": "Quét lỗi",
+  "zh-Hans": "错误扫描"
+ },
+ "goC06": {
+  "en": "External Links",
+  "vi": "Liên kết ngoài",
+  "zh-Hans": "外部链接"
+ },
+ "goC07": {
+  "en": "Hidden Data",
+  "vi": "Dữ liệu ẩn",
+  "zh-Hans": "隐藏数据"
+ },
+ "sep_C2": {
+  "en": "Edit & Trace",
+  "vi": "Sửa & truy vết",
+  "zh-Hans": "编辑与追踪"
+ },
+ "goC10": {
+  "en": "Reference Switch",
+  "vi": "Đổi kiểu tham chiếu",
+  "zh-Hans": "切换引用"
+ },
+ "goC09": {
+  "en": "Formula to Value",
+  "vi": "Cố định giá trị",
+  "zh-Hans": "公式转数值"
+ },
+ "goC11": {
+  "en": "Formula Dependency",
+  "vi": "Quan hệ công thức",
+  "zh-Hans": "公式依赖"
+ },
+ "goC12": {
+  "en": "Workbook Audit",
+  "vi": "Báo cáo kiểm tra",
+  "zh-Hans": "工作簿审核"
+ },
+ "goC13": {
+  "en": "Named Range Manager",
+  "vi": "Quản lý vùng tên",
+  "zh-Hans": "名称管理"
+ },
+ "goC14": {
+  "en": "Formula Generator",
+  "vi": "Tạo công thức",
+  "zh-Hans": "公式生成器"
+ },
+ "quickC01": {
+  "en": "Formula Audit",
+  "vi": "Công thức khác mẫu",
+  "zh-Hans": "公式不一致"
+ },
+ "quickC05": {
+  "en": "Error Scanner",
+  "vi": "Quét lỗi",
+  "zh-Hans": "错误扫描"
+ },
+ "quickC06": {
+  "en": "External Links",
+  "vi": "Liên kết ngoài",
+  "zh-Hans": "外部链接"
+ },
+ "bandD": {
+  "en": "Explore",
+  "vi": "Khám phá",
+  "zh-Hans": "探索分析"
+ },
+ "groupD": {
+  "en": "Explore",
+  "vi": "Khám phá",
+  "zh-Hans": "探索分析"
+ },
+ "sep_D0": {
+  "en": "Descriptive Statistics",
+  "vi": "Thống kê mô tả",
+  "zh-Hans": "描述性统计"
+ },
+ "goD01": {
+  "en": "Quick Stats",
+  "vi": "Thống kê nhanh",
+  "zh-Hans": "快速统计"
+ },
+ "goD02": {
+  "en": "Data Profiling",
+  "vi": "Hồ sơ dữ liệu",
+  "zh-Hans": "数据概况"
+ },
+ "goD03": {
+  "en": "Descriptive Stats",
+  "vi": "Thống kê mô tả",
+  "zh-Hans": "描述统计"
+ },
+ "goD13": {
+  "en": "Confidence Int.",
+  "vi": "Khoảng tin cậy",
+  "zh-Hans": "置信区间"
+ },
+ "sep_D1": {
+  "en": "Plots & Variation",
+  "vi": "Biểu đồ & biến thiên",
+  "zh-Hans": "图表与变异"
+ },
+ "goD04": {
+  "en": "Histogram",
+  "vi": "Biểu đồ tần suất",
+  "zh-Hans": "直方图"
+ },
+ "goD05": {
+  "en": "Group Boxplot",
+  "vi": "Biểu đồ hộp",
+  "zh-Hans": "分组箱线图"
+ },
+ "goD06": {
+  "en": "Dot Plot",
+  "vi": "Biểu đồ chấm",
+  "zh-Hans": "点图"
+ },
+ "goD07": {
+  "en": "Scatter Plot",
+  "vi": "Biểu đồ phân tán",
+  "zh-Hans": "散点图"
+ },
+ "goD14": {
+  "en": "Run Chart",
+  "vi": "Biểu đồ diễn biến",
+  "zh-Hans": "运行图"
+ },
+ "goD15": {
+  "en": "Multi-Vari Chart",
+  "vi": "Biến thiên đa yếu tố",
+  "zh-Hans": "多变异图"
+ },
+ "goD16": {
+  "en": "Chart Style Manager",
+  "vi": "Định dạng biểu đồ",
+  "zh-Hans": "图表样式管理"
+ },
+ "sep_D2": {
+  "en": "Distribution & Relationships",
+  "vi": "Phân bố & tương quan",
+  "zh-Hans": "分布与相关"
+ },
+ "goD10": {
+  "en": "Normality Test",
+  "vi": "Kiểm định chuẩn",
+  "zh-Hans": "正态性检验"
+ },
+ "goD08": {
+  "en": "Correlation Matrix",
+  "vi": "Ma trận tương quan",
+  "zh-Hans": "相关矩阵"
+ },
+ "goD09": {
+  "en": "Outlier Detection",
+  "vi": "Ngoại lệ",
+  "zh-Hans": "异常值"
+ },
+ "goD11": {
+  "en": "Probability Plot",
+  "vi": "Biểu đồ xác suất",
+  "zh-Hans": "概率图"
+ },
+ "goD12": {
+  "en": "Distribution Fit",
+  "vi": "Khớp phân phối",
+  "zh-Hans": "分布拟合"
+ },
+ "quickD01": {
+  "en": "Quick Stats",
+  "vi": "Thống kê nhanh",
+  "zh-Hans": "快速统计"
+ },
+ "quickD04": {
+  "en": "Histogram",
+  "vi": "Biểu đồ tần suất",
+  "zh-Hans": "直方图"
+ },
+ "quickD07": {
+  "en": "Scatter Plot",
+  "vi": "Biểu đồ phân tán",
+  "zh-Hans": "散点图"
+ },
+ "bandE": {
+  "en": "SPC",
+  "vi": "SPC",
+  "zh-Hans": "SPC"
+ },
+ "groupE": {
+  "en": "SPC",
+  "vi": "SPC",
+  "zh-Hans": "SPC"
+ },
+ "sep_E0": {
+  "en": "Control Charts",
+  "vi": "Biểu đồ kiểm soát",
+  "zh-Hans": "控制图"
+ },
+ "goE01": {
+  "en": "Chart Wizard",
+  "vi": "Chọn biểu đồ kiểm soát",
+  "zh-Hans": "控制图向导"
+ },
+ "goE02": {
+  "en": "I-MR Chart",
+  "vi": "Biểu đồ I-MR",
+  "zh-Hans": "单值移动极差图"
+ },
+ "goE03": {
+  "en": "Xbar-R Chart",
+  "vi": "Biểu đồ Xbar-R",
+  "zh-Hans": "均值极差图"
+ },
+ "goE04": {
+  "en": "Xbar-S Chart",
+  "vi": "Biểu đồ Xbar-S",
+  "zh-Hans": "均值标准差图"
+ },
+ "goE05": {
+  "en": "p/np Chart",
+  "vi": "Biểu đồ p/np",
+  "zh-Hans": "p与np图"
+ },
+ "goE06": {
+  "en": "c/u Chart",
+  "vi": "Biểu đồ c/u",
+  "zh-Hans": "c与u图"
+ },
+ "sep_E1": {
+  "en": "Chart Monitoring",
+  "vi": "Giám sát biểu đồ",
+  "zh-Hans": "控制图监控"
+ },
+ "goE09": {
+  "en": "Update Chart",
+  "vi": "Cập nhật biểu đồ",
+  "zh-Hans": "更新图表"
+ },
+ "goE07": {
+  "en": "Nelson Rules",
+  "vi": "Quy tắc Nelson",
+  "zh-Hans": "纳尔逊规则"
+ },
+ "goE08": {
+  "en": "Phase I / II",
+  "vi": "Giai đoạn I và II",
+  "zh-Hans": "第一和第二阶段"
+ },
+ "goE10": {
+  "en": "Staged Chart",
+  "vi": "Kiểm soát theo giai đoạn",
+  "zh-Hans": "分阶段控制图"
+ },
+ "goE11": {
+  "en": "EWMA",
+  "vi": "EWMA",
+  "zh-Hans": "指数加权移动平均"
+ },
+ "goE12": {
+  "en": "CUSUM",
+  "vi": "CUSUM",
+  "zh-Hans": "累积和"
+ },
+ "sep_E2": {
+  "en": "Capability",
+  "vi": "Năng lực quá trình",
+  "zh-Hans": "过程能力"
+ },
+ "goE13": {
+  "en": "Capability",
+  "vi": "Năng lực quá trình",
+  "zh-Hans": "过程能力"
+ },
+ "goE14": {
+  "en": "Multiple Cpk",
+  "vi": "Nhiều chỉ số Cpk",
+  "zh-Hans": "多个Cpk分析"
+ },
+ "goE15": {
+  "en": "Cpk Snapshot",
+  "vi": "Tóm tắt năng lực",
+  "zh-Hans": "能力概览"
+ },
+ "goE16": {
+  "en": "One-sided Cpk",
+  "vi": "Năng lực một phía",
+  "zh-Hans": "单侧能力"
+ },
+ "goE17": {
+  "en": "Non-normal Cpk",
+  "vi": "Phân phối phi chuẩn",
+  "zh-Hans": "非正态能力"
+ },
+ "goE19": {
+  "en": "Multi-group Cpk",
+  "vi": "Năng lực theo nhóm",
+  "zh-Hans": "分组能力"
+ },
+ "sep_E3": {
+  "en": "Review & Diagnostics",
+  "vi": "Kiểm tra & chẩn đoán",
+  "zh-Hans": "审核与诊断"
+ },
+ "goE18": {
+  "en": "Observed / Exp. PPM",
+  "vi": "PPM thực tế và dự kiến",
+  "zh-Hans": "实测和预期PPM"
+ },
+ "goE20": {
+  "en": "Cpk Ranking",
+  "vi": "Xếp hạng năng lực",
+  "zh-Hans": "能力排名"
+ },
+ "goE21": {
+  "en": "Cpk CI",
+  "vi": "Khoảng tin cậy năng lực",
+  "zh-Hans": "能力置信区间"
+ },
+ "goE22": {
+  "en": "Validity Check",
+  "vi": "Kiểm tra điều kiện",
+  "zh-Hans": "统计有效性"
+ },
+ "goE23": {
+  "en": "Calc Details",
+  "vi": "Chi tiết tính toán",
+  "zh-Hans": "计算详情"
+ },
+ "quickE02": {
+  "en": "I-MR Chart",
+  "vi": "Biểu đồ I-MR",
+  "zh-Hans": "单值移动极差图"
+ },
+ "quickE03": {
+  "en": "Xbar-R Chart",
+  "vi": "Biểu đồ Xbar-R",
+  "zh-Hans": "均值极差图"
+ },
+ "quickE13": {
+  "en": "Capability",
+  "vi": "Năng lực quá trình",
+  "zh-Hans": "过程能力"
+ },
+ "bandF": {
+  "en": "MSA",
+  "vi": "MSA",
+  "zh-Hans": "MSA"
+ },
+ "groupF": {
+  "en": "MSA",
+  "vi": "MSA",
+  "zh-Hans": "MSA"
+ },
+ "sep_F0": {
+  "en": "Study Setup",
+  "vi": "Thiết lập nghiên cứu",
+  "zh-Hans": "研究设置"
+ },
+ "goF01": {
+  "en": "Study Design",
+  "vi": "Thiết kế MSA",
+  "zh-Hans": "测量系统研究设计"
+ },
+ "goF02": {
+  "en": "Randomize Order",
+  "vi": "Thứ tự đo ngẫu nhiên",
+  "zh-Hans": "随机测量顺序"
+ },
+ "goF16": {
+  "en": "MSA Diagnosis",
+  "vi": "Chẩn đoán MSA",
+  "zh-Hans": "测量系统诊断"
+ },
+ "sep_F1": {
+  "en": "Variable MSA",
+  "vi": "MSA biến lượng",
+  "zh-Hans": "计量型MSA"
+ },
+ "goF03": {
+  "en": "Gage R&R ANOVA",
+  "vi": "Gage R&R ANOVA",
+  "zh-Hans": "量具分析方差法"
+ },
+ "goF04": {
+  "en": "Gage R&R Avg/R",
+  "vi": "Gage R&R trung bình và khoảng",
+  "zh-Hans": "量具分析均值极差法"
+ },
+ "goF11": {
+  "en": "Type 1 Gage",
+  "vi": "Năng lực thiết bị loại 1",
+  "zh-Hans": "一型量具"
+ },
+ "goF12": {
+  "en": "Nested R&R",
+  "vi": "Gage R&R lồng nhau",
+  "zh-Hans": "嵌套量具"
+ },
+ "sep_F2": {
+  "en": "Attribute MSA",
+  "vi": "MSA thuộc tính",
+  "zh-Hans": "计数型MSA"
+ },
+ "goF05": {
+  "en": "Attribute MSA",
+  "vi": "Độ nhất trí thuộc tính",
+  "zh-Hans": "属性一致性"
+ },
+ "goF06": {
+  "en": "False Accept/Reject",
+  "vi": "Chấp nhận sai và loại sai",
+  "zh-Hans": "误收和误拒"
+ },
+ "goF07": {
+  "en": "Kappa",
+  "vi": "Kappa",
+  "zh-Hans": "卡帕系数"
+ },
+ "sep_F3": {
+  "en": "Bias & Stability",
+  "vi": "Độ chệch & ổn định",
+  "zh-Hans": "偏倚与稳定性"
+ },
+ "goF08": {
+  "en": "Bias Study",
+  "vi": "Độ chệch",
+  "zh-Hans": "偏倚"
+ },
+ "goF09": {
+  "en": "Linearity Study",
+  "vi": "Độ tuyến tính",
+  "zh-Hans": "线性"
+ },
+ "goF10": {
+  "en": "Stability Study",
+  "vi": "Độ ổn định",
+  "zh-Hans": "稳定性"
+ },
+ "sep_F4": {
+  "en": "Method Comparison",
+  "vi": "So sánh phương pháp",
+  "zh-Hans": "方法比较"
+ },
+ "goF13": {
+  "en": "Method Compare",
+  "vi": "So sánh phương pháp đo",
+  "zh-Hans": "测量方法比较"
+ },
+ "goF14": {
+  "en": "Bland-Altman",
+  "vi": "Biểu đồ Bland-Altman",
+  "zh-Hans": "布兰德奥特曼图"
+ },
+ "goF15": {
+  "en": "Deming Regression",
+  "vi": "Hồi quy Deming",
+  "zh-Hans": "戴明回归"
+ },
+ "quickF01": {
+  "en": "Study Design",
+  "vi": "Thiết kế MSA",
+  "zh-Hans": "测量系统研究设计"
+ },
+ "quickF03": {
+  "en": "Gage R&R ANOVA",
+  "vi": "Gage R&R ANOVA",
+  "zh-Hans": "量具分析方差法"
+ },
+ "quickF05": {
+  "en": "Attribute MSA",
+  "vi": "Độ nhất trí thuộc tính",
+  "zh-Hans": "属性一致性"
+ },
+ "bandG": {
+  "en": "Statistics",
+  "vi": "Thống kê",
+  "zh-Hans": "统计"
+ },
+ "groupG": {
+  "en": "Statistics",
+  "vi": "Thống kê",
+  "zh-Hans": "统计"
+ },
+ "sep_G0": {
+  "en": "Mean & Variance",
+  "vi": "Trung bình & phương sai",
+  "zh-Hans": "均值与方差"
+ },
+ "goG01": {
+  "en": "Test Wizard",
+  "vi": "Chọn kiểm định",
+  "zh-Hans": "检验向导"
+ },
+ "goG02": {
+  "en": "1-Sample t-test",
+  "vi": "Kiểm định t một mẫu",
+  "zh-Hans": "单样本t检验"
+ },
+ "goG03": {
+  "en": "2-Sample t-test",
+  "vi": "Kiểm định t hai mẫu",
+  "zh-Hans": "双样本t检验"
+ },
+ "goG04": {
+  "en": "Paired t-test",
+  "vi": "Kiểm định t ghép cặp",
+  "zh-Hans": "配对t检验"
+ },
+ "goG09": {
+  "en": "Variance Test",
+  "vi": "Phương sai",
+  "zh-Hans": "方差检验"
+ },
+ "sep_G1": {
+  "en": "Attribute Tests",
+  "vi": "Kiểm định thuộc tính",
+  "zh-Hans": "计数型检验"
+ },
+ "goG05": {
+  "en": "1-Proportion",
+  "vi": "Một tỷ lệ",
+  "zh-Hans": "单比例检验"
+ },
+ "goG06": {
+  "en": "2-Proportion",
+  "vi": "Hai tỷ lệ",
+  "zh-Hans": "双比例检验"
+ },
+ "goG07": {
+  "en": "Chi-square",
+  "vi": "Chi bình phương",
+  "zh-Hans": "卡方检验"
+ },
+ "goG08": {
+  "en": "Fisher Exact",
+  "vi": "Fisher chính xác",
+  "zh-Hans": "费舍尔精确检验"
+ },
+ "sep_G2": {
+  "en": "ANOVA & Regression",
+  "vi": "ANOVA & hồi quy",
+  "zh-Hans": "方差与回归分析"
+ },
+ "goG10": {
+  "en": "One-way ANOVA",
+  "vi": "ANOVA một yếu tố",
+  "zh-Hans": "单因素方差分析"
+ },
+ "goG11": {
+  "en": "Two-way ANOVA",
+  "vi": "ANOVA hai yếu tố",
+  "zh-Hans": "双因素方差分析"
+ },
+ "goG12": {
+  "en": "Non-parametric",
+  "vi": "Phi tham số",
+  "zh-Hans": "非参数检验"
+ },
+ "goG13": {
+  "en": "Linear Regression",
+  "vi": "Hồi quy tuyến tính",
+  "zh-Hans": "线性回归"
+ },
+ "goG14": {
+  "en": "Multiple Regression",
+  "vi": "Hồi quy bội",
+  "zh-Hans": "多元回归"
+ },
+ "sep_G3": {
+  "en": "Design & Power",
+  "vi": "Thiết kế & lực kiểm định",
+  "zh-Hans": "试验设计与功效"
+ },
+ "goG16": {
+  "en": "DOE",
+  "vi": "Thiết kế thí nghiệm",
+  "zh-Hans": "试验设计"
+ },
+ "goG15": {
+  "en": "Sample Size/Power",
+  "vi": "Cỡ mẫu và lực kiểm định",
+  "zh-Hans": "样本量和功效"
+ },
+ "quickG03": {
+  "en": "2-Sample t-test",
+  "vi": "Kiểm định t hai mẫu",
+  "zh-Hans": "双样本t检验"
+ },
+ "quickG10": {
+  "en": "One-way ANOVA",
+  "vi": "ANOVA một yếu tố",
+  "zh-Hans": "单因素方差分析"
+ },
+ "quickG13": {
+  "en": "Linear Regression",
+  "vi": "Hồi quy tuyến tính",
+  "zh-Hans": "线性回归"
+ },
+ "bandH": {
+  "en": "Quality",
+  "vi": "Chất lượng",
+  "zh-Hans": "质量"
+ },
+ "groupH": {
+  "en": "Quality",
+  "vi": "Chất lượng",
+  "zh-Hans": "质量"
+ },
+ "sep_H0": {
+  "en": "Pareto & Causes",
+  "vi": "Pareto & nguyên nhân",
+  "zh-Hans": "帕累托与原因"
+ },
+ "goH01": {
+  "en": "Pareto",
+  "vi": "Biểu đồ Pareto",
+  "zh-Hans": "排列图"
+ },
+ "goH02": {
+  "en": "Drill-down Pareto",
+  "vi": "Phân rã Pareto",
+  "zh-Hans": "下钻排列图"
+ },
+ "goH03": {
+  "en": "Weighted Pareto",
+  "vi": "Pareto có trọng số",
+  "zh-Hans": "加权排列图"
+ },
+ "goH04": {
+  "en": "Fishbone",
+  "vi": "Sơ đồ xương cá",
+  "zh-Hans": "鱼骨图"
+ },
+ "sep_H1": {
+  "en": "Defect Analysis",
+  "vi": "Phân tích lỗi",
+  "zh-Hans": "缺陷分析"
+ },
+ "goH07": {
+  "en": "Defect Heatmap",
+  "vi": "Bản đồ lỗi",
+  "zh-Hans": "缺陷热图"
+ },
+ "goH05": {
+  "en": "Stratification",
+  "vi": "Phân tầng",
+  "zh-Hans": "分层分析"
+ },
+ "goH11": {
+  "en": "Defect Concentration",
+  "vi": "Tập trung lỗi",
+  "zh-Hans": "缺陷集中度"
+ },
+ "goH12": {
+  "en": "Screening Eff.",
+  "vi": "Hiệu quả sàng lọc",
+  "zh-Hans": "筛选有效性"
+ },
+ "sep_H2": {
+  "en": "Monitor & Improve",
+  "vi": "Giám sát & cải tiến",
+  "zh-Hans": "监控与改善"
+ },
+ "goH09": {
+  "en": "Dashboard",
+  "vi": "Bảng chất lượng",
+  "zh-Hans": "质量看板"
+ },
+ "goH06": {
+  "en": "Before / After",
+  "vi": "Trước và sau",
+  "zh-Hans": "前后对比"
+ },
+ "goH08": {
+  "en": "Trend Analysis",
+  "vi": "Xu hướng",
+  "zh-Hans": "趋势分析"
+ },
+ "goH10": {
+  "en": "AQL Sampling",
+  "vi": "Lấy mẫu AQL",
+  "zh-Hans": "AQL抽样"
+ },
+ "quickH01": {
+  "en": "Pareto",
+  "vi": "Biểu đồ Pareto",
+  "zh-Hans": "排列图"
+ },
+ "quickH04": {
+  "en": "Fishbone",
+  "vi": "Sơ đồ xương cá",
+  "zh-Hans": "鱼骨图"
+ },
+ "quickH09": {
+  "en": "Dashboard",
+  "vi": "Bảng chất lượng",
+  "zh-Hans": "质量看板"
+ },
+ "bandI": {
+  "en": "Workflow",
+  "vi": "Quy trình",
+  "zh-Hans": "工作流"
+ },
+ "groupI": {
+  "en": "Workflow",
+  "vi": "Quy trình",
+  "zh-Hans": "工作流"
+ },
+ "sep_I0": {
+  "en": "Presets & Runs",
+  "vi": "Preset & lần chạy",
+  "zh-Hans": "预设与运行"
+ },
+ "goI02": {
+  "en": "Run Preset",
+  "vi": "Chạy cấu hình",
+  "zh-Hans": "运行预设"
+ },
+ "goI01": {
+  "en": "Save Preset",
+  "vi": "Lưu cấu hình",
+  "zh-Hans": "保存预设"
+ },
+ "goI03": {
+  "en": "Saved Workflow",
+  "vi": "Quy trình đã lưu",
+  "zh-Hans": "保存的流程"
+ },
+ "goI04": {
+  "en": "Batch Processing",
+  "vi": "Xử lý hàng loạt",
+  "zh-Hans": "批处理"
+ },
+ "goI20": {
+  "en": "Analysis History",
+  "vi": "Lịch sử",
+  "zh-Hans": "分析历史"
+ },
+ "sep_I1": {
+  "en": "Quick Access",
+  "vi": "Truy cập nhanh",
+  "zh-Hans": "快速访问"
+ },
+ "goI05": {
+  "en": "Favorites",
+  "vi": "Yêu thích",
+  "zh-Hans": "收藏"
+ },
+ "goI06": {
+  "en": "Recent Tools",
+  "vi": "Gần đây",
+  "zh-Hans": "最近使用"
+ },
+ "goI07": {
+  "en": "Search Tools",
+  "vi": "Tìm công cụ",
+  "zh-Hans": "查找工具"
+ },
+ "goI08": {
+  "en": "Keyboard Shortcuts",
+  "vi": "Phím tắt",
+  "zh-Hans": "快捷键"
+ },
+ "sep_I2": {
+  "en": "Safe Operations",
+  "vi": "Thao tác an toàn",
+  "zh-Hans": "安全操作"
+ },
+ "goI09": {
+  "en": "Preview",
+  "vi": "Xem trước",
+  "zh-Hans": "预览"
+ },
+ "goI10": {
+  "en": "Safe Output",
+  "vi": "Đầu ra an toàn",
+  "zh-Hans": "安全输出"
+ },
+ "goI11": {
+  "en": "Undo Last",
+  "vi": "Hoàn tác",
+  "zh-Hans": "撤销"
+ },
+ "sep_I3": {
+  "en": "Reports",
+  "vi": "Báo cáo",
+  "zh-Hans": "报告"
+ },
+ "goI12": {
+  "en": "Live Report",
+  "vi": "Báo cáo động",
+  "zh-Hans": "动态报告"
+ },
+ "goI13": {
+  "en": "Standalone Report",
+  "vi": "Báo cáo độc lập",
+  "zh-Hans": "独立报告"
+ },
+ "goI14": {
+  "en": "Export PDF",
+  "vi": "Xuất PDF",
+  "zh-Hans": "导出PDF"
+ },
+ "goI19": {
+  "en": "Refresh Analysis",
+  "vi": "Làm mới",
+  "zh-Hans": "刷新分析"
+ },
+ "sep_I4": {
+  "en": "Settings & Help",
+  "vi": "Cài đặt & trợ giúp",
+  "zh-Hans": "设置与帮助"
+ },
+ "goI17": {
+  "en": "Help & Examples",
+  "vi": "Trợ giúp và ví dụ",
+  "zh-Hans": "帮助和示例"
+ },
+ "goI15": {
+  "en": "Settings I/O",
+  "vi": "Nhập xuất thiết lập",
+  "zh-Hans": "设置导入导出"
+ },
+ "goI16": {
+  "en": "Diagnostic Log",
+  "vi": "Nhật ký",
+  "zh-Hans": "诊断日志"
+ },
+ "goI18": {
+  "en": "Language",
+  "vi": "Ngôn ngữ",
+  "zh-Hans": "语言"
+ },
+ "quickI05": {
+  "en": "Favorites",
+  "vi": "Yêu thích",
+  "zh-Hans": "收藏"
+ },
+ "quickI06": {
+  "en": "Recent Tools",
+  "vi": "Gần đây",
+  "zh-Hans": "最近使用"
+ },
+ "quickI07": {
+  "en": "Search Tools",
+  "vi": "Tìm công cụ",
+  "zh-Hans": "查找工具"
+ },
+ "supportGroup": {
+  "en": "Support",
+  "vi": "Hỗ trợ",
+  "zh-Hans": "支持"
+ },
+ "findTools": {
+  "en": "Explorer",
+  "vi": "Khám phá",
+  "zh-Hans": "工具浏览"
+ },
+ "workspaceMenu": {
+  "en": "Settings",
+  "vi": "Cài đặt",
+  "zh-Hans": "设置"
+ },
+ "center": {
+  "en": "Help",
+  "vi": "Trợ giúp",
+  "zh-Hans": "帮助"
+ },
+ "sep_tabs": {
+  "en": "Workspace tabs",
+  "vi": "Tab làm việc",
+  "zh-Hans": "工作区选项卡"
+ },
+ "show0": {
+  "en": "ET Data",
+  "vi": "ET Data",
+  "zh-Hans": "ET Data"
+ },
+ "workspace0": {
+  "en": "ET Data",
+  "vi": "ET Data",
+  "zh-Hans": "ET Data"
+ },
+ "opt0_0": {
+  "en": "Select",
+  "vi": "Chọn & lọc",
+  "zh-Hans": "选择"
+ },
+ "directA01": {
+  "en": "Advanced Select",
+  "vi": "Chọn nâng cao",
+  "zh-Hans": "高级选择"
+ },
+ "directA02": {
+  "en": "Filter by List",
+  "vi": "Lọc theo danh sách",
+  "zh-Hans": "按列表筛选"
+ },
+ "directA03": {
+  "en": "Same / Different",
+  "vi": "So khớp vùng",
+  "zh-Hans": "相同与不同"
+ },
+ "directA11": {
+  "en": "Visible Cells",
+  "vi": "Chỉ ô hiển thị",
+  "zh-Hans": "仅可见单元格"
+ },
+ "directA04": {
+  "en": "Duplicates",
+  "vi": "Quản lý trùng lặp",
+  "zh-Hans": "重复项管理"
+ },
+ "directA16": {
+  "en": "Data Validation",
+  "vi": "Kiểm tra xác thực",
+  "zh-Hans": "数据验证检查"
+ },
+ "directA13": {
+  "en": "Fuzzy Match",
+  "vi": "So khớp gần đúng",
+  "zh-Hans": "模糊匹配"
+ },
+ "opt0_1": {
+  "en": "Clean & Convert",
+  "vi": "Làm sạch & đổi",
+  "zh-Hans": "清理与转换"
+ },
+ "directA05": {
+  "en": "Clean Data",
+  "vi": "Làm sạch dữ liệu",
+  "zh-Hans": "数据清洗"
+ },
+ "directA09": {
+  "en": "Fill Blanks",
+  "vi": "Điền ô trống",
+  "zh-Hans": "填充空白"
+ },
+ "directA10": {
+  "en": "Unmerge & Fill",
+  "vi": "Tách ô và điền",
+  "zh-Hans": "取消合并并填充"
+ },
+ "directA12": {
+  "en": "Find & Replace",
+  "vi": "Tìm và thay thế",
+  "zh-Hans": "查找替换"
+ },
+ "directA06": {
+  "en": "Text Toolkit",
+  "vi": "Xử lý văn bản",
+  "zh-Hans": "文本处理"
+ },
+ "directA07": {
+  "en": "Number Convert",
+  "vi": "Chuyển đổi số",
+  "zh-Hans": "数字转换"
+ },
+ "directA08": {
+  "en": "Date Convert",
+  "vi": "Chuyển đổi ngày",
+  "zh-Hans": "日期转换"
+ },
+ "opt0_2": {
+  "en": "Sort & Generate",
+  "vi": "Sắp xếp & tạo",
+  "zh-Hans": "排序与生成"
+ },
+ "directA15": {
+  "en": "Advanced Sort",
+  "vi": "Sắp xếp nâng cao",
+  "zh-Hans": "高级排序"
+ },
+ "directA14": {
+  "en": "Random Sample",
+  "vi": "Lấy mẫu ngẫu nhiên",
+  "zh-Hans": "随机抽样"
+ },
+ "directA22": {
+  "en": "Advanced Numbering",
+  "vi": "Đánh số nâng cao",
+  "zh-Hans": "高级编号"
+ },
+ "more_0_2_2": {
+  "en": "More",
+  "vi": "Thêm",
+  "zh-Hans": "更多"
+ },
+ "directA23": {
+  "en": "Cross Join",
+  "vi": "Tạo tổ hợp",
+  "zh-Hans": "笛卡尔积"
+ },
+ "directA25": {
+  "en": "Unit Conversion",
+  "vi": "Đổi đơn vị",
+  "zh-Hans": "单位换算"
+ },
+ "directA26": {
+  "en": "Working Day Calculator",
+  "vi": "Tính ngày làm việc",
+  "zh-Hans": "工作日计算"
+ },
+ "directA27": {
+  "en": "Advanced Random Generator",
+  "vi": "Tạo dữ liệu ngẫu nhiên",
+  "zh-Hans": "高级随机生成器"
+ },
+ "opt0_3": {
+  "en": "Format & Copy",
+  "vi": "Định dạng",
+  "zh-Hans": "格式与复制"
+ },
+ "directA17": {
+  "en": "Auto Format Table",
+  "vi": "Định dạng bảng",
+  "zh-Hans": "表格格式化"
+ },
+ "directA18": {
+  "en": "Image Manager",
+  "vi": "Quản lý hình ảnh",
+  "zh-Hans": "图片管理"
+ },
+ "more_0_3_2": {
+  "en": "More",
+  "vi": "Thêm",
+  "zh-Hans": "更多"
+ },
+ "directA19": {
+  "en": "Copy Multiple Ranges",
+  "vi": "Sao chép nhiều vùng",
+  "zh-Hans": "复制多个区域"
+ },
+ "directA20": {
+  "en": "Paste Special Plus",
+  "vi": "Dán nâng cao",
+  "zh-Hans": "增强选择性粘贴"
+ },
+ "directA21": {
+  "en": "Insert Rows / Columns",
+  "vi": "Chèn hàng hoặc cột",
+  "zh-Hans": "插入行列"
+ },
+ "directA24": {
+  "en": "Batch Notes",
+  "vi": "Ghi chú hàng loạt",
+  "zh-Hans": "批量批注"
+ },
+ "opt0_4": {
+  "en": "Combine",
+  "vi": "Gộp",
+  "zh-Hans": "合并"
+ },
+ "directB01": {
+  "en": "Combine Files",
+  "vi": "Gộp tệp",
+  "zh-Hans": "合并文件"
+ },
+ "directB02": {
+  "en": "Combine Sheets",
+  "vi": "Gộp trang tính",
+  "zh-Hans": "合并工作表"
+ },
+ "directB06": {
+  "en": "Merge by Key",
+  "vi": "Ghép theo khóa",
+  "zh-Hans": "按键合并"
+ },
+ "directB07": {
+  "en": "Stack / Unstack",
+  "vi": "Xếp chồng dữ liệu",
+  "zh-Hans": "堆叠与还原"
+ },
+ "opt0_5": {
+  "en": "Compare",
+  "vi": "So sánh",
+  "zh-Hans": "比较"
+ },
+ "directB04": {
+  "en": "Compare Data",
+  "vi": "So sánh nâng cao",
+  "zh-Hans": "高级比较"
+ },
+ "directB05": {
+  "en": "Compare Tolerance",
+  "vi": "So sánh theo sai số",
+  "zh-Hans": "容差比较"
+ },
+ "directB12": {
+  "en": "Snapshot Compare",
+  "vi": "Ảnh chụp và so sánh",
+  "zh-Hans": "快照比较"
+ },
+ "directB16": {
+  "en": "Column Mapping",
+  "vi": "Ánh xạ cột",
+  "zh-Hans": "列映射"
+ },
+ "opt0_6": {
+  "en": "Sheets",
+  "vi": "Trang tính",
+  "zh-Hans": "工作表"
+ },
+ "directB13": {
+  "en": "Workbook Cleanup",
+  "vi": "Dọn sổ làm việc",
+  "zh-Hans": "清理工作簿"
+ },
+ "directB14": {
+  "en": "Sheet Manager",
+  "vi": "Quản lý trang tính",
+  "zh-Hans": "工作表管理"
+ },
+ "directB09": {
+  "en": "Sheet Index",
+  "vi": "Mục lục trang tính",
+  "zh-Hans": "工作表目录"
+ },
+ "more_0_6_2": {
+  "en": "More",
+  "vi": "Thêm",
+  "zh-Hans": "更多"
+ },
+ "directB08": {
+  "en": "Rename Sheets",
+  "vi": "Đổi tên hàng loạt",
+  "zh-Hans": "批量重命名"
+ },
+ "directB03": {
+  "en": "Split Data",
+  "vi": "Tách dữ liệu",
+  "zh-Hans": "拆分数据"
+ },
+ "directB17": {
+  "en": "Batch Print Setup",
+  "vi": "Thiết lập in hàng loạt",
+  "zh-Hans": "批量页面设置"
+ },
+ "directB18": {
+  "en": "Hyperlink Manager",
+  "vi": "Quản lý liên kết",
+  "zh-Hans": "超链接管理"
+ },
+ "opt0_7": {
+  "en": "Export",
+  "vi": "Xuất",
+  "zh-Hans": "导出"
+ },
+ "directB10": {
+  "en": "Batch PDF",
+  "vi": "Xuất PDF hàng loạt",
+  "zh-Hans": "批量导出PDF"
+ },
+ "directB11": {
+  "en": "CSV Export",
+  "vi": "Xuất CSV",
+  "zh-Hans": "导出CSV"
+ },
+ "directB15": {
+  "en": "File Converter",
+  "vi": "Đổi định dạng tệp",
+  "zh-Hans": "批量转换"
+ },
+ "directB19": {
+  "en": "File & Folder Inventory",
+  "vi": "Danh mục tệp thư mục",
+  "zh-Hans": "文件夹清单"
+ },
+ "show1": {
+  "en": "ET Workbook",
+  "vi": "ET Workbook",
+  "zh-Hans": "ET Workbook"
+ },
+ "workspace1": {
+  "en": "ET Workbook",
+  "vi": "ET Workbook",
+  "zh-Hans": "ET Workbook"
+ },
+ "opt1_0": {
+  "en": "Formula Check",
+  "vi": "Kiểm công thức",
+  "zh-Hans": "公式检查"
+ },
+ "directC01": {
+  "en": "Formula Audit",
+  "vi": "Công thức khác mẫu",
+  "zh-Hans": "公式不一致"
+ },
+ "directC02": {
+  "en": "Hardcoded Cells",
+  "vi": "Phát hiện hằng số",
+  "zh-Hans": "常量检测"
+ },
+ "directC03": {
+  "en": "Missing Formula",
+  "vi": "Thiếu công thức",
+  "zh-Hans": "缺少公式"
+ },
+ "directC08": {
+  "en": "Hardcoded Numbers",
+  "vi": "Số trong công thức",
+  "zh-Hans": "公式中的数字"
+ },
+ "directC04": {
+  "en": "Formula Heatmap",
+  "vi": "Bản đồ công thức",
+  "zh-Hans": "公式热图"
+ },
+ "directC11": {
+  "en": "Formula Dependency",
+  "vi": "Quan hệ công thức",
+  "zh-Hans": "公式依赖"
+ },
+ "directC07": {
+  "en": "Hidden Data",
+  "vi": "Dữ liệu ẩn",
+  "zh-Hans": "隐藏数据"
+ },
+ "opt1_1": {
+  "en": "Errors & Edit",
+  "vi": "Lỗi & sửa",
+  "zh-Hans": "错误与编辑"
+ },
+ "directC05": {
+  "en": "Error Scanner",
+  "vi": "Quét lỗi",
+  "zh-Hans": "错误扫描"
+ },
+ "directC06": {
+  "en": "External Links",
+  "vi": "Liên kết ngoài",
+  "zh-Hans": "外部链接"
+ },
+ "directC10": {
+  "en": "Reference Switch",
+  "vi": "Đổi kiểu tham chiếu",
+  "zh-Hans": "切换引用"
+ },
+ "directC09": {
+  "en": "Formula to Value",
+  "vi": "Cố định giá trị",
+  "zh-Hans": "公式转数值"
+ },
+ "directC13": {
+  "en": "Named Range Manager",
+  "vi": "Quản lý vùng tên",
+  "zh-Hans": "名称管理"
+ },
+ "directC14": {
+  "en": "Formula Generator",
+  "vi": "Tạo công thức",
+  "zh-Hans": "公式生成器"
+ },
+ "directC12": {
+  "en": "Workbook Audit",
+  "vi": "Báo cáo kiểm tra",
+  "zh-Hans": "工作簿审核"
+ },
+ "opt1_2": {
+  "en": "Presets",
+  "vi": "Cấu hình",
+  "zh-Hans": "预设"
+ },
+ "directI02": {
+  "en": "Run Preset",
+  "vi": "Chạy cấu hình",
+  "zh-Hans": "运行预设"
+ },
+ "directI01": {
+  "en": "Save Preset",
+  "vi": "Lưu cấu hình",
+  "zh-Hans": "保存预设"
+ },
+ "directI03": {
+  "en": "Saved Workflow",
+  "vi": "Quy trình đã lưu",
+  "zh-Hans": "保存的流程"
+ },
+ "directI04": {
+  "en": "Batch Processing",
+  "vi": "Xử lý hàng loạt",
+  "zh-Hans": "批处理"
+ },
+ "opt1_3": {
+  "en": "Reports",
+  "vi": "Báo cáo",
+  "zh-Hans": "报告"
+ },
+ "directI12": {
+  "en": "Live Report",
+  "vi": "Báo cáo động",
+  "zh-Hans": "动态报告"
+ },
+ "directI13": {
+  "en": "Standalone Report",
+  "vi": "Báo cáo độc lập",
+  "zh-Hans": "独立报告"
+ },
+ "directI14": {
+  "en": "Export PDF",
+  "vi": "Xuất PDF",
+  "zh-Hans": "导出PDF"
+ },
+ "directI19": {
+  "en": "Refresh Analysis",
+  "vi": "Làm mới",
+  "zh-Hans": "刷新分析"
+ },
+ "opt1_4": {
+  "en": "Quick Access",
+  "vi": "Truy cập nhanh",
+  "zh-Hans": "快速访问"
+ },
+ "directI05": {
+  "en": "Favorites",
+  "vi": "Yêu thích",
+  "zh-Hans": "收藏"
+ },
+ "directI06": {
+  "en": "Recent Tools",
+  "vi": "Gần đây",
+  "zh-Hans": "最近使用"
+ },
+ "directI07": {
+  "en": "Search Tools",
+  "vi": "Tìm công cụ",
+  "zh-Hans": "查找工具"
+ },
+ "directI20": {
+  "en": "Analysis History",
+  "vi": "Lịch sử",
+  "zh-Hans": "分析历史"
+ },
+ "directI08": {
+  "en": "Keyboard Shortcuts",
+  "vi": "Phím tắt",
+  "zh-Hans": "快捷键"
+ },
+ "directI11": {
+  "en": "Undo Last",
+  "vi": "Hoàn tác",
+  "zh-Hans": "撤销"
+ },
+ "opt1_5": {
+  "en": "Settings & Help",
+  "vi": "Cài đặt & trợ giúp",
+  "zh-Hans": "设置与帮助"
+ },
+ "directI09": {
+  "en": "Preview",
+  "vi": "Xem trước",
+  "zh-Hans": "预览"
+ },
+ "directI10": {
+  "en": "Safe Output",
+  "vi": "Đầu ra an toàn",
+  "zh-Hans": "安全输出"
+ },
+ "directI15": {
+  "en": "Settings I/O",
+  "vi": "Nhập xuất thiết lập",
+  "zh-Hans": "设置导入导出"
+ },
+ "directI16": {
+  "en": "Diagnostic Log",
+  "vi": "Nhật ký",
+  "zh-Hans": "诊断日志"
+ },
+ "directI17": {
+  "en": "Help & Examples",
+  "vi": "Trợ giúp và ví dụ",
+  "zh-Hans": "帮助和示例"
+ },
+ "directI18": {
+  "en": "Language",
+  "vi": "Ngôn ngữ",
+  "zh-Hans": "语言"
+ },
+ "show2": {
+  "en": "ET Analysis",
+  "vi": "ET Analysis",
+  "zh-Hans": "ET Analysis"
+ },
+ "workspace2": {
+  "en": "ET Analysis",
+  "vi": "ET Analysis",
+  "zh-Hans": "ET Analysis"
+ },
+ "opt2_0": {
+  "en": "Describe & Plot",
+  "vi": "Mô tả & biểu đồ",
+  "zh-Hans": "描述与图表"
+ },
+ "directD01": {
+  "en": "Quick Stats",
+  "vi": "Thống kê nhanh",
+  "zh-Hans": "快速统计"
+ },
+ "directD02": {
+  "en": "Data Profiling",
+  "vi": "Hồ sơ dữ liệu",
+  "zh-Hans": "数据概况"
+ },
+ "directD03": {
+  "en": "Descriptive Stats",
+  "vi": "Thống kê mô tả",
+  "zh-Hans": "描述统计"
+ },
+ "directD13": {
+  "en": "Confidence Int.",
+  "vi": "Khoảng tin cậy",
+  "zh-Hans": "置信区间"
+ },
+ "directD04": {
+  "en": "Histogram",
+  "vi": "Biểu đồ tần suất",
+  "zh-Hans": "直方图"
+ },
+ "directD05": {
+  "en": "Group Boxplot",
+  "vi": "Biểu đồ hộp",
+  "zh-Hans": "分组箱线图"
+ },
+ "directD06": {
+  "en": "Dot Plot",
+  "vi": "Biểu đồ chấm",
+  "zh-Hans": "点图"
+ },
+ "directD07": {
+  "en": "Scatter Plot",
+  "vi": "Biểu đồ phân tán",
+  "zh-Hans": "散点图"
+ },
+ "directD14": {
+  "en": "Run Chart",
+  "vi": "Biểu đồ diễn biến",
+  "zh-Hans": "运行图"
+ },
+ "directD15": {
+  "en": "Multi-Vari Chart",
+  "vi": "Biến thiên đa yếu tố",
+  "zh-Hans": "多变异图"
+ },
+ "opt2_1": {
+  "en": "Distribution",
+  "vi": "Phân bố",
+  "zh-Hans": "分布"
+ },
+ "directD10": {
+  "en": "Normality Test",
+  "vi": "Kiểm định chuẩn",
+  "zh-Hans": "正态性检验"
+ },
+ "directD11": {
+  "en": "Probability Plot",
+  "vi": "Biểu đồ xác suất",
+  "zh-Hans": "概率图"
+ },
+ "directD12": {
+  "en": "Distribution Fit",
+  "vi": "Khớp phân phối",
+  "zh-Hans": "分布拟合"
+ },
+ "directD08": {
+  "en": "Correlation Matrix",
+  "vi": "Ma trận tương quan",
+  "zh-Hans": "相关矩阵"
+ },
+ "directD09": {
+  "en": "Outlier Detection",
+  "vi": "Ngoại lệ",
+  "zh-Hans": "异常值"
+ },
+ "directD16": {
+  "en": "Chart Style Manager",
+  "vi": "Định dạng biểu đồ",
+  "zh-Hans": "图表样式管理"
+ },
+ "opt2_2": {
+  "en": "Compare Means",
+  "vi": "So sánh TB",
+  "zh-Hans": "均值比较"
+ },
+ "directG01": {
+  "en": "Test Wizard",
+  "vi": "Chọn kiểm định",
+  "zh-Hans": "检验向导"
+ },
+ "directG02": {
+  "en": "1-Sample t-test",
+  "vi": "Kiểm định t một mẫu",
+  "zh-Hans": "单样本t检验"
+ },
+ "directG03": {
+  "en": "2-Sample t-test",
+  "vi": "Kiểm định t hai mẫu",
+  "zh-Hans": "双样本t检验"
+ },
+ "directG04": {
+  "en": "Paired t-test",
+  "vi": "Kiểm định t ghép cặp",
+  "zh-Hans": "配对t检验"
+ },
+ "directG10": {
+  "en": "One-way ANOVA",
+  "vi": "ANOVA một yếu tố",
+  "zh-Hans": "单因素方差分析"
+ },
+ "directG11": {
+  "en": "Two-way ANOVA",
+  "vi": "ANOVA hai yếu tố",
+  "zh-Hans": "双因素方差分析"
+ },
+ "directG12": {
+  "en": "Non-parametric",
+  "vi": "Phi tham số",
+  "zh-Hans": "非参数检验"
+ },
+ "opt2_3": {
+  "en": "Tests & Models",
+  "vi": "Kiểm định & mô hình",
+  "zh-Hans": "检验与模型"
+ },
+ "directG05": {
+  "en": "1-Proportion",
+  "vi": "Một tỷ lệ",
+  "zh-Hans": "单比例检验"
+ },
+ "directG06": {
+  "en": "2-Proportion",
+  "vi": "Hai tỷ lệ",
+  "zh-Hans": "双比例检验"
+ },
+ "directG07": {
+  "en": "Chi-square",
+  "vi": "Chi bình phương",
+  "zh-Hans": "卡方检验"
+ },
+ "directG08": {
+  "en": "Fisher Exact",
+  "vi": "Fisher chính xác",
+  "zh-Hans": "费舍尔精确检验"
+ },
+ "directG09": {
+  "en": "Variance Test",
+  "vi": "Phương sai",
+  "zh-Hans": "方差检验"
+ },
+ "more_2_3_5": {
+  "en": "More",
+  "vi": "Thêm",
+  "zh-Hans": "更多"
+ },
+ "directG13": {
+  "en": "Linear Regression",
+  "vi": "Hồi quy tuyến tính",
+  "zh-Hans": "线性回归"
+ },
+ "directG14": {
+  "en": "Multiple Regression",
+  "vi": "Hồi quy bội",
+  "zh-Hans": "多元回归"
+ },
+ "directG15": {
+  "en": "Sample Size/Power",
+  "vi": "Cỡ mẫu và lực kiểm định",
+  "zh-Hans": "样本量和功效"
+ },
+ "directG16": {
+  "en": "DOE",
+  "vi": "Thiết kế thí nghiệm",
+  "zh-Hans": "试验设计"
+ },
+ "opt2_4": {
+  "en": "Pareto & Causes",
+  "vi": "Pareto & nguyên nhân",
+  "zh-Hans": "帕累托与原因"
+ },
+ "directH01": {
+  "en": "Pareto",
+  "vi": "Biểu đồ Pareto",
+  "zh-Hans": "排列图"
+ },
+ "directH04": {
+  "en": "Fishbone",
+  "vi": "Sơ đồ xương cá",
+  "zh-Hans": "鱼骨图"
+ },
+ "directH02": {
+  "en": "Drill-down Pareto",
+  "vi": "Phân rã Pareto",
+  "zh-Hans": "下钻排列图"
+ },
+ "directH03": {
+  "en": "Weighted Pareto",
+  "vi": "Pareto có trọng số",
+  "zh-Hans": "加权排列图"
+ },
+ "directH05": {
+  "en": "Stratification",
+  "vi": "Phân tầng",
+  "zh-Hans": "分层分析"
+ },
+ "opt2_5": {
+  "en": "Monitor",
+  "vi": "Theo dõi",
+  "zh-Hans": "监控"
+ },
+ "directH09": {
+  "en": "Dashboard",
+  "vi": "Bảng chất lượng",
+  "zh-Hans": "质量看板"
+ },
+ "directH07": {
+  "en": "Defect Heatmap",
+  "vi": "Bản đồ lỗi",
+  "zh-Hans": "缺陷热图"
+ },
+ "directH11": {
+  "en": "Defect Concentration",
+  "vi": "Tập trung lỗi",
+  "zh-Hans": "缺陷集中度"
+ },
+ "directH06": {
+  "en": "Before / After",
+  "vi": "Trước và sau",
+  "zh-Hans": "前后对比"
+ },
+ "directH08": {
+  "en": "Trend Analysis",
+  "vi": "Xu hướng",
+  "zh-Hans": "趋势分析"
+ },
+ "directH12": {
+  "en": "Screening Eff.",
+  "vi": "Hiệu quả sàng lọc",
+  "zh-Hans": "筛选有效性"
+ },
+ "directH10": {
+  "en": "AQL Sampling",
+  "vi": "Lấy mẫu AQL",
+  "zh-Hans": "AQL抽样"
+ },
+ "show3": {
+  "en": "ET SPC & MSA",
+  "vi": "ET SPC & MSA",
+  "zh-Hans": "ET SPC & MSA"
+ },
+ "workspace3": {
+  "en": "ET SPC & MSA",
+  "vi": "ET SPC & MSA",
+  "zh-Hans": "ET SPC & MSA"
+ },
+ "opt3_0": {
+  "en": "Control Charts",
+  "vi": "Biểu đồ kiểm soát",
+  "zh-Hans": "控制图"
+ },
+ "directE01": {
+  "en": "Chart Wizard",
+  "vi": "Chọn biểu đồ kiểm soát",
+  "zh-Hans": "控制图向导"
+ },
+ "directE02": {
+  "en": "I-MR Chart",
+  "vi": "Biểu đồ I-MR",
+  "zh-Hans": "单值移动极差图"
+ },
+ "directE03": {
+  "en": "Xbar-R Chart",
+  "vi": "Biểu đồ Xbar-R",
+  "zh-Hans": "均值极差图"
+ },
+ "directE04": {
+  "en": "Xbar-S Chart",
+  "vi": "Biểu đồ Xbar-S",
+  "zh-Hans": "均值标准差图"
+ },
+ "directE05": {
+  "en": "p/np Chart",
+  "vi": "Biểu đồ p/np",
+  "zh-Hans": "p与np图"
+ },
+ "directE06": {
+  "en": "c/u Chart",
+  "vi": "Biểu đồ c/u",
+  "zh-Hans": "c与u图"
+ },
+ "directE11": {
+  "en": "EWMA",
+  "vi": "EWMA",
+  "zh-Hans": "指数加权移动平均"
+ },
+ "directE12": {
+  "en": "CUSUM",
+  "vi": "CUSUM",
+  "zh-Hans": "累积和"
+ },
+ "directE09": {
+  "en": "Update Chart",
+  "vi": "Cập nhật biểu đồ",
+  "zh-Hans": "更新图表"
+ },
+ "directE10": {
+  "en": "Staged Chart",
+  "vi": "Kiểm soát theo giai đoạn",
+  "zh-Hans": "分阶段控制图"
+ },
+ "opt3_1": {
+  "en": "Monitoring",
+  "vi": "Giám sát",
+  "zh-Hans": "监视"
+ },
+ "directE07": {
+  "en": "Nelson Rules",
+  "vi": "Quy tắc Nelson",
+  "zh-Hans": "纳尔逊规则"
+ },
+ "directE08": {
+  "en": "Phase I / II",
+  "vi": "Giai đoạn I và II",
+  "zh-Hans": "第一和第二阶段"
+ },
+ "directE22": {
+  "en": "Validity Check",
+  "vi": "Kiểm tra điều kiện",
+  "zh-Hans": "统计有效性"
+ },
+ "opt3_2": {
+  "en": "Capability",
+  "vi": "Năng lực",
+  "zh-Hans": "过程能力"
+ },
+ "directE13": {
+  "en": "Capability",
+  "vi": "Năng lực quá trình",
+  "zh-Hans": "过程能力"
+ },
+ "directE14": {
+  "en": "Multiple Cpk",
+  "vi": "Nhiều chỉ số Cpk",
+  "zh-Hans": "多个Cpk分析"
+ },
+ "directE15": {
+  "en": "Cpk Snapshot",
+  "vi": "Tóm tắt năng lực",
+  "zh-Hans": "能力概览"
+ },
+ "directE16": {
+  "en": "One-sided Cpk",
+  "vi": "Năng lực một phía",
+  "zh-Hans": "单侧能力"
+ },
+ "directE17": {
+  "en": "Non-normal Cpk",
+  "vi": "Phân phối phi chuẩn",
+  "zh-Hans": "非正态能力"
+ },
+ "directE19": {
+  "en": "Multi-group Cpk",
+  "vi": "Năng lực theo nhóm",
+  "zh-Hans": "分组能力"
+ },
+ "directE20": {
+  "en": "Cpk Ranking",
+  "vi": "Xếp hạng năng lực",
+  "zh-Hans": "能力排名"
+ },
+ "directE18": {
+  "en": "Observed / Exp. PPM",
+  "vi": "PPM thực tế và dự kiến",
+  "zh-Hans": "实测和预期PPM"
+ },
+ "directE21": {
+  "en": "Cpk CI",
+  "vi": "Khoảng tin cậy năng lực",
+  "zh-Hans": "能力置信区间"
+ },
+ "directE23": {
+  "en": "Calc Details",
+  "vi": "Chi tiết tính toán",
+  "zh-Hans": "计算详情"
+ },
+ "opt3_3": {
+  "en": "Gage Study",
+  "vi": "Nghiên cứu Gage",
+  "zh-Hans": "量具研究"
+ },
+ "directF01": {
+  "en": "Study Design",
+  "vi": "Thiết kế MSA",
+  "zh-Hans": "测量系统研究设计"
+ },
+ "directF03": {
+  "en": "Gage R&R ANOVA",
+  "vi": "Gage R&R ANOVA",
+  "zh-Hans": "量具分析方差法"
+ },
+ "directF02": {
+  "en": "Randomize Order",
+  "vi": "Thứ tự đo ngẫu nhiên",
+  "zh-Hans": "随机测量顺序"
+ },
+ "directF04": {
+  "en": "Gage R&R Avg/R",
+  "vi": "Gage R&R trung bình và khoảng",
+  "zh-Hans": "量具分析均值极差法"
+ },
+ "directF12": {
+  "en": "Nested R&R",
+  "vi": "Gage R&R lồng nhau",
+  "zh-Hans": "嵌套量具"
+ },
+ "directF16": {
+  "en": "MSA Diagnosis",
+  "vi": "Chẩn đoán MSA",
+  "zh-Hans": "测量系统诊断"
+ },
+ "directF11": {
+  "en": "Type 1 Gage",
+  "vi": "Năng lực thiết bị loại 1",
+  "zh-Hans": "一型量具"
+ },
+ "directF10": {
+  "en": "Stability Study",
+  "vi": "Độ ổn định",
+  "zh-Hans": "稳定性"
+ },
+ "opt3_4": {
+  "en": "Attribute & Method",
+  "vi": "Thuộc tính & phương pháp",
+  "zh-Hans": "计数与方法"
+ },
+ "directF05": {
+  "en": "Attribute MSA",
+  "vi": "Độ nhất trí thuộc tính",
+  "zh-Hans": "属性一致性"
+ },
+ "directF13": {
+  "en": "Method Compare",
+  "vi": "So sánh phương pháp đo",
+  "zh-Hans": "测量方法比较"
+ },
+ "directF06": {
+  "en": "False Accept/Reject",
+  "vi": "Chấp nhận sai và loại sai",
+  "zh-Hans": "误收和误拒"
+ },
+ "directF07": {
+  "en": "Kappa",
+  "vi": "Kappa",
+  "zh-Hans": "卡帕系数"
+ },
+ "directF08": {
+  "en": "Bias Study",
+  "vi": "Độ chệch",
+  "zh-Hans": "偏倚"
+ },
+ "directF09": {
+  "en": "Linearity Study",
+  "vi": "Độ tuyến tính",
+  "zh-Hans": "线性"
+ },
+ "directF14": {
+  "en": "Bland-Altman",
+  "vi": "Biểu đồ Bland-Altman",
+  "zh-Hans": "布兰德奥特曼图"
+ },
+ "directF15": {
+  "en": "Deming Regression",
+  "vi": "Hồi quy Deming",
+  "zh-Hans": "戴明回归"
+ },
+ "sep_views": {
+  "en": "Quick views",
+  "vi": "Chế độ xem nhanh",
+  "zh-Hans": "快速视图"
+ },
+ "presetView0": {
+  "en": "Main only",
+  "vi": "Chỉ tab chính",
+  "zh-Hans": "仅主页"
+ },
+ "presetView1": {
+  "en": "Productivity",
+  "vi": "Năng suất",
+  "zh-Hans": "效率"
+ },
+ "presetView2": {
+  "en": "Quality",
+  "vi": "Chất lượng",
+  "zh-Hans": "质量"
+ },
+ "presetView3": {
+  "en": "Show all",
+  "vi": "Hiện tất cả",
+  "zh-Hans": "全部显示"
+ },
+ "sep_language": {
+  "en": "Language",
+  "vi": "Ngôn ngữ",
+  "zh-Hans": "语言"
+ },
+ "uiLang0": {
+  "en": "English",
+  "vi": "English",
+  "zh-Hans": "English"
+ },
+ "uiLang1": {
+  "en": "Tiếng Việt",
+  "vi": "Tiếng Việt",
+  "zh-Hans": "Tiếng Việt"
+ },
+ "uiLang2": {
+  "en": "简体中文",
+  "vi": "简体中文",
+  "zh-Hans": "简体中文"
+ },
+ "sep_analysis": {
+  "en": "Analysis",
+  "vi": "Phân tích",
+  "zh-Hans": "分析"
+ },
+ "settings": {
+  "en": "Analysis settings",
+  "vi": "Cài đặt phân tích",
+  "zh-Hans": "分析设置"
+ }
+}

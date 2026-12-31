@@ -1,0 +1,164 @@
+﻿id,source_feature,ribbon_en,ribbon_vi,ribbon_zh,main_category,optional_tab,main_shortcut,optional_size,route,svg,png16,png32
+A01,Advanced Selection,Advanced Select,Chọn nâng cao,高级选择,Data,ET Data,False,large,selectCells,icons/SVG/A01.svg,icons/PNG16/A01.png,icons/PNG32/A01.png
+A02,Filter by List,Filter by List,Lọc theo danh sách,按列表筛选,Data,ET Data,False,normal,feature,icons/SVG/A02.svg,icons/PNG16/A02.png,icons/PNG32/A02.png
+A03,Select Same/Different,Same / Different,So khớp vùng,相同与不同,Data,ET Data,False,normal,feature,icons/SVG/A03.svg,icons/PNG16/A03.png,icons/PNG32/A03.png
+A04,Duplicate Manager,Duplicates,Quản lý trùng lặp,重复项管理,Data,ET Data,True,normal,feature,icons/SVG/A04.svg,icons/PNG16/A04.png,icons/PNG32/A04.png
+A05,Smart Data Cleaning,Clean Data,Làm sạch dữ liệu,数据清洗,Data,ET Data,True,large,feature,icons/SVG/A05.svg,icons/PNG16/A05.png,icons/PNG32/A05.png
+A06,Text Toolkit,Text Toolkit,Xử lý văn bản,文本处理,Data,ET Data,False,normal,feature,icons/SVG/A06.svg,icons/PNG16/A06.png,icons/PNG32/A06.png
+A07,Number Conversion,Number Convert,Chuyển đổi số,数字转换,Data,ET Data,False,normal,feature,icons/SVG/A07.svg,icons/PNG16/A07.png,icons/PNG32/A07.png
+A08,Date Conversion,Date Convert,Chuyển đổi ngày,日期转换,Data,ET Data,False,normal,feature,icons/SVG/A08.svg,icons/PNG16/A08.png,icons/PNG32/A08.png
+A09,Fill Blank Cells,Fill Blanks,Điền ô trống,填充空白,Data,ET Data,False,normal,feature,icons/SVG/A09.svg,icons/PNG16/A09.png,icons/PNG32/A09.png
+A10,Unmerge & Fill,Unmerge & Fill,Tách ô và điền,取消合并并填充,Data,ET Data,True,normal,copyData,icons/SVG/A10.svg,icons/PNG16/A10.png,icons/PNG32/A10.png
+A11,Visible Cells Only,Visible Cells,Chỉ ô hiển thị,仅可见单元格,Data,ET Data,False,normal,selectCells,icons/SVG/A11.svg,icons/PNG16/A11.png,icons/PNG32/A11.png
+A12,Advanced Find & Replace,Find & Replace,Tìm và thay thế,查找替换,Data,ET Data,False,normal,feature,icons/SVG/A12.svg,icons/PNG16/A12.png,icons/PNG32/A12.png
+A13,Fuzzy Matching,Fuzzy Match,So khớp gần đúng,模糊匹配,Data,ET Data,False,normal,feature,icons/SVG/A13.svg,icons/PNG16/A13.png,icons/PNG32/A13.png
+A14,Random Sampling,Random Sample,Lấy mẫu ngẫu nhiên,随机抽样,Data,ET Data,False,normal,feature,icons/SVG/A14.svg,icons/PNG16/A14.png,icons/PNG32/A14.png
+A15,Advanced Sorting,Advanced Sort,Sắp xếp nâng cao,高级排序,Data,ET Data,False,large,feature,icons/SVG/A15.svg,icons/PNG16/A15.png,icons/PNG32/A15.png
+A16,Data Validation Inspector,Data Validation,Kiểm tra xác thực,数据验证检查,Data,ET Data,False,normal,audit,icons/SVG/A16.svg,icons/PNG16/A16.png,icons/PNG32/A16.png
+B01,Combine Files,Combine Files,Gộp tệp,合并文件,Files,ET Data,True,large,combine,icons/SVG/B01.svg,icons/PNG16/B01.png,icons/PNG32/B01.png
+B02,Combine Worksheets,Combine Sheets,Gộp trang tính,合并工作表,Files,ET Data,False,normal,combineOpen,icons/SVG/B02.svg,icons/PNG16/B02.png,icons/PNG32/B02.png
+B03,Split Data,Split Data,Tách dữ liệu,拆分数据,Files,ET Data,False,normal,split,icons/SVG/B03.svg,icons/PNG16/B03.png,icons/PNG32/B03.png
+B04,Advanced Compare,Compare Data,So sánh nâng cao,高级比较,Files,ET Data,True,large,compare,icons/SVG/B04.svg,icons/PNG16/B04.png,icons/PNG32/B04.png
+B05,Compare with Tolerance,Compare Tolerance,So sánh theo sai số,容差比较,Files,ET Data,False,normal,feature,icons/SVG/B05.svg,icons/PNG16/B05.png,icons/PNG32/B05.png
+B06,Merge by Key,Merge by Key,Ghép theo khóa,按键合并,Files,ET Data,False,normal,merge,icons/SVG/B06.svg,icons/PNG16/B06.png,icons/PNG32/B06.png
+B07,Stack / Unstack,Stack / Unstack,Xếp chồng dữ liệu,堆叠与还原,Files,ET Data,True,normal,stack,icons/SVG/B07.svg,icons/PNG16/B07.png,icons/PNG32/B07.png
+B08,Batch Rename Sheets,Rename Sheets,Đổi tên hàng loạt,批量重命名,Files,ET Data,False,normal,aliases,icons/SVG/B08.svg,icons/PNG16/B08.png,icons/PNG32/B08.png
+B09,Worksheet Index,Sheet Index,Mục lục trang tính,工作表目录,Files,ET Data,False,normal,history,icons/SVG/B09.svg,icons/PNG16/B09.png,icons/PNG32/B09.png
+B10,Batch PDF Export,Batch PDF,Xuất PDF hàng loạt,批量导出PDF,Files,ET Data,False,large,pdf,icons/SVG/B10.svg,icons/PNG16/B10.png,icons/PNG32/B10.png
+B11,CSV Export,CSV Export,Xuất CSV,导出CSV,Files,ET Data,False,normal,csv,icons/SVG/B11.svg,icons/PNG16/B11.png,icons/PNG32/B11.png
+B12,Snapshot & Compare,Snapshot Compare,Ảnh chụp và so sánh,快照比较,Files,ET Data,False,normal,compare,icons/SVG/B12.svg,icons/PNG16/B12.png,icons/PNG32/B12.png
+B13,Workbook Cleanup,Workbook Cleanup,Dọn sổ làm việc,清理工作簿,Files,ET Data,False,large,copyData,icons/SVG/B13.svg,icons/PNG16/B13.png,icons/PNG32/B13.png
+B14,Sheet Manager,Sheet Manager,Quản lý trang tính,工作表管理,Files,ET Data,False,normal,navigate,icons/SVG/B14.svg,icons/PNG16/B14.png,icons/PNG32/B14.png
+B15,Batch File Converter,File Converter,Đổi định dạng tệp,批量转换,Files,ET Data,False,normal,convertCsv,icons/SVG/B15.svg,icons/PNG16/B15.png,icons/PNG32/B15.png
+B16,Column Mapping,Column Mapping,Ánh xạ cột,列映射,Files,ET Data,False,normal,feature,icons/SVG/B16.svg,icons/PNG16/B16.png,icons/PNG32/B16.png
+C01,Formula Inconsistency,Formula Audit,Công thức khác mẫu,公式不一致,Audit,ET Workbook,True,large,audit,icons/SVG/C01.svg,icons/PNG16/C01.png,icons/PNG32/C01.png
+C02,Hardcoded Cell Detection,Hardcoded Cells,Phát hiện hằng số,常量检测,Audit,ET Workbook,False,normal,audit,icons/SVG/C02.svg,icons/PNG16/C02.png,icons/PNG32/C02.png
+C03,Missing Formula,Missing Formula,Thiếu công thức,缺少公式,Audit,ET Workbook,False,normal,audit,icons/SVG/C03.svg,icons/PNG16/C03.png,icons/PNG32/C03.png
+C04,Formula Heatmap,Formula Heatmap,Bản đồ công thức,公式热图,Audit,ET Workbook,False,normal,audit,icons/SVG/C04.svg,icons/PNG16/C04.png,icons/PNG32/C04.png
+C05,Error Scanner,Error Scanner,Quét lỗi,错误扫描,Audit,ET Workbook,True,large,audit,icons/SVG/C05.svg,icons/PNG16/C05.png,icons/PNG32/C05.png
+C06,External Link Scanner,External Links,Liên kết ngoài,外部链接,Audit,ET Workbook,True,normal,audit,icons/SVG/C06.svg,icons/PNG16/C06.png,icons/PNG32/C06.png
+C07,Hidden Data Inspector,Hidden Data,Dữ liệu ẩn,隐藏数据,Audit,ET Workbook,False,normal,audit,icons/SVG/C07.svg,icons/PNG16/C07.png,icons/PNG32/C07.png
+C08,Hardcoded Number in Formula,Hardcoded Numbers,Số trong công thức,公式中的数字,Audit,ET Workbook,False,normal,audit,icons/SVG/C08.svg,icons/PNG16/C08.png,icons/PNG32/C08.png
+C09,Formula to Value,Formula to Value,Cố định giá trị,公式转数值,Audit,ET Workbook,False,normal,audit,icons/SVG/C09.svg,icons/PNG16/C09.png,icons/PNG32/C09.png
+C10,Reference Switch,Reference Switch,Đổi kiểu tham chiếu,切换引用,Audit,ET Workbook,False,normal,audit,icons/SVG/C10.svg,icons/PNG16/C10.png,icons/PNG32/C10.png
+C11,Formula Dependency,Formula Dependency,Quan hệ công thức,公式依赖,Audit,ET Workbook,False,normal,audit,icons/SVG/C11.svg,icons/PNG16/C11.png,icons/PNG32/C11.png
+C12,Workbook Audit Report,Workbook Audit,Báo cáo kiểm tra,工作簿审核,Audit,ET Workbook,False,normal,audit,icons/SVG/C12.svg,icons/PNG16/C12.png,icons/PNG32/C12.png
+D01,Quick Statistics,Quick Stats,Thống kê nhanh,快速统计,Explore,ET Analysis,True,large,feature,icons/SVG/D01.svg,icons/PNG16/D01.png,icons/PNG32/D01.png
+D02,Data Profiling,Data Profiling,Hồ sơ dữ liệu,数据概况,Explore,ET Analysis,False,normal,feature,icons/SVG/D02.svg,icons/PNG16/D02.png,icons/PNG32/D02.png
+D03,Descriptive Statistics Report,Descriptive Stats,Thống kê mô tả,描述统计,Explore,ET Analysis,False,normal,feature,icons/SVG/D03.svg,icons/PNG16/D03.png,icons/PNG32/D03.png
+D04,Histogram,Histogram,Biểu đồ tần suất,直方图,Explore,ET Analysis,True,normal,feature,icons/SVG/D04.svg,icons/PNG16/D04.png,icons/PNG32/D04.png
+D05,Boxplot by Group,Group Boxplot,Biểu đồ hộp,分组箱线图,Explore,ET Analysis,False,normal,feature,icons/SVG/D05.svg,icons/PNG16/D05.png,icons/PNG32/D05.png
+D06,Dot Plot,Dot Plot,Biểu đồ chấm,点图,Explore,ET Analysis,False,normal,feature,icons/SVG/D06.svg,icons/PNG16/D06.png,icons/PNG32/D06.png
+D07,Scatter Plot,Scatter Plot,Biểu đồ phân tán,散点图,Explore,ET Analysis,True,normal,feature,icons/SVG/D07.svg,icons/PNG16/D07.png,icons/PNG32/D07.png
+D08,Correlation Matrix,Correlation Matrix,Ma trận tương quan,相关矩阵,Explore,ET Analysis,False,normal,feature,icons/SVG/D08.svg,icons/PNG16/D08.png,icons/PNG32/D08.png
+D09,Outlier Detection,Outlier Detection,Ngoại lệ,异常值,Explore,ET Analysis,False,normal,feature,icons/SVG/D09.svg,icons/PNG16/D09.png,icons/PNG32/D09.png
+D10,Normality Test,Normality Test,Kiểm định chuẩn,正态性检验,Explore,ET Analysis,False,normal,feature,icons/SVG/D10.svg,icons/PNG16/D10.png,icons/PNG32/D10.png
+D11,Probability Plot,Probability Plot,Biểu đồ xác suất,概率图,Explore,ET Analysis,False,normal,feature,icons/SVG/D11.svg,icons/PNG16/D11.png,icons/PNG32/D11.png
+D12,Distribution Fitting,Distribution Fit,Khớp phân phối,分布拟合,Explore,ET Analysis,False,normal,feature,icons/SVG/D12.svg,icons/PNG16/D12.png,icons/PNG32/D12.png
+D13,Confidence Interval,Confidence Int.,Khoảng tin cậy,置信区间,Explore,ET Analysis,False,normal,feature,icons/SVG/D13.svg,icons/PNG16/D13.png,icons/PNG32/D13.png
+D14,Run Chart,Run Chart,Biểu đồ diễn biến,运行图,Explore,ET Analysis,False,normal,feature,icons/SVG/D14.svg,icons/PNG16/D14.png,icons/PNG32/D14.png
+D15,Multi-Vari Chart,Multi-Vari Chart,Biến thiên đa yếu tố,多变异图,Explore,ET Analysis,False,normal,feature,icons/SVG/D15.svg,icons/PNG16/D15.png,icons/PNG32/D15.png
+E01,Control Chart Wizard,Chart Wizard,Chọn biểu đồ kiểm soát,控制图向导,SPC & Capability,ET SPC & MSA,False,large,spc,icons/SVG/E01.svg,icons/PNG16/E01.png,icons/PNG32/E01.png
+E02,I-MR Chart,I-MR Chart,Biểu đồ I-MR,单值移动极差图,SPC & Capability,ET SPC & MSA,True,normal,spc,icons/SVG/E02.svg,icons/PNG16/E02.png,icons/PNG32/E02.png
+E03,Xbar-R Chart,Xbar-R Chart,Biểu đồ Xbar-R,均值极差图,SPC & Capability,ET SPC & MSA,True,normal,spc,icons/SVG/E03.svg,icons/PNG16/E03.png,icons/PNG32/E03.png
+E04,Xbar-S Chart,Xbar-S Chart,Biểu đồ Xbar-S,均值标准差图,SPC & Capability,ET SPC & MSA,False,normal,spc,icons/SVG/E04.svg,icons/PNG16/E04.png,icons/PNG32/E04.png
+E05,p/np Chart,p/np Chart,Biểu đồ p/np,p与np图,SPC & Capability,ET SPC & MSA,False,normal,spc,icons/SVG/E05.svg,icons/PNG16/E05.png,icons/PNG32/E05.png
+E06,c/u Chart,c/u Chart,Biểu đồ c/u,c与u图,SPC & Capability,ET SPC & MSA,False,normal,spc,icons/SVG/E06.svg,icons/PNG16/E06.png,icons/PNG32/E06.png
+E07,Nelson Rules,Nelson Rules,Quy tắc Nelson,纳尔逊规则,SPC & Capability,ET SPC & MSA,False,normal,spc,icons/SVG/E07.svg,icons/PNG16/E07.png,icons/PNG32/E07.png
+E08,Phase I / Phase II,Phase I / II,Giai đoạn I và II,第一和第二阶段,SPC & Capability,ET SPC & MSA,False,normal,spc,icons/SVG/E08.svg,icons/PNG16/E08.png,icons/PNG32/E08.png
+E09,Update Chart,Update Chart,Cập nhật biểu đồ,更新图表,SPC & Capability,ET SPC & MSA,False,normal,update,icons/SVG/E09.svg,icons/PNG16/E09.png,icons/PNG32/E09.png
+E10,Staged Control Chart,Staged Chart,Kiểm soát theo giai đoạn,分阶段控制图,SPC & Capability,ET SPC & MSA,False,normal,spc,icons/SVG/E10.svg,icons/PNG16/E10.png,icons/PNG32/E10.png
+E11,EWMA,EWMA,EWMA,指数加权移动平均,SPC & Capability,ET SPC & MSA,False,normal,feature,icons/SVG/E11.svg,icons/PNG16/E11.png,icons/PNG32/E11.png
+E12,CUSUM,CUSUM,CUSUM,累积和,SPC & Capability,ET SPC & MSA,False,normal,feature,icons/SVG/E12.svg,icons/PNG16/E12.png,icons/PNG32/E12.png
+E13,Process Capability,Capability,Năng lực quá trình,过程能力,SPC & Capability,ET SPC & MSA,True,large,capability,icons/SVG/E13.svg,icons/PNG16/E13.png,icons/PNG32/E13.png
+E14,Multiple Cpk Analysis,Multiple Cpk,Nhiều chỉ số Cpk,多个Cpk分析,SPC & Capability,ET SPC & MSA,False,normal,feature,icons/SVG/E14.svg,icons/PNG16/E14.png,icons/PNG32/E14.png
+E15,Capability Snapshot,Cpk Snapshot,Tóm tắt năng lực,能力概览,SPC & Capability,ET SPC & MSA,False,normal,capability,icons/SVG/E15.svg,icons/PNG16/E15.png,icons/PNG32/E15.png
+E16,One-sided Capability,One-sided Cpk,Năng lực một phía,单侧能力,SPC & Capability,ET SPC & MSA,False,normal,capability,icons/SVG/E16.svg,icons/PNG16/E16.png,icons/PNG32/E16.png
+E17,Non-normal Capability,Non-normal Cpk,Phân phối phi chuẩn,非正态能力,SPC & Capability,ET SPC & MSA,False,normal,feature,icons/SVG/E17.svg,icons/PNG16/E17.png,icons/PNG32/E17.png
+E18,Observed & Expected PPM,Observed / Exp. PPM,PPM thực tế và dự kiến,实测和预期PPM,SPC & Capability,ET SPC & MSA,False,normal,capability,icons/SVG/E18.svg,icons/PNG16/E18.png,icons/PNG32/E18.png
+E19,Multi-group Capability,Multi-group Cpk,Năng lực theo nhóm,分组能力,SPC & Capability,ET SPC & MSA,False,normal,capability,icons/SVG/E19.svg,icons/PNG16/E19.png,icons/PNG32/E19.png
+E20,Capability Ranking,Cpk Ranking,Xếp hạng năng lực,能力排名,SPC & Capability,ET SPC & MSA,False,normal,feature,icons/SVG/E20.svg,icons/PNG16/E20.png,icons/PNG32/E20.png
+E21,Capability Confidence Interval,Cpk CI,Khoảng tin cậy năng lực,能力置信区间,SPC & Capability,ET SPC & MSA,False,normal,capability,icons/SVG/E21.svg,icons/PNG16/E21.png,icons/PNG32/E21.png
+E22,Statistical Validity Check,Validity Check,Kiểm tra điều kiện,统计有效性,SPC & Capability,ET SPC & MSA,False,normal,capability,icons/SVG/E22.svg,icons/PNG16/E22.png,icons/PNG32/E22.png
+E23,Calculation Details,Calc Details,Chi tiết tính toán,计算详情,SPC & Capability,ET SPC & MSA,False,normal,capability,icons/SVG/E23.svg,icons/PNG16/E23.png,icons/PNG32/E23.png
+F01,MSA Study Generator,Study Design,Thiết kế MSA,测量系统研究设计,MSA,ET SPC & MSA,True,large,design,icons/SVG/F01.svg,icons/PNG16/F01.png,icons/PNG32/F01.png
+F02,Randomized Measurement Order,Randomize Order,Thứ tự đo ngẫu nhiên,随机测量顺序,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F02.svg,icons/PNG16/F02.png,icons/PNG32/F02.png
+F03,Gage R&R ANOVA,Gage R&R ANOVA,Gage R&R ANOVA,量具分析方差法,MSA,ET SPC & MSA,True,large,gage,icons/SVG/F03.svg,icons/PNG16/F03.png,icons/PNG32/F03.png
+F04,Gage R&R Average & Range,Gage R&R Avg/R,Gage R&R trung bình và khoảng,量具分析均值极差法,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F04.svg,icons/PNG16/F04.png,icons/PNG32/F04.png
+F05,Attribute Agreement Analysis,Attribute MSA,Độ nhất trí thuộc tính,属性一致性,MSA,ET SPC & MSA,True,large,feature,icons/SVG/F05.svg,icons/PNG16/F05.png,icons/PNG32/F05.png
+F06,False Accept / False Reject,False Accept/Reject,Chấp nhận sai và loại sai,误收和误拒,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F06.svg,icons/PNG16/F06.png,icons/PNG32/F06.png
+F07,Cohen / Fleiss Kappa,Kappa,Kappa,卡帕系数,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F07.svg,icons/PNG16/F07.png,icons/PNG32/F07.png
+F08,Bias Study,Bias Study,Độ chệch,偏倚,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F08.svg,icons/PNG16/F08.png,icons/PNG32/F08.png
+F09,Linearity Study,Linearity Study,Độ tuyến tính,线性,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F09.svg,icons/PNG16/F09.png,icons/PNG32/F09.png
+F10,Stability Study,Stability Study,Độ ổn định,稳定性,MSA,ET SPC & MSA,False,normal,spc,icons/SVG/F10.svg,icons/PNG16/F10.png,icons/PNG32/F10.png
+F11,Type 1 Gage Study,Type 1 Gage,Năng lực thiết bị loại 1,一型量具,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F11.svg,icons/PNG16/F11.png,icons/PNG32/F11.png
+F12,Nested Gage R&R,Nested R&R,Gage R&R lồng nhau,嵌套量具,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F12.svg,icons/PNG16/F12.png,icons/PNG32/F12.png
+F13,Measurement Method Comparison,Method Compare,So sánh phương pháp đo,测量方法比较,MSA,ET SPC & MSA,False,large,feature,icons/SVG/F13.svg,icons/PNG16/F13.png,icons/PNG32/F13.png
+F14,Bland-Altman Plot,Bland-Altman,Biểu đồ Bland-Altman,布兰德奥特曼图,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F14.svg,icons/PNG16/F14.png,icons/PNG32/F14.png
+F15,Deming Regression,Deming Regression,Hồi quy Deming,戴明回归,MSA,ET SPC & MSA,False,normal,feature,icons/SVG/F15.svg,icons/PNG16/F15.png,icons/PNG32/F15.png
+F16,MSA Diagnosis,MSA Diagnosis,Chẩn đoán MSA,测量系统诊断,MSA,ET SPC & MSA,False,normal,gage,icons/SVG/F16.svg,icons/PNG16/F16.png,icons/PNG32/F16.png
+G01,Statistical Test Wizard,Test Wizard,Chọn kiểm định,检验向导,Tests & DOE,ET Analysis,False,large,testWizard,icons/SVG/G01.svg,icons/PNG16/G01.png,icons/PNG32/G01.png
+G02,One-Sample t-test,1-Sample t-test,Kiểm định t một mẫu,单样本t检验,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G02.svg,icons/PNG16/G02.png,icons/PNG32/G02.png
+G03,Two-Sample t-test,2-Sample t-test,Kiểm định t hai mẫu,双样本t检验,Tests & DOE,ET Analysis,True,normal,feature,icons/SVG/G03.svg,icons/PNG16/G03.png,icons/PNG32/G03.png
+G04,Paired t-test,Paired t-test,Kiểm định t ghép cặp,配对t检验,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G04.svg,icons/PNG16/G04.png,icons/PNG32/G04.png
+G05,One-Proportion Test,1-Proportion,Một tỷ lệ,单比例检验,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G05.svg,icons/PNG16/G05.png,icons/PNG32/G05.png
+G06,Two-Proportion Test,2-Proportion,Hai tỷ lệ,双比例检验,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G06.svg,icons/PNG16/G06.png,icons/PNG32/G06.png
+G07,Chi-square,Chi-square,Chi bình phương,卡方检验,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G07.svg,icons/PNG16/G07.png,icons/PNG32/G07.png
+G08,Fisher Exact,Fisher Exact,Fisher chính xác,费舍尔精确检验,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G08.svg,icons/PNG16/G08.png,icons/PNG32/G08.png
+G09,Variance Test,Variance Test,Phương sai,方差检验,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G09.svg,icons/PNG16/G09.png,icons/PNG32/G09.png
+G10,One-way ANOVA,One-way ANOVA,ANOVA một yếu tố,单因素方差分析,Tests & DOE,ET Analysis,True,normal,feature,icons/SVG/G10.svg,icons/PNG16/G10.png,icons/PNG32/G10.png
+G11,Two-way ANOVA,Two-way ANOVA,ANOVA hai yếu tố,双因素方差分析,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G11.svg,icons/PNG16/G11.png,icons/PNG32/G11.png
+G12,Non-parametric Tests,Non-parametric,Phi tham số,非参数检验,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G12.svg,icons/PNG16/G12.png,icons/PNG32/G12.png
+G13,Linear Regression,Linear Regression,Hồi quy tuyến tính,线性回归,Tests & DOE,ET Analysis,True,normal,feature,icons/SVG/G13.svg,icons/PNG16/G13.png,icons/PNG32/G13.png
+G14,Multiple Regression,Multiple Regression,Hồi quy bội,多元回归,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G14.svg,icons/PNG16/G14.png,icons/PNG32/G14.png
+G15,Sample Size & Power,Sample Size/Power,Cỡ mẫu và lực kiểm định,样本量和功效,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G15.svg,icons/PNG16/G15.png,icons/PNG32/G15.png
+G16,DOE,DOE,Thiết kế thí nghiệm,试验设计,Tests & DOE,ET Analysis,False,normal,feature,icons/SVG/G16.svg,icons/PNG16/G16.png,icons/PNG32/G16.png
+H01,Pareto Chart,Pareto,Biểu đồ Pareto,排列图,Quality,ET Analysis,True,large,pareto,icons/SVG/H01.svg,icons/PNG16/H01.png,icons/PNG32/H01.png
+H02,Drill-down Pareto,Drill-down Pareto,Phân rã Pareto,下钻排列图,Quality,ET Analysis,False,normal,feature,icons/SVG/H02.svg,icons/PNG16/H02.png,icons/PNG32/H02.png
+H03,Weighted Pareto,Weighted Pareto,Pareto có trọng số,加权排列图,Quality,ET Analysis,False,normal,feature,icons/SVG/H03.svg,icons/PNG16/H03.png,icons/PNG32/H03.png
+H04,Fishbone Generator,Fishbone,Sơ đồ xương cá,鱼骨图,Quality,ET Analysis,True,large,fish,icons/SVG/H04.svg,icons/PNG16/H04.png,icons/PNG32/H04.png
+H05,Stratification Analysis,Stratification,Phân tầng,分层分析,Quality,ET Analysis,False,normal,feature,icons/SVG/H05.svg,icons/PNG16/H05.png,icons/PNG32/H05.png
+H06,Before/After Effectiveness,Before / After,Trước và sau,前后对比,Quality,ET Analysis,False,normal,feature,icons/SVG/H06.svg,icons/PNG16/H06.png,icons/PNG32/H06.png
+H07,Defect Heatmap,Defect Heatmap,Bản đồ lỗi,缺陷热图,Quality,ET Analysis,False,normal,feature,icons/SVG/H07.svg,icons/PNG16/H07.png,icons/PNG32/H07.png
+H08,Trend Analysis,Trend Analysis,Xu hướng,趋势分析,Quality,ET Analysis,False,normal,feature,icons/SVG/H08.svg,icons/PNG16/H08.png,icons/PNG32/H08.png
+H09,Quality Dashboard,Dashboard,Bảng chất lượng,质量看板,Quality,ET Analysis,True,large,dashboard,icons/SVG/H09.svg,icons/PNG16/H09.png,icons/PNG32/H09.png
+H10,AQL Sampling,AQL Sampling,Lấy mẫu AQL,AQL抽样,Quality,ET Analysis,False,normal,feature,icons/SVG/H10.svg,icons/PNG16/H10.png,icons/PNG32/H10.png
+H11,Defect Concentration Analysis,Defect Concentration,Tập trung lỗi,缺陷集中度,Quality,ET Analysis,False,normal,feature,icons/SVG/H11.svg,icons/PNG16/H11.png,icons/PNG32/H11.png
+H12,Screening Effectiveness,Screening Eff.,Hiệu quả sàng lọc,筛选有效性,Quality,ET Analysis,False,normal,feature,icons/SVG/H12.svg,icons/PNG16/H12.png,icons/PNG32/H12.png
+I01,Save Preset,Save Preset,Lưu cấu hình,保存预设,Run & Help,ET Workbook,False,normal,save,icons/SVG/I01.svg,icons/PNG16/I01.png,icons/PNG32/I01.png
+I02,Run Preset,Run Preset,Chạy cấu hình,运行预设,Run & Help,ET Workbook,False,large,preset,icons/SVG/I02.svg,icons/PNG16/I02.png,icons/PNG32/I02.png
+I03,Saved Workflow,Saved Workflow,Quy trình đã lưu,保存的流程,Run & Help,ET Workbook,False,normal,workflow,icons/SVG/I03.svg,icons/PNG16/I03.png,icons/PNG32/I03.png
+I04,Batch Processing,Batch Processing,Xử lý hàng loạt,批处理,Run & Help,ET Workbook,False,normal,workflow,icons/SVG/I04.svg,icons/PNG16/I04.png,icons/PNG32/I04.png
+I05,Favorite Tools,Favorites,Yêu thích,收藏,Run & Help,ET Workbook,True,normal,finder,icons/SVG/I05.svg,icons/PNG16/I05.png,icons/PNG32/I05.png
+I06,Recent Tools,Recent Tools,Gần đây,最近使用,Run & Help,ET Workbook,True,normal,finder,icons/SVG/I06.svg,icons/PNG16/I06.png,icons/PNG32/I06.png
+I07,Search Tool,Search Tools,Tìm công cụ,查找工具,Run & Help,ET Workbook,True,normal,finder,icons/SVG/I07.svg,icons/PNG16/I07.png,icons/PNG32/I07.png
+I08,Custom Keyboard Shortcuts,Keyboard Shortcuts,Phím tắt,快捷键,Run & Help,ET Workbook,False,normal,shortcut,icons/SVG/I08.svg,icons/PNG16/I08.png,icons/PNG32/I08.png
+I09,Preview Before Apply,Preview,Xem trước,预览,Run & Help,ET Workbook,False,normal,preview,icons/SVG/I09.svg,icons/PNG16/I09.png,icons/PNG32/I09.png
+I10,Safe Output,Safe Output,Đầu ra an toàn,安全输出,Run & Help,ET Workbook,False,normal,preview,icons/SVG/I10.svg,icons/PNG16/I10.png,icons/PNG32/I10.png
+I11,Undo Last Operation,Undo Last,Hoàn tác,撤销,Run & Help,ET Workbook,False,normal,undoOutput,icons/SVG/I11.svg,icons/PNG16/I11.png,icons/PNG32/I11.png
+I12,Live Report,Live Report,Báo cáo động,动态报告,Run & Help,ET Workbook,False,large,dashboard,icons/SVG/I12.svg,icons/PNG16/I12.png,icons/PNG32/I12.png
+I13,Standalone Report,Standalone Report,Báo cáo độc lập,独立报告,Run & Help,ET Workbook,False,normal,standalone,icons/SVG/I13.svg,icons/PNG16/I13.png,icons/PNG32/I13.png
+I14,Export Report PDF,Export PDF,Xuất PDF,导出PDF,Run & Help,ET Workbook,False,normal,pdf,icons/SVG/I14.svg,icons/PNG16/I14.png,icons/PNG32/I14.png
+I15,Settings Import/Export,Settings I/O,Nhập xuất thiết lập,设置导入导出,Run & Help,ET Workbook,False,normal,transfer,icons/SVG/I15.svg,icons/PNG16/I15.png,icons/PNG32/I15.png
+I16,Diagnostic Log,Diagnostic Log,Nhật ký,诊断日志,Run & Help,ET Workbook,False,normal,help,icons/SVG/I16.svg,icons/PNG16/I16.png,icons/PNG32/I16.png
+I17,Help & Example Data,Help & Examples,Trợ giúp và ví dụ,帮助和示例,Run & Help,ET Workbook,False,normal,finder,icons/SVG/I17.svg,icons/PNG16/I17.png,icons/PNG32/I17.png
+I18,English / Vietnamese / Chinese,Language,Ngôn ngữ,语言,Run & Help,ET Workbook,False,normal,finder,icons/SVG/I18.svg,icons/PNG16/I18.png,icons/PNG32/I18.png
+I19,Refresh Analysis,Refresh Analysis,Làm mới,刷新分析,Run & Help,ET Workbook,False,normal,refresh,icons/SVG/I19.svg,icons/PNG16/I19.png,icons/PNG32/I19.png
+I20,Analysis History,Analysis History,Lịch sử,分析历史,Run & Help,ET Workbook,False,normal,history,icons/SVG/I20.svg,icons/PNG16/I20.png,icons/PNG32/I20.png
+A17,Auto Format Table,Auto Format Table,Định dạng bảng,表格格式化,Data,,False,normal,productivity,,icons/PNG16/A17.png,icons/PNG32/A17.png
+A18,Image Manager,Image Manager,Quản lý hình ảnh,图片管理,Data,,False,normal,productivity,,icons/PNG16/A18.png,icons/PNG32/A18.png
+B17,Batch Print Setup,Batch Print Setup,Thiết lập in hàng loạt,批量页面设置,Files,,False,normal,productivity,,icons/PNG16/B17.png,icons/PNG32/B17.png
+A19,Copy Multiple Ranges,Copy Multiple Ranges,Sao chép nhiều vùng,复制多个区域,Data,,False,normal,productivity,,icons/PNG16/A19.png,icons/PNG32/A19.png
+A20,Paste Special Plus,Paste Special Plus,Dán nâng cao,增强选择性粘贴,Data,,False,normal,productivity,,icons/PNG16/A20.png,icons/PNG32/A20.png
+A21,Insert Rows / Columns,Insert Rows / Columns,Chèn hàng hoặc cột,插入行列,Data,,False,normal,productivity,,icons/PNG16/A21.png,icons/PNG32/A21.png
+B18,Hyperlink Manager,Hyperlink Manager,Quản lý liên kết,超链接管理,Files,,False,normal,productivity,,icons/PNG16/B18.png,icons/PNG32/B18.png
+A22,Advanced Numbering,Advanced Numbering,Đánh số nâng cao,高级编号,Data,,False,normal,productivity,,icons/PNG16/A22.png,icons/PNG32/A22.png
+A23,Cross Join,Cross Join,Tạo tổ hợp,笛卡尔积,Data,,False,normal,productivity,,icons/PNG16/A23.png,icons/PNG32/A23.png
+A24,Batch Notes,Batch Notes,Ghi chú hàng loạt,批量批注,Data,,False,normal,productivity,,icons/PNG16/A24.png,icons/PNG32/A24.png
+C13,Named Range Manager,Named Range Manager,Quản lý vùng tên,名称管理,Audit,,False,normal,productivity,,icons/PNG16/C13.png,icons/PNG32/C13.png
+D16,Chart Style Manager,Chart Style Manager,Định dạng biểu đồ,图表样式管理,Charts,,False,normal,productivity,,icons/PNG16/D16.png,icons/PNG32/D16.png
+B19,File & Folder Inventory,File & Folder Inventory,Danh mục tệp thư mục,文件夹清单,Files,,False,normal,productivity,,icons/PNG16/B19.png,icons/PNG32/B19.png
+C14,Formula Generator,Formula Generator,Tạo công thức,公式生成器,Audit,,False,normal,productivity,,icons/PNG16/C14.png,icons/PNG32/C14.png
+A25,Unit Conversion,Unit Conversion,Đổi đơn vị,单位换算,Data,,False,normal,productivity,,icons/PNG16/A25.png,icons/PNG32/A25.png
+A26,Working Day Calculator,Working Day Calculator,Tính ngày làm việc,工作日计算,Data,,False,normal,productivity,,icons/PNG16/A26.png,icons/PNG32/A26.png
+A27,Advanced Random Generator,Advanced Random Generator,Tạo dữ liệu ngẫu nhiên,高级随机生成器,Data,,False,normal,productivity,,icons/PNG16/A27.png,icons/PNG32/A27.png

@@ -16,6 +16,6 @@ for name in ['win32process','win32api','pywintypes','pythoncom','win32com','_win
 for path in ('win32com/client/__init__.py','pythoncom313.dll','pywintypes313.dll','LICENSE.txt',
              'win32/license.txt','win32com/License.txt'):
     need((runtime / path).is_file(), path)
-need(len(list(build.payloads())) == 21, 'Missing add-in assets')
+build.validate_payloads(build.payloads())
 ribbon(ET.parse(ROOT / 'src/ribbon/customUI14.xml').getroot(), source())
 status('Offline x64 Python, pywin32 module paths and builder assets OK. Excel not started.')

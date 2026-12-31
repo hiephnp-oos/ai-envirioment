@@ -1,0 +1,177 @@
+{
+  "bandA": {
+    "en": "Data",
+    "vi": "Dữ liệu",
+    "zh-Hans": "数据"
+  },
+  "bandB": {
+    "en": "Files",
+    "vi": "Tệp",
+    "zh-Hans": "文件"
+  },
+  "bandC": {
+    "en": "Formulas",
+    "vi": "Công thức",
+    "zh-Hans": "公式"
+  },
+  "bandD": {
+    "en": "Explore",
+    "vi": "Khám phá",
+    "zh-Hans": "探索分析"
+  },
+  "bandE": {
+    "en": "SPC",
+    "vi": "SPC",
+    "zh-Hans": "SPC"
+  },
+  "bandF": {
+    "en": "MSA",
+    "vi": "MSA",
+    "zh-Hans": "MSA"
+  },
+  "bandG": {
+    "en": "Statistics",
+    "vi": "Thống kê",
+    "zh-Hans": "统计"
+  },
+  "bandH": {
+    "en": "Quality",
+    "vi": "Chất lượng",
+    "zh-Hans": "质量"
+  },
+  "bandI": {
+    "en": "Workflow",
+    "vi": "Quy trình",
+    "zh-Hans": "工作流"
+  },
+  "supportGroup": {
+    "en": "Support",
+    "vi": "Hỗ trợ",
+    "zh-Hans": "支持"
+  },
+  "opt0_0": {
+    "en": "Select",
+    "vi": "Chọn & lọc",
+    "zh-Hans": "选择"
+  },
+  "opt0_1": {
+    "en": "Clean & Convert",
+    "vi": "Làm sạch & đổi",
+    "zh-Hans": "清理与转换"
+  },
+  "opt0_2": {
+    "en": "Sort & Generate",
+    "vi": "Sắp xếp & tạo",
+    "zh-Hans": "排序与生成"
+  },
+  "opt0_3": {
+    "en": "Format & Copy",
+    "vi": "Định dạng",
+    "zh-Hans": "格式与复制"
+  },
+  "opt0_4": {
+    "en": "Combine",
+    "vi": "Gộp",
+    "zh-Hans": "合并"
+  },
+  "opt0_5": {
+    "en": "Compare",
+    "vi": "So sánh",
+    "zh-Hans": "比较"
+  },
+  "opt0_6": {
+    "en": "Sheets",
+    "vi": "Trang tính",
+    "zh-Hans": "工作表"
+  },
+  "opt0_7": {
+    "en": "Export",
+    "vi": "Xuất",
+    "zh-Hans": "导出"
+  },
+  "opt1_0": {
+    "en": "Formula Check",
+    "vi": "Kiểm công thức",
+    "zh-Hans": "公式检查"
+  },
+  "opt1_1": {
+    "en": "Errors & Edit",
+    "vi": "Lỗi & sửa",
+    "zh-Hans": "错误与编辑"
+  },
+  "opt1_2": {
+    "en": "Presets",
+    "vi": "Cấu hình",
+    "zh-Hans": "预设"
+  },
+  "opt1_3": {
+    "en": "Reports",
+    "vi": "Báo cáo",
+    "zh-Hans": "报告"
+  },
+  "opt1_4": {
+    "en": "Quick Access",
+    "vi": "Truy cập nhanh",
+    "zh-Hans": "快速访问"
+  },
+  "opt1_5": {
+    "en": "Settings & Help",
+    "vi": "Cài đặt & trợ giúp",
+    "zh-Hans": "设置与帮助"
+  },
+  "opt2_0": {
+    "en": "Describe & Plot",
+    "vi": "Mô tả & biểu đồ",
+    "zh-Hans": "描述与图表"
+  },
+  "opt2_1": {
+    "en": "Distribution",
+    "vi": "Phân bố",
+    "zh-Hans": "分布"
+  },
+  "opt2_2": {
+    "en": "Compare Means",
+    "vi": "So sánh TB",
+    "zh-Hans": "均值比较"
+  },
+  "opt2_3": {
+    "en": "Tests & Models",
+    "vi": "Kiểm định & mô hình",
+    "zh-Hans": "检验与模型"
+  },
+  "opt2_4": {
+    "en": "Pareto & Causes",
+    "vi": "Pareto & nguyên nhân",
+    "zh-Hans": "帕累托与原因"
+  },
+  "opt2_5": {
+    "en": "Monitor",
+    "vi": "Theo dõi",
+    "zh-Hans": "监控"
+  },
+  "opt3_0": {
+    "en": "Control Charts",
+    "vi": "Biểu đồ kiểm soát",
+    "zh-Hans": "控制图"
+  },
+  "opt3_1": {
+    "en": "Monitoring",
+    "vi": "Giám sát",
+    "zh-Hans": "监视"
+  },
+  "opt3_2": {
+    "en": "Capability",
+    "vi": "Năng lực",
+    "zh-Hans": "过程能力"
+  },
+  "opt3_3": {
+    "en": "Gage Study",
+    "vi": "Nghiên cứu Gage",
+    "zh-Hans": "量具研究"
+  },
+  "opt3_4": {
+    "en": "Attribute & Method",
+    "vi": "Thuộc tính & phương pháp",
+    "zh-Hans": "计数与方法"
+  }
+}

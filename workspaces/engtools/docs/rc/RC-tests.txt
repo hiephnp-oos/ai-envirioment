@@ -1,0 +1,3 @@
+V3 authored bytes, 146 IDs, 122 loaders, 24 manual routes, 343 tooltips and full reference tree OK
+Windows cases requiring additional observations: ['B10-functional', 'E15-functional', 'G01-functional', 'H04-functional', 'I01-functional', 'I05-functional', 'I06-functional', 'I11-repeat', 'I13-functional', 'I14-functional', 'I17-functional', 'I17-repeat']
+Parser limits, malformed CSV, inert OPC macro/link parts, duplicate and truncated archive, batch widths, cycles and unknown references OK

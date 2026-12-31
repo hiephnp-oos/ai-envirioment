@@ -1,0 +1,2004 @@
+{
+ "ids": [
+  "A01-functional",
+  "A01-guard",
+  "A01-repeat",
+  "A02-functional",
+  "A02-guard",
+  "A02-repeat",
+  "A03-functional",
+  "A03-guard",
+  "A03-repeat",
+  "A04-functional",
+  "A04-guard",
+  "A04-repeat",
+  "A05-functional",
+  "A05-guard",
+  "A05-repeat",
+  "A06-functional",
+  "A06-guard",
+  "A06-repeat",
+  "A07-functional",
+  "A07-guard",
+  "A07-repeat",
+  "A08-functional",
+  "A08-guard",
+  "A08-repeat",
+  "A09-functional",
+  "A09-guard",
+  "A09-repeat",
+  "A10-functional",
+  "A10-guard",
+  "A10-repeat",
+  "A11-functional",
+  "A11-guard",
+  "A11-repeat",
+  "A12-functional",
+  "A12-guard",
+  "A12-repeat",
+  "A13-functional",
+  "A13-guard",
+  "A13-repeat",
+  "A14-functional",
+  "A14-guard",
+  "A14-repeat",
+  "A15-functional",
+  "A15-guard",
+  "A15-repeat",
+  "A16-functional",
+  "A16-guard",
+  "A16-repeat",
+  "B01-functional",
+  "B01-guard",
+  "B01-repeat",
+  "B02-functional",
+  "B02-guard",
+  "B02-repeat",
+  "B03-functional",
+  "B03-guard",
+  "B03-repeat",
+  "B04-functional",
+  "B04-guard",
+  "B04-repeat",
+  "B05-functional",
+  "B05-guard",
+  "B05-repeat",
+  "B06-functional",
+  "B06-guard",
+  "B06-repeat",
+  "B07-functional",
+  "B07-guard",
+  "B07-repeat",
+  "B08-functional",
+  "B08-guard",
+  "B08-repeat",
+  "B09-functional",
+  "B09-guard",
+  "B09-repeat",
+  "B10-functional",
+  "B10-guard",
+  "B10-repeat",
+  "B11-functional",
+  "B11-guard",
+  "B11-repeat",
+  "B12-functional",
+  "B12-guard",
+  "B12-repeat",
+  "B13-functional",
+  "B13-guard",
+  "B13-repeat",
+  "B14-functional",
+  "B14-guard",
+  "B14-repeat",
+  "B15-functional",
+  "B15-guard",
+  "B15-repeat",
+  "B16-functional",
+  "B16-guard",
+  "B16-repeat",
+  "C01-functional",
+  "C01-guard",
+  "C01-repeat",
+  "C02-functional",
+  "C02-guard",
+  "C02-repeat",
+  "C03-functional",
+  "C03-guard",
+  "C03-repeat",
+  "C04-functional",
+  "C04-guard",
+  "C04-repeat",
+  "C05-functional",
+  "C05-guard",
+  "C05-repeat",
+  "C06-functional",
+  "C06-guard",
+  "C06-repeat",
+  "C07-functional",
+  "C07-guard",
+  "C07-repeat",
+  "C08-functional",
+  "C08-guard",
+  "C08-repeat",
+  "C09-functional",
+  "C09-guard",
+  "C09-repeat",
+  "C10-functional",
+  "C10-guard",
+  "C10-repeat",
+  "C11-functional",
+  "C11-guard",
+  "C11-repeat",
+  "C12-functional",
+  "C12-guard",
+  "C12-repeat",
+  "D01-functional",
+  "D01-guard",
+  "D01-repeat",
+  "D02-functional",
+  "D02-guard",
+  "D02-repeat",
+  "D03-functional",
+  "D03-guard",
+  "D03-repeat",
+  "D04-functional",
+  "D04-guard",
+  "D04-repeat",
+  "D05-functional",
+  "D05-guard",
+  "D05-repeat",
+  "D06-functional",
+  "D06-guard",
+  "D06-repeat",
+  "D07-functional",
+  "D07-guard",
+  "D07-repeat",
+  "D08-functional",
+  "D08-guard",
+  "D08-repeat",
+  "D09-functional",
+  "D09-guard",
+  "D09-repeat",
+  "D10-functional",
+  "D10-guard",
+  "D10-repeat",
+  "D11-functional",
+  "D11-guard",
+  "D11-repeat",
+  "D12-functional",
+  "D12-guard",
+  "D12-repeat",
+  "D13-functional",
+  "D13-guard",
+  "D13-repeat",
+  "D14-functional",
+  "D14-guard",
+  "D14-repeat",
+  "D15-functional",
+  "D15-guard",
+  "D15-repeat",
+  "E01-functional",
+  "E01-guard",
+  "E01-repeat",
+  "E02-functional",
+  "E02-guard",
+  "E02-repeat",
+  "E03-functional",
+  "E03-guard",
+  "E03-repeat",
+  "E04-functional",
+  "E04-guard",
+  "E04-repeat",
+  "E05-functional",
+  "E05-guard",
+  "E05-repeat",
+  "E06-functional",
+  "E06-guard",
+  "E06-repeat",
+  "E07-functional",
+  "E07-guard",
+  "E07-repeat",
+  "E08-functional",
+  "E08-guard",
+  "E08-repeat",
+  "E09-functional",
+  "E09-guard",
+  "E09-repeat",
+  "E10-functional",
+  "E10-guard",
+  "E10-repeat",
+  "E11-functional",
+  "E11-guard",
+  "E11-repeat",
+  "E12-functional",
+  "E12-guard",
+  "E12-repeat",
+  "E13-functional",
+  "E13-guard",
+  "E13-repeat",
+  "E14-functional",
+  "E14-guard",
+  "E14-repeat",
+  "E15-functional",
+  "E15-guard",
+  "E15-repeat",
+  "E16-functional",
+  "E16-guard",
+  "E16-repeat",
+  "E17-functional",
+  "E17-guard",
+  "E17-repeat",
+  "E18-functional",
+  "E18-guard",
+  "E18-repeat",
+  "E19-functional",
+  "E19-guard",
+  "E19-repeat",
+  "E20-functional",
+  "E20-guard",
+  "E20-repeat",
+  "E21-functional",
+  "E21-guard",
+  "E21-repeat",
+  "E22-functional",
+  "E22-guard",
+  "E22-repeat",
+  "E23-functional",
+  "E23-guard",
+  "E23-repeat",
+  "F01-functional",
+  "F01-guard",
+  "F01-repeat",
+  "F02-functional",
+  "F02-guard",
+  "F02-repeat",
+  "F03-functional",
+  "F03-guard",
+  "F03-repeat",
+  "F04-functional",
+  "F04-guard",
+  "F04-repeat",
+  "F05-functional",
+  "F05-guard",
+  "F05-repeat",
+  "F06-functional",
+  "F06-guard",
+  "F06-repeat",
+  "F07-functional",
+  "F07-guard",
+  "F07-repeat",
+  "F08-functional",
+  "F08-guard",
+  "F08-repeat",
+  "F09-functional",
+  "F09-guard",
+  "F09-repeat",
+  "F10-functional",
+  "F10-guard",
+  "F10-repeat",
+  "F11-functional",
+  "F11-guard",
+  "F11-repeat",
+  "F12-functional",
+  "F12-guard",
+  "F12-repeat",
+  "F13-functional",
+  "F13-guard",
+  "F13-repeat",
+  "F14-functional",
+  "F14-guard",
+  "F14-repeat",
+  "F15-functional",
+  "F15-guard",
+  "F15-repeat",
+  "F16-functional",
+  "F16-guard",
+  "F16-repeat",
+  "G01-functional",
+  "G01-guard",
+  "G01-repeat",
+  "G02-functional",
+  "G02-guard",
+  "G02-repeat",
+  "G03-functional",
+  "G03-guard",
+  "G03-repeat",
+  "G04-functional",
+  "G04-guard",
+  "G04-repeat",
+  "G05-functional",
+  "G05-guard",
+  "G05-repeat",
+  "G06-functional",
+  "G06-guard",
+  "G06-repeat",
+  "G07-functional",
+  "G07-guard",
+  "G07-repeat",
+  "G08-functional",
+  "G08-guard",
+  "G08-repeat",
+  "G09-functional",
+  "G09-guard",
+  "G09-repeat",
+  "G10-functional",
+  "G10-guard",
+  "G10-repeat",
+  "G11-functional",
+  "G11-guard",
+  "G11-repeat",
+  "G12-functional",
+  "G12-guard",
+  "G12-repeat",
+  "G13-functional",
+  "G13-guard",
+  "G13-repeat",
+  "G14-functional",
+  "G14-guard",
+  "G14-repeat",
+  "G15-functional",
+  "G15-guard",
+  "G15-repeat",
+  "G16-functional",
+  "G16-guard",
+  "G16-repeat",
+  "H01-functional",
+  "H01-guard",
+  "H01-repeat",
+  "H02-functional",
+  "H02-guard",
+  "H02-repeat",
+  "H03-functional",
+  "H03-guard",
+  "H03-repeat",
+  "H04-functional",
+  "H04-guard",
+  "H04-repeat",
+  "H05-functional",
+  "H05-guard",
+  "H05-repeat",
+  "H06-functional",
+  "H06-guard",
+  "H06-repeat",
+  "H07-functional",
+  "H07-guard",
+  "H07-repeat",
+  "H08-functional",
+  "H08-guard",
+  "H08-repeat",
+  "H09-functional",
+  "H09-guard",
+  "H09-repeat",
+  "H10-functional",
+  "H10-guard",
+  "H10-repeat",
+  "H11-functional",
+  "H11-guard",
+  "H11-repeat",
+  "H12-functional",
+  "H12-guard",
+  "H12-repeat",
+  "I01-functional",
+  "I01-guard",
+  "I01-repeat",
+  "I02-functional",
+  "I02-guard",
+  "I02-repeat",
+  "I03-functional",
+  "I03-guard",
+  "I03-repeat",
+  "I04-functional",
+  "I04-guard",
+  "I04-repeat",
+  "I05-functional",
+  "I05-guard",
+  "I05-repeat",
+  "I06-functional",
+  "I06-guard",
+  "I06-repeat",
+  "I07-functional",
+  "I07-guard",
+  "I07-repeat",
+  "I08-functional",
+  "I08-guard",
+  "I08-repeat",
+  "I09-functional",
+  "I09-guard",
+  "I09-repeat",
+  "I10-functional",
+  "I10-guard",
+  "I10-repeat",
+  "I11-functional",
+  "I11-guard",
+  "I11-repeat",
+  "I12-functional",
+  "I12-guard",
+  "I12-repeat",
+  "I13-functional",
+  "I13-guard",
+  "I13-repeat",
+  "I14-functional",
+  "I14-guard",
+  "I14-repeat",
+  "I15-functional",
+  "I15-guard",
+  "I15-repeat",
+  "I16-functional",
+  "I16-guard",
+  "I16-repeat",
+  "I17-functional",
+  "I17-guard",
+  "I17-repeat",
+  "I18-functional",
+  "I18-guard",
+  "I18-repeat",
+  "I19-functional",
+  "I19-guard",
+  "I19-repeat",
+  "I20-functional",
+  "I20-guard",
+  "I20-repeat"
+ ],
+ "benchmarks": [
+  "Data",
+  "Files",
+  "MSA",
+  "SPC"
+ ],
+ "reasons": {
+  "A01-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "A01-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "A01-repeat": [
+   "dependency expansion"
+  ],
+  "A02-functional": [
+   "dependency expansion"
+  ],
+  "A02-guard": [
+   "dependency expansion"
+  ],
+  "A02-repeat": [
+   "dependency expansion"
+  ],
+  "A03-functional": [
+   "dependency expansion"
+  ],
+  "A03-guard": [
+   "dependency expansion"
+  ],
+  "A03-repeat": [
+   "dependency expansion"
+  ],
+  "A04-functional": [
+   "dependency expansion"
+  ],
+  "A04-guard": [
+   "dependency expansion"
+  ],
+  "A04-repeat": [
+   "dependency expansion"
+  ],
+  "A05-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "A05-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "A05-repeat": [
+   "dependency expansion"
+  ],
+  "A06-functional": [
+   "dependency expansion"
+  ],
+  "A06-guard": [
+   "dependency expansion"
+  ],
+  "A06-repeat": [
+   "dependency expansion"
+  ],
+  "A07-functional": [
+   "dependency expansion"
+  ],
+  "A07-guard": [
+   "dependency expansion"
+  ],
+  "A07-repeat": [
+   "dependency expansion"
+  ],
+  "A08-functional": [
+   "dependency expansion"
+  ],
+  "A08-guard": [
+   "dependency expansion"
+  ],
+  "A08-repeat": [
+   "dependency expansion"
+  ],
+  "A09-functional": [
+   "dependency expansion"
+  ],
+  "A09-guard": [
+   "dependency expansion"
+  ],
+  "A09-repeat": [
+   "dependency expansion"
+  ],
+  "A10-functional": [
+   "dependency expansion"
+  ],
+  "A10-guard": [
+   "dependency expansion"
+  ],
+  "A10-repeat": [
+   "dependency expansion"
+  ],
+  "A11-functional": [
+   "dependency expansion"
+  ],
+  "A11-guard": [
+   "dependency expansion"
+  ],
+  "A11-repeat": [
+   "dependency expansion"
+  ],
+  "A12-functional": [
+   "dependency expansion"
+  ],
+  "A12-guard": [
+   "dependency expansion"
+  ],
+  "A12-repeat": [
+   "dependency expansion"
+  ],
+  "A13-functional": [
+   "dependency expansion"
+  ],
+  "A13-guard": [
+   "dependency expansion"
+  ],
+  "A13-repeat": [
+   "dependency expansion"
+  ],
+  "A14-functional": [
+   "dependency expansion"
+  ],
+  "A14-guard": [
+   "dependency expansion"
+  ],
+  "A14-repeat": [
+   "dependency expansion"
+  ],
+  "A15-functional": [
+   "dependency expansion"
+  ],
+  "A15-guard": [
+   "dependency expansion"
+  ],
+  "A15-repeat": [
+   "dependency expansion"
+  ],
+  "A16-functional": [
+   "dependency expansion"
+  ],
+  "A16-guard": [
+   "dependency expansion"
+  ],
+  "A16-repeat": [
+   "dependency expansion"
+  ],
+  "B01-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B01-guard": [
+   "I17 workflow dependency",
+   "critical guard",
+   "dependency expansion"
+  ],
+  "B01-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B02-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B02-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B02-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B03-functional": [
+   "dependency expansion"
+  ],
+  "B03-guard": [
+   "dependency expansion"
+  ],
+  "B03-repeat": [
+   "dependency expansion"
+  ],
+  "B04-functional": [
+   "dependency expansion"
+  ],
+  "B04-guard": [
+   "dependency expansion"
+  ],
+  "B04-repeat": [
+   "dependency expansion"
+  ],
+  "B05-functional": [
+   "dependency expansion"
+  ],
+  "B05-guard": [
+   "dependency expansion"
+  ],
+  "B05-repeat": [
+   "dependency expansion"
+  ],
+  "B06-functional": [
+   "dependency expansion"
+  ],
+  "B06-guard": [
+   "dependency expansion"
+  ],
+  "B06-repeat": [
+   "dependency expansion"
+  ],
+  "B07-functional": [
+   "dependency expansion"
+  ],
+  "B07-guard": [
+   "dependency expansion"
+  ],
+  "B07-repeat": [
+   "dependency expansion"
+  ],
+  "B08-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B08-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B08-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B09-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B09-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B09-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B10-functional": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "B10-guard": [
+   "critical guard",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "B10-repeat": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "B11-functional": [
+   "dependency expansion"
+  ],
+  "B11-guard": [
+   "dependency expansion"
+  ],
+  "B11-repeat": [
+   "dependency expansion"
+  ],
+  "B12-functional": [
+   "dependency expansion"
+  ],
+  "B12-guard": [
+   "dependency expansion"
+  ],
+  "B12-repeat": [
+   "dependency expansion"
+  ],
+  "B13-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "B13-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "B13-repeat": [
+   "dependency expansion"
+  ],
+  "B14-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B14-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B14-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B15-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B15-guard": [
+   "I17 workflow dependency",
+   "critical guard",
+   "dependency expansion"
+  ],
+  "B15-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "B16-functional": [
+   "dependency expansion"
+  ],
+  "B16-guard": [
+   "dependency expansion"
+  ],
+  "B16-repeat": [
+   "dependency expansion"
+  ],
+  "C01-functional": [
+   "dependency expansion",
+   "prior unresolved",
+   "smoke"
+  ],
+  "C01-guard": [
+   "dependency expansion",
+   "prior unresolved",
+   "smoke safety"
+  ],
+  "C01-repeat": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "C02-functional": [
+   "dependency expansion"
+  ],
+  "C02-guard": [
+   "dependency expansion"
+  ],
+  "C02-repeat": [
+   "dependency expansion"
+  ],
+  "C03-functional": [
+   "dependency expansion"
+  ],
+  "C03-guard": [
+   "dependency expansion"
+  ],
+  "C03-repeat": [
+   "dependency expansion"
+  ],
+  "C04-functional": [
+   "dependency expansion"
+  ],
+  "C04-guard": [
+   "dependency expansion"
+  ],
+  "C04-repeat": [
+   "dependency expansion"
+  ],
+  "C05-functional": [
+   "dependency expansion"
+  ],
+  "C05-guard": [
+   "dependency expansion"
+  ],
+  "C05-repeat": [
+   "dependency expansion"
+  ],
+  "C06-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "C06-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "C06-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "C07-functional": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "C07-guard": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "C07-repeat": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "C08-functional": [
+   "dependency expansion"
+  ],
+  "C08-guard": [
+   "dependency expansion"
+  ],
+  "C08-repeat": [
+   "dependency expansion"
+  ],
+  "C09-functional": [
+   "dependency expansion"
+  ],
+  "C09-guard": [
+   "dependency expansion"
+  ],
+  "C09-repeat": [
+   "dependency expansion"
+  ],
+  "C10-functional": [
+   "dependency expansion"
+  ],
+  "C10-guard": [
+   "dependency expansion"
+  ],
+  "C10-repeat": [
+   "dependency expansion"
+  ],
+  "C11-functional": [
+   "dependency expansion"
+  ],
+  "C11-guard": [
+   "dependency expansion"
+  ],
+  "C11-repeat": [
+   "dependency expansion"
+  ],
+  "C12-functional": [
+   "dependency expansion"
+  ],
+  "C12-guard": [
+   "dependency expansion"
+  ],
+  "C12-repeat": [
+   "dependency expansion"
+  ],
+  "D01-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "D01-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "D01-repeat": [
+   "dependency expansion"
+  ],
+  "D02-functional": [
+   "dependency expansion"
+  ],
+  "D02-guard": [
+   "dependency expansion"
+  ],
+  "D02-repeat": [
+   "dependency expansion"
+  ],
+  "D03-functional": [
+   "dependency expansion"
+  ],
+  "D03-guard": [
+   "dependency expansion"
+  ],
+  "D03-repeat": [
+   "dependency expansion"
+  ],
+  "D04-functional": [
+   "dependency expansion"
+  ],
+  "D04-guard": [
+   "dependency expansion"
+  ],
+  "D04-repeat": [
+   "dependency expansion"
+  ],
+  "D05-functional": [
+   "dependency expansion"
+  ],
+  "D05-guard": [
+   "dependency expansion"
+  ],
+  "D05-repeat": [
+   "dependency expansion"
+  ],
+  "D06-functional": [
+   "dependency expansion"
+  ],
+  "D06-guard": [
+   "dependency expansion"
+  ],
+  "D06-repeat": [
+   "dependency expansion"
+  ],
+  "D07-functional": [
+   "dependency expansion"
+  ],
+  "D07-guard": [
+   "dependency expansion"
+  ],
+  "D07-repeat": [
+   "dependency expansion"
+  ],
+  "D08-functional": [
+   "dependency expansion"
+  ],
+  "D08-guard": [
+   "dependency expansion"
+  ],
+  "D08-repeat": [
+   "dependency expansion"
+  ],
+  "D09-functional": [
+   "dependency expansion"
+  ],
+  "D09-guard": [
+   "dependency expansion"
+  ],
+  "D09-repeat": [
+   "dependency expansion"
+  ],
+  "D10-functional": [
+   "dependency expansion"
+  ],
+  "D10-guard": [
+   "dependency expansion"
+  ],
+  "D10-repeat": [
+   "dependency expansion"
+  ],
+  "D11-functional": [
+   "dependency expansion"
+  ],
+  "D11-guard": [
+   "dependency expansion"
+  ],
+  "D11-repeat": [
+   "dependency expansion"
+  ],
+  "D12-functional": [
+   "dependency expansion"
+  ],
+  "D12-guard": [
+   "dependency expansion"
+  ],
+  "D12-repeat": [
+   "dependency expansion"
+  ],
+  "D13-functional": [
+   "dependency expansion"
+  ],
+  "D13-guard": [
+   "dependency expansion"
+  ],
+  "D13-repeat": [
+   "dependency expansion"
+  ],
+  "D14-functional": [
+   "dependency expansion"
+  ],
+  "D14-guard": [
+   "dependency expansion"
+  ],
+  "D14-repeat": [
+   "dependency expansion"
+  ],
+  "D15-functional": [
+   "dependency expansion"
+  ],
+  "D15-guard": [
+   "dependency expansion"
+  ],
+  "D15-repeat": [
+   "dependency expansion"
+  ],
+  "E01-functional": [
+   "dependency expansion"
+  ],
+  "E01-guard": [
+   "dependency expansion"
+  ],
+  "E01-repeat": [
+   "dependency expansion"
+  ],
+  "E02-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "E02-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "E02-repeat": [
+   "dependency expansion"
+  ],
+  "E03-functional": [
+   "dependency expansion"
+  ],
+  "E03-guard": [
+   "dependency expansion"
+  ],
+  "E03-repeat": [
+   "dependency expansion"
+  ],
+  "E04-functional": [
+   "dependency expansion"
+  ],
+  "E04-guard": [
+   "dependency expansion"
+  ],
+  "E04-repeat": [
+   "dependency expansion"
+  ],
+  "E05-functional": [
+   "dependency expansion"
+  ],
+  "E05-guard": [
+   "dependency expansion"
+  ],
+  "E05-repeat": [
+   "dependency expansion"
+  ],
+  "E06-functional": [
+   "dependency expansion"
+  ],
+  "E06-guard": [
+   "dependency expansion"
+  ],
+  "E06-repeat": [
+   "dependency expansion"
+  ],
+  "E07-functional": [
+   "dependency expansion"
+  ],
+  "E07-guard": [
+   "dependency expansion"
+  ],
+  "E07-repeat": [
+   "dependency expansion"
+  ],
+  "E08-functional": [
+   "dependency expansion"
+  ],
+  "E08-guard": [
+   "dependency expansion"
+  ],
+  "E08-repeat": [
+   "dependency expansion"
+  ],
+  "E09-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "E09-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "E09-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "E10-functional": [
+   "dependency expansion"
+  ],
+  "E10-guard": [
+   "dependency expansion"
+  ],
+  "E10-repeat": [
+   "dependency expansion"
+  ],
+  "E11-functional": [
+   "dependency expansion"
+  ],
+  "E11-guard": [
+   "dependency expansion"
+  ],
+  "E11-repeat": [
+   "dependency expansion"
+  ],
+  "E12-functional": [
+   "dependency expansion"
+  ],
+  "E12-guard": [
+   "dependency expansion"
+  ],
+  "E12-repeat": [
+   "dependency expansion"
+  ],
+  "E13-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "E13-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "E13-repeat": [
+   "dependency expansion"
+  ],
+  "E14-functional": [
+   "dependency expansion"
+  ],
+  "E14-guard": [
+   "dependency expansion"
+  ],
+  "E14-repeat": [
+   "dependency expansion"
+  ],
+  "E15-functional": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "E15-guard": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "E15-repeat": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "E16-functional": [
+   "dependency expansion"
+  ],
+  "E16-guard": [
+   "dependency expansion"
+  ],
+  "E16-repeat": [
+   "dependency expansion"
+  ],
+  "E17-functional": [
+   "dependency expansion"
+  ],
+  "E17-guard": [
+   "dependency expansion"
+  ],
+  "E17-repeat": [
+   "dependency expansion"
+  ],
+  "E18-functional": [
+   "dependency expansion"
+  ],
+  "E18-guard": [
+   "dependency expansion"
+  ],
+  "E18-repeat": [
+   "dependency expansion"
+  ],
+  "E19-functional": [
+   "dependency expansion"
+  ],
+  "E19-guard": [
+   "dependency expansion"
+  ],
+  "E19-repeat": [
+   "dependency expansion"
+  ],
+  "E20-functional": [
+   "dependency expansion"
+  ],
+  "E20-guard": [
+   "dependency expansion"
+  ],
+  "E20-repeat": [
+   "dependency expansion"
+  ],
+  "E21-functional": [
+   "dependency expansion"
+  ],
+  "E21-guard": [
+   "dependency expansion"
+  ],
+  "E21-repeat": [
+   "dependency expansion"
+  ],
+  "E22-functional": [
+   "dependency expansion"
+  ],
+  "E22-guard": [
+   "dependency expansion"
+  ],
+  "E22-repeat": [
+   "dependency expansion"
+  ],
+  "E23-functional": [
+   "dependency expansion"
+  ],
+  "E23-guard": [
+   "dependency expansion"
+  ],
+  "E23-repeat": [
+   "dependency expansion"
+  ],
+  "F01-functional": [
+   "dependency expansion"
+  ],
+  "F01-guard": [
+   "dependency expansion"
+  ],
+  "F01-repeat": [
+   "dependency expansion"
+  ],
+  "F02-functional": [
+   "dependency expansion"
+  ],
+  "F02-guard": [
+   "dependency expansion"
+  ],
+  "F02-repeat": [
+   "dependency expansion"
+  ],
+  "F03-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "F03-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "F03-repeat": [
+   "dependency expansion"
+  ],
+  "F04-functional": [
+   "dependency expansion"
+  ],
+  "F04-guard": [
+   "dependency expansion"
+  ],
+  "F04-repeat": [
+   "dependency expansion"
+  ],
+  "F05-functional": [
+   "dependency expansion"
+  ],
+  "F05-guard": [
+   "dependency expansion"
+  ],
+  "F05-repeat": [
+   "dependency expansion"
+  ],
+  "F06-functional": [
+   "dependency expansion"
+  ],
+  "F06-guard": [
+   "dependency expansion"
+  ],
+  "F06-repeat": [
+   "dependency expansion"
+  ],
+  "F07-functional": [
+   "dependency expansion"
+  ],
+  "F07-guard": [
+   "dependency expansion"
+  ],
+  "F07-repeat": [
+   "dependency expansion"
+  ],
+  "F08-functional": [
+   "dependency expansion"
+  ],
+  "F08-guard": [
+   "dependency expansion"
+  ],
+  "F08-repeat": [
+   "dependency expansion"
+  ],
+  "F09-functional": [
+   "dependency expansion"
+  ],
+  "F09-guard": [
+   "dependency expansion"
+  ],
+  "F09-repeat": [
+   "dependency expansion"
+  ],
+  "F10-functional": [
+   "dependency expansion"
+  ],
+  "F10-guard": [
+   "dependency expansion"
+  ],
+  "F10-repeat": [
+   "dependency expansion"
+  ],
+  "F11-functional": [
+   "dependency expansion"
+  ],
+  "F11-guard": [
+   "dependency expansion"
+  ],
+  "F11-repeat": [
+   "dependency expansion"
+  ],
+  "F12-functional": [
+   "dependency expansion"
+  ],
+  "F12-guard": [
+   "dependency expansion"
+  ],
+  "F12-repeat": [
+   "dependency expansion"
+  ],
+  "F13-functional": [
+   "dependency expansion"
+  ],
+  "F13-guard": [
+   "dependency expansion"
+  ],
+  "F13-repeat": [
+   "dependency expansion"
+  ],
+  "F14-functional": [
+   "dependency expansion"
+  ],
+  "F14-guard": [
+   "dependency expansion"
+  ],
+  "F14-repeat": [
+   "dependency expansion"
+  ],
+  "F15-functional": [
+   "dependency expansion"
+  ],
+  "F15-guard": [
+   "dependency expansion"
+  ],
+  "F15-repeat": [
+   "dependency expansion"
+  ],
+  "F16-functional": [
+   "dependency expansion"
+  ],
+  "F16-guard": [
+   "dependency expansion"
+  ],
+  "F16-repeat": [
+   "dependency expansion"
+  ],
+  "G01-functional": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "G01-guard": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "G01-repeat": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "G02-functional": [
+   "dependency expansion"
+  ],
+  "G02-guard": [
+   "dependency expansion"
+  ],
+  "G02-repeat": [
+   "dependency expansion"
+  ],
+  "G03-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "G03-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "G03-repeat": [
+   "dependency expansion"
+  ],
+  "G04-functional": [
+   "dependency expansion"
+  ],
+  "G04-guard": [
+   "dependency expansion"
+  ],
+  "G04-repeat": [
+   "dependency expansion"
+  ],
+  "G05-functional": [
+   "dependency expansion"
+  ],
+  "G05-guard": [
+   "dependency expansion"
+  ],
+  "G05-repeat": [
+   "dependency expansion"
+  ],
+  "G06-functional": [
+   "dependency expansion"
+  ],
+  "G06-guard": [
+   "dependency expansion"
+  ],
+  "G06-repeat": [
+   "dependency expansion"
+  ],
+  "G07-functional": [
+   "dependency expansion"
+  ],
+  "G07-guard": [
+   "dependency expansion"
+  ],
+  "G07-repeat": [
+   "dependency expansion"
+  ],
+  "G08-functional": [
+   "dependency expansion"
+  ],
+  "G08-guard": [
+   "dependency expansion"
+  ],
+  "G08-repeat": [
+   "dependency expansion"
+  ],
+  "G09-functional": [
+   "dependency expansion"
+  ],
+  "G09-guard": [
+   "dependency expansion"
+  ],
+  "G09-repeat": [
+   "dependency expansion"
+  ],
+  "G10-functional": [
+   "dependency expansion"
+  ],
+  "G10-guard": [
+   "dependency expansion"
+  ],
+  "G10-repeat": [
+   "dependency expansion"
+  ],
+  "G11-functional": [
+   "dependency expansion"
+  ],
+  "G11-guard": [
+   "dependency expansion"
+  ],
+  "G11-repeat": [
+   "dependency expansion"
+  ],
+  "G12-functional": [
+   "dependency expansion"
+  ],
+  "G12-guard": [
+   "dependency expansion"
+  ],
+  "G12-repeat": [
+   "dependency expansion"
+  ],
+  "G13-functional": [
+   "dependency expansion"
+  ],
+  "G13-guard": [
+   "dependency expansion"
+  ],
+  "G13-repeat": [
+   "dependency expansion"
+  ],
+  "G14-functional": [
+   "dependency expansion"
+  ],
+  "G14-guard": [
+   "dependency expansion"
+  ],
+  "G14-repeat": [
+   "dependency expansion"
+  ],
+  "G15-functional": [
+   "dependency expansion"
+  ],
+  "G15-guard": [
+   "dependency expansion"
+  ],
+  "G15-repeat": [
+   "dependency expansion"
+  ],
+  "G16-functional": [
+   "dependency expansion"
+  ],
+  "G16-guard": [
+   "dependency expansion"
+  ],
+  "G16-repeat": [
+   "dependency expansion"
+  ],
+  "H01-functional": [
+   "dependency expansion",
+   "smoke"
+  ],
+  "H01-guard": [
+   "dependency expansion",
+   "smoke safety"
+  ],
+  "H01-repeat": [
+   "dependency expansion"
+  ],
+  "H02-functional": [
+   "dependency expansion"
+  ],
+  "H02-guard": [
+   "dependency expansion"
+  ],
+  "H02-repeat": [
+   "dependency expansion"
+  ],
+  "H03-functional": [
+   "dependency expansion"
+  ],
+  "H03-guard": [
+   "dependency expansion"
+  ],
+  "H03-repeat": [
+   "dependency expansion"
+  ],
+  "H04-functional": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "H04-guard": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "H04-repeat": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "H05-functional": [
+   "dependency expansion"
+  ],
+  "H05-guard": [
+   "dependency expansion"
+  ],
+  "H05-repeat": [
+   "dependency expansion"
+  ],
+  "H06-functional": [
+   "dependency expansion"
+  ],
+  "H06-guard": [
+   "dependency expansion"
+  ],
+  "H06-repeat": [
+   "dependency expansion"
+  ],
+  "H07-functional": [
+   "dependency expansion"
+  ],
+  "H07-guard": [
+   "dependency expansion"
+  ],
+  "H07-repeat": [
+   "dependency expansion"
+  ],
+  "H08-functional": [
+   "dependency expansion"
+  ],
+  "H08-guard": [
+   "dependency expansion"
+  ],
+  "H08-repeat": [
+   "dependency expansion"
+  ],
+  "H09-functional": [
+   "dependency expansion"
+  ],
+  "H09-guard": [
+   "dependency expansion"
+  ],
+  "H09-repeat": [
+   "dependency expansion"
+  ],
+  "H10-functional": [
+   "dependency expansion"
+  ],
+  "H10-guard": [
+   "dependency expansion"
+  ],
+  "H10-repeat": [
+   "dependency expansion"
+  ],
+  "H11-functional": [
+   "dependency expansion"
+  ],
+  "H11-guard": [
+   "dependency expansion"
+  ],
+  "H11-repeat": [
+   "dependency expansion"
+  ],
+  "H12-functional": [
+   "dependency expansion"
+  ],
+  "H12-guard": [
+   "dependency expansion"
+  ],
+  "H12-repeat": [
+   "dependency expansion"
+  ],
+  "I01-functional": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I01-guard": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I01-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I02-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I02-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I02-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I03-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I03-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I03-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I04-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I04-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I04-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I05-functional": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I05-guard": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I05-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I06-functional": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I06-guard": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I06-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I07-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I07-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I07-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I08-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I08-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I08-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I09-functional": [
+   "dependency expansion"
+  ],
+  "I09-guard": [
+   "dependency expansion"
+  ],
+  "I09-repeat": [
+   "dependency expansion"
+  ],
+  "I10-functional": [
+   "dependency expansion"
+  ],
+  "I10-guard": [
+   "dependency expansion"
+  ],
+  "I10-repeat": [
+   "dependency expansion"
+  ],
+  "I11-functional": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I11-guard": [
+   "I17 workflow dependency",
+   "critical guard",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I11-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I12-functional": [
+   "dependency expansion"
+  ],
+  "I12-guard": [
+   "dependency expansion"
+  ],
+  "I12-repeat": [
+   "dependency expansion"
+  ],
+  "I13-functional": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved",
+   "smoke"
+  ],
+  "I13-guard": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved",
+   "smoke safety"
+  ],
+  "I13-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I14-functional": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I14-guard": [
+   "critical guard",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I14-repeat": [
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I15-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I15-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I15-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I16-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I16-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I16-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I17-functional": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved",
+   "smoke"
+  ],
+  "I17-guard": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved",
+   "smoke safety"
+  ],
+  "I17-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion",
+   "prior unresolved"
+  ],
+  "I18-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I18-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I18-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I19-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I19-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I19-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I20-functional": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I20-guard": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ],
+  "I20-repeat": [
+   "I17 workflow dependency",
+   "dependency expansion"
+  ]
+ },
+ "excluded": {},
+ "changes": {
+  "BUILD.json": "identity, authored specification or historical evidence only",
+  "CHANGE_REPORT.md": "identity, authored specification or historical evidence only",
+  "README.md": "identity, authored specification or historical evidence only",
+  "docs/RUNNER.md": "unbounded dependency or contract",
+  "docs/STATUS.md": "unbounded dependency or contract",
+  "docs/rc2/Dependency.csv": "identity, authored specification or historical evidence only",
+  "docs/rc2/Diff.csv": "identity, authored specification or historical evidence only",
+  "docs/rc2/Features.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/History.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/Portable.txt": "identity, authored specification or historical evidence only",
+  "docs/rc2/Previous.md": "identity, authored specification or historical evidence only",
+  "docs/rc2/Security.md": "identity, authored specification or historical evidence only",
+  "docs/rc2/Selection.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/Windows.md": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/HandoffValidation.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/NativeLayout.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/NativeUI.md": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/NativeUIAcceptance.csv": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/RC2/CaseTriage.csv": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/RC2/DeltaSeeds.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/RC2/OutputStrings.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/RC2/OutputUX.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/RC2/README.md": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/RC2/Validation.json": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/README.md": "identity, authored specification or historical evidence only",
+  "docs/rc2/design/references/office-vba-ui.md": "identity, authored specification or historical evidence only",
+  "docs/rc2/prior.sha256": "identity, authored specification or historical evidence only",
+  "docs/validation/Acceptance90.csv": "unbounded dependency or contract",
+  "docs/validation/DeltaRetest.csv": "unbounded dependency or contract",
+  "docs/validation/RunnerCoverage.csv": "unbounded dependency or contract",
+  "src/OutputUX.json": "unbounded dependency or contract",
+  "src/forms/RunForm.json": "unbounded dependency or contract",
+  "src/forms/RunForm.vba": "unbounded dependency or contract",
+  "src/forms/ToolFinder.json": "shared UI and routing, all groups",
+  "src/forms/ToolFinder.vba": "shared UI and routing, all groups",
+  "src/i18n/strings.json": "unbounded dependency or contract",
+  "src/vba/Acceptance.bas": "shared execution",
+  "src/vba/Commands.bas": "shared execution",
+  "src/vba/InputData.bas": "shared execution",
+  "src/vba/Linked.bas": "shared execution",
+  "src/vba/Reports.bas": "shared execution",
+  "src/vba/SheetAudit.bas": "groups AC",
+  "src/vba/Storage.bas": "shared execution",
+  "src/vba/Working.bas": "shared execution",
+  "tests/portable.py": "unbounded dependency or contract",
+  "tests/rc2.py": "unbounded dependency or contract",
+  "tests/runner.py": "unbounded dependency or contract",
+  "tools/build.py": "unbounded dependency or contract",
+  "tools/catalog.py": "unbounded dependency or contract",
+  "tools/delta.py": "unbounded dependency or contract",
+  "tools/excel_cases.py": "unbounded dependency or contract",
+  "tools/excel_runner.py": "unbounded dependency or contract",
+  "tools/excel_worker.py": "unbounded dependency or contract",
+  "tools/rc_verify.py": "unbounded dependency or contract",
+  "tools/rc_windows.py": "unbounded dependency or contract",
+  "tools/vba_check.py": "unbounded dependency or contract"
+ },
+ "baseline": {
+  "source": "098e68ca6ce0c10ccafedcdea3b78e415498b6ddf0b41d6d7a32963134270f6e",
+  "xlam_sha256": "f73bfb131e00bc94cd2a5f6923efc67294787e79b3e6672d1997f337210b87cc",
+  "full_zip_sha256": "23d7a6aa6350f310083e888a38f5777ef18280ac738fcbf27a863cf2c11d2b71",
+  "qa_zip_sha256": "43ad1a5fc90e4dd7b91f34f8e2eed5e73cf826bc6c0ec73e5aa815c7c0ce5d4f"
+ },
+ "candidate": "2f42ba98f6e3cbf3733f21246f23e64224ea2102b65c6e40e4beffa42d051f64",
+ "smoke": [
+  "A01-functional",
+  "A01-guard",
+  "A05-functional",
+  "A05-guard",
+  "B01-guard",
+  "B10-guard",
+  "B13-functional",
+  "B13-guard",
+  "B15-guard",
+  "C01-functional",
+  "C01-guard",
+  "D01-functional",
+  "D01-guard",
+  "E02-functional",
+  "E02-guard",
+  "E13-functional",
+  "E13-guard",
+  "F03-functional",
+  "F03-guard",
+  "G03-functional",
+  "G03-guard",
+  "H01-functional",
+  "H01-guard",
+  "I11-guard",
+  "I13-functional",
+  "I13-guard",
+  "I14-guard",
+  "I17-functional",
+  "I17-guard"
+ ],
+ "benchmark_runs": 16,
+ "planned_total": 454,
+ "windows": "NOT RUN"
+}

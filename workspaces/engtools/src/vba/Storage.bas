@@ -1,14 +1,40 @@
 Option Explicit
 Private Declare PtrSafe Function MoveFileExW Lib "kernel32" (ByVal src As LongPtr, ByVal dest As LongPtr, ByVal flags As Long) As Long
 Public RunID As String
+Private completedFiles As Long, plannedFiles As Long, exportFolder As String
+
+Public Sub ResetExports()
+    completedFiles = 0
+    plannedFiles = 0
+    exportFolder = ""
+End Sub
+
+Public Sub PlanExports(ByVal count As Long, ByVal folder As String)
+    plannedFiles = count
+    exportFolder = folder
+    If Right$(exportFolder, 1) = "\" And Len(exportFolder) > 3 Then exportFolder = Left$(exportFolder, Len(exportFolder) - 1)
+End Sub
+
+Public Function ExportNote(ByVal code As Long) As String
+    Dim msg As String, failedCount As Long
+    If plannedFiles = 0 Then Exit Function
+    If code <> 0 And completedFiles < plannedFiles Then failedCount = 1
+    If code = 0 And completedFiles < plannedFiles Then Exit Function
+    msg = Replace(Tr("output.files"), "{ok}", CStr(completedFiles))
+    msg = Replace(msg, "{failed}", CStr(failedCount))
+    msg = Replace(msg, "{skipped}", CStr(plannedFiles - completedFiles - failedCount))
+    ExportNote = vbCrLf & msg & vbCrLf & Replace(Tr("output.destination"), "{folder}", FS.GetFileName(exportFolder))
+End Function
 Public Function FS() As Object
     Set FS = CreateObject("Scripting.FileSystemObject")
 End Function
 Public Function Home(ByVal folder As String) As String
     Dim baseFolder As String
     baseFolder = Environ$("LOCALAPPDATA")
-    Require Len(baseFolder) > 2, Tr("Local application data unavailable")
+    ' Called before Ribbon translations exist. VBA evaluates even unused error arguments.
+    Require Len(baseFolder) > 2, CachedLabel("Local application data unavailable")
     baseFolder = baseFolder & "\EngTools"
+    If Len(ValidationHome()) > 0 Then baseFolder = ValidationHome()
     If Not FS.FolderExists(baseFolder) Then FS.CreateFolder baseFolder
     Home = baseFolder & "\" & folder
     If Not FS.FolderExists(Home) Then FS.CreateFolder Home
@@ -58,7 +84,7 @@ Public Sub Audit(ByVal moduleName As String, ByVal stepName As String, ByVal cod
     WriteText Home("Logs") & "EngTools-" & Format$(Date, "yyyymmdd") & ".jsonl", JsonConverter.ConvertToJson(d) & vbLf, False, True
     Exit Sub
 failed:
-    MsgBox Tr("Could not write diagnostic log."), vbExclamation
+    MsgBox CachedLabel("Could not write diagnostic log.") & " " & Err.Description, vbExclamation
 End Sub
 Public Function PresetPath(ByVal label As String) As String
     Dim i As Long
@@ -96,6 +122,10 @@ Public Sub SaveConfig(ByVal label As String, ByVal config As Dictionary)
     If label = "_defaults" Then MsgBox Tr("Settings saved"), vbInformation, Tr("EngTools")
 End Sub
 Public Function PickFolder() As String
+    If Len(ValidationHome()) > 0 Then
+        PickFolder = Home("Output")
+        Exit Function
+    End If
     With Application.FileDialog(msoFileDialogFolderPicker)
         If .Show <> -1 Then Err.Raise 18
         PickFolder = .SelectedItems(1)
@@ -120,31 +150,157 @@ Public Function BaseNode() As Object
     Set BaseNode = CreateObject("MSXML2.DOMDocument.6.0").createElement("data")
     BaseNode.DataType = "bin.base64"
 End Function
-Public Sub OpenTemplate(ByVal code As String, ByVal src As Range)
-    Dim node As Object, a As Object, path As String, w As Workbook, area As Range
-    Set node = BaseNode()
-    node.Text = Asset(code)
-    Set a = Stream(1)
-    a.Write node.nodeTypedValue
-    path = Home("Scratch") & FS.GetTempName & ".xlsx"
-    a.SaveToFile path, 1
-    a.Close
-    Set w = Application.Workbooks.Add(path)
-    FS.DeleteFile path
-    If code = "T16" And Not src Is Nothing Then
-        If MsgBox(Tr("Prefill from selected Control Plan columns Characteristic through Plus, without headers?"), vbYesNo) = vbYes Then
-            Require src.Columns.Count = 5 And src.Rows.Count <= 100, Tr("Select five columns and up to 100 rows.")
-            Set area = w.Worksheets("Inspection").Range("A6").Resize(src.Rows.Count, 5)
-            area.Columns(1).NumberFormat = "@"
-            area.Columns(2).NumberFormat = "@"
-            Dim row As Long, col As Long, values As Variant
-            values = src.Value2
-            For row = 1 To UBound(values)
-                For col = 3 To 5
-                    Require VarType(values(row, col)) = vbDouble Or IsEmpty(values(row, col)), Tr("Select numeric specifications.")
-                Next
-            Next
-            area.Value2 = values
+Public Sub SavePreference(ByVal key As String, ByVal text As String)
+    Dim path As String, tmp As String
+    path = Home("Preferences") & key & ".txt"
+    tmp = Home("Preferences") & FS.GetTempName
+    WriteText tmp, text
+    Require ReadText(tmp) = text, Tr("Preset verification failed")
+    Require MoveFileExW(StrPtr(tmp), StrPtr(path), 9) <> 0, Tr("Preset save failed")
+End Sub
+
+Public Function Preference(ByVal key As String) As String
+    Dim path As String
+    path = Home("Preferences") & key & ".txt"
+    If FS.FileExists(path) Then Preference = ReadText(path)
+End Function
+
+Public Sub RememberTool(ByVal id As String)
+    Dim item As Variant, recent As String, count As Long
+    On Error GoTo unavailable
+    recent = "|" & id & "|"
+    For Each item In Split(Preference("Recent"), "|")
+        If item Like "[A-I]##" And item <> id And count < 9 Then
+            recent = recent & item & "|"
+            count = count + 1
         End If
+    Next
+    SavePreference "Recent", recent
+    Exit Sub
+unavailable:
+    Audit "Recent", "save", Err.Number, 0
+End Sub
+
+Public Sub SettingsTransfer()
+    Dim path As String, choice As Long, config As Dictionary, selectedFile As Variant
+    choice = MsgBox(Tr("Export or import"), vbYesNoCancel, Tr("settings"))
+    If choice = vbYes Then
+        path = PresetPath("_defaults")
+        Set config = ValidPreset(ReadText(path))
+        Require config("mode") = "settings", Tr("Invalid settings")
+        WriteText FreeFileName(PickFolder(), "EngTools-settings", ".json"), ReadText(path)
+    ElseIf choice = vbNo Then
+        selectedFile = Application.GetOpenFilename("JSON (*.json),*.json")
+        If VarType(selectedFile) = vbBoolean Then Exit Sub
+        Require FS.GetFile(selectedFile).Size < 65536, Tr("Invalid settings")
+        Set config = ValidPreset(ReadText(CStr(selectedFile)))
+        Require config("mode") = "settings", Tr("Invalid settings")
+        SaveConfig "_defaults", config
     End If
+End Sub
+
+' The new directory is owned only after CreateFolder succeeds. Never replace the destination.
+Private Function NewStage(ByVal destination As String) As String
+    Dim folder As Object
+    Set folder = FS.CreateFolder(FS.BuildPath(FS.GetParentFolderName(destination), FS.GetTempName))
+    NewStage = FS.BuildPath(folder.Path, "output." & FS.GetExtensionName(destination))
+End Function
+
+Private Sub DiscardStage(ByVal stage As String)
+    If Len(stage) = 0 Then Exit Sub
+    On Error Resume Next
+    If FS.FileExists(stage) Then FS.DeleteFile stage
+    RmDir FS.GetParentFolderName(stage)
+    On Error GoTo 0
+End Sub
+
+Private Sub PublishStage(ByVal stage As String, ByVal destination As String)
+    Require FS.GetFile(stage).Size > 0, "Empty export"
+    Require MoveFileExW(StrPtr(stage), StrPtr(destination), 8) <> 0, "Export destination exists, locked or unavailable"
+    completedFiles = completedFiles + 1
+    DiscardStage stage
+End Sub
+
+Public Sub SavePdf(ByVal source As Object, ByVal destination As String)
+    Dim stage As String, code As Long, reason As String
+    On Error GoTo failed
+    stage = NewStage(destination)
+    source.ExportAsFixedFormat xlTypePDF, stage
+    PublishStage stage, destination
+    Exit Sub
+failed:
+    code = Err.Number
+    reason = Err.Description
+    DiscardStage stage
+    Err.Raise code, "SavePdf", reason
+End Sub
+
+Public Sub SaveGenerated(ByRef book As Workbook, ByVal destination As String, ByVal minRows As Long, Optional ByVal charts As Long = -1)
+    Dim stage As String, code As Long, reason As String, prior As Long, restore As Boolean
+    On Error GoTo failed
+    Dim snapshot() As Byte, guardFile As Integer, held As Boolean
+    stage = NewStage(destination)
+    Require Not book.HasVBProject And IsEmpty(book.LinkSources(xlExcelLinks)) And IsEmpty(book.LinkSources(xlOLELinks)) And book.Connections.Count = 0 And book.Sheets.Count = book.Worksheets.Count, "Unsafe export"
+    Require book.Names.Count = 0, "Unexpected export names before save: expected=0 actual=" & CStr(book.Names.Count)
+    book.SaveAs stage, xlOpenXMLWorkbook
+    guardFile = FreeFile
+    Open stage For Binary Access Read Shared As #guardFile
+    held = True
+    Require LOF(guardFile) > 0, "Empty stage"
+    ReDim snapshot(0 To LOF(guardFile) - 1)
+    Get #guardFile, 1, snapshot
+    Close #guardFile
+    held = False
+    book.Close False
+    Set book = Nothing
+    guardFile = FreeFile
+    Open stage For Binary Access Read Lock Write As #guardFile
+    held = True
+    Require LOF(guardFile) = UBound(snapshot) + 1, "Export changed"
+    Dim block() As Byte, pos As Long, i As Long, count As Long
+    Do While pos <= UBound(snapshot)
+        count = UBound(snapshot) - pos + 1
+        If count > 65536 Then count = 65536
+        ReDim block(0 To count - 1)
+        Get #guardFile, pos + 1, block
+        For i = 0 To count - 1
+            If block(i) <> snapshot(pos + i) Then Err.Raise 5, , "Export changed"
+        Next
+        pos = pos + count
+    Loop
+    Erase snapshot
+    prior = Application.AutomationSecurity
+    restore = True
+    Application.AutomationSecurity = msoAutomationSecurityForceDisable
+    Set book = Application.Workbooks.Open(stage, UpdateLinks:=0, ReadOnly:=True, AddToMru:=False)
+    Application.AutomationSecurity = prior
+    restore = False
+    Require book.Sheets.Count = book.Worksheets.Count And IsEmpty(book.LinkSources(xlOLELinks)), "Unsafe sheets"
+    Require book.Names.Count = 0, "Unexpected export names after reopen: expected=0 actual=" & CStr(book.Names.Count)
+    Require book.ReadOnly And book.FileFormat = xlOpenXMLWorkbook And Not book.HasVBProject, "Invalid export"
+    Require IsEmpty(book.LinkSources(xlExcelLinks)) And book.Connections.Count = 0, "Linked export"
+    Require book.Worksheets(1).UsedRange.Rows.Count >= minRows, "Incomplete export"
+    Require book.Worksheets(1).UsedRange.HasFormula = False, "Unexpected formula"
+    If charts >= 0 Then Require book.Worksheets(1).Shapes.Count = charts, "Missing chart"
+    book.Close False
+    Set book = Nothing
+    Close #guardFile
+    held = False
+    PublishStage stage, destination
+    Exit Sub
+failed:
+    code = Err.Number
+    reason = Err.Description
+    On Error Resume Next
+    If held Then Close #guardFile
+    If restore Then Application.AutomationSecurity = prior
+    If Not book Is Nothing Then book.Close False
+    Set book = Nothing
+    DiscardStage stage
+    On Error GoTo 0
+    Err.Raise code, "SaveGenerated", reason
+End Sub
+
+Public Sub CountCsvExport()
+    completedFiles = completedFiles + 1
 End Sub

@@ -1,12 +1,12 @@
 function parseCSV(text){
- var out=[],r=[],s="",quoted=false,closed=false,c,i;
+ var cells=0,out=[],r=[],s="",quoted=false,closed=false,c,i;
  text=text.replace(/^\uFEFF/,"");
  for(i=0;i<text.length;i++){
   c=text.charAt(i);
   if(quoted){
    if(c==='"'){if(text.charAt(i+1)==='"'){s+=c;i++;}else{quoted=false;closed=true;}}else s+=c;
   }else if(c===","||c==="\r"||c==="\n"){
-   r.push(s);s="";closed=false;
+   guard(++cells<=2000000&&r.length<16384&&out.length<1048576,"CSV dimensions");r.push(s);s="";closed=false;
    if(c!==","){out.push(r);r=[];if(c==="\r"&&text.charAt(i+1)==="\n")i++;}
   }else{
    guard(!closed,T("Junk after quoted field"));
@@ -14,7 +14,7 @@ function parseCSV(text){
   }
  }
  guard(!quoted,T("Unclosed field"));
- if(r.length||s||closed){r.push(s);out.push(r);}
+ if(r.length||s||closed){guard(++cells<=2000000&&r.length<16384&&out.length<1048576,"CSV dimensions");r.push(s);out.push(r);}
  return out;
 }
 function encodeCSV(rows){
@@ -30,7 +30,7 @@ function uniqueIndex(a,ix){
  a.r.forEach(function(r){var k=key(r,ix);if(k in idx)errors.push([k,idx[k].id,r.id]);else idx[k]=r;});
  guard(!errors.length,T("Duplicate keys and source rows: ")+JSON.stringify(errors));return idx;
 }
-function join(a,b,mode){
+function join(a,b,mode,q){
  var bom=mode==="bom",merge=mode==="merge",left,right;
  if(bom){
   cfg.keys="Parent|Child";if(a.c("Position",true)>=0||b.c("Position",true)>=0)cfg.keys+="|Position";
@@ -51,11 +51,20 @@ function join(a,b,mode){
   var removed=sheet("Deleted",a.h),all=Object.keys(a.index);
   Object.keys(b.index).forEach(function(h){if(all.indexOf(h)<0)all.push(h);});
  }
+ var formulaPanel;
+ if(q&&q.beforeFormulas){
+  formulaPanel=sheet("Formula changes","Key|Field|Original formula|Current formula|Row A|Row B|Before|After");
+  note("Original drift","Original monitored between B12 comparisons in this session.");
+ }
  a.r.forEach(function(r){
   var k=key(r,left),s=lookup[k];used[k]=true;if(!s)miss++;else match++;
   if(merge)p.rows.push([s?T("Matched"):T("Unmatched")].concat(r,cols.map(function(i){return s?s[i]:null;})));
   else if(!s)removed.rows.push(r);
-  else all.forEach(function(h){var x=r[a.index[h]],y=s[b.index[h]];if(JSON.stringify(x)!==JSON.stringify(y))p.rows.push([k,h,x,y,r.id,s.id]);});
+  else all.forEach(function(h){var x=r[a.index[h]],y=s[b.index[h]];if(formulaPanel){
+   var old=q.beforeFormulas[r.id+":"+a.index[h]],now=q.afterFormulas[s.id+":"+b.index[h]];
+   if(old!==now){formulaPanel.rows.push([k,h,old||null,now||null,r.id,s.id,x,y]);return;}
+  }
+  if(JSON.stringify(x)!==JSON.stringify(y))p.rows.push([k,h,x,y,r.id,s.id]);});
  });
  b.r.forEach(function(r){if(!used[key(r,right)])other.rows.push(r);});
  note("Matched",match);note("Unmatched",miss);note("Right only",other.rows.length-1);
@@ -85,6 +94,7 @@ function fill(a){
  a.r.forEach(function(r){var z=r.slice();r.forEach(function(v,i){if(!empty(v))prev[i]=r;else if(prev[i]){z[i]=prev[i][i];log.rows.push([r.id,a.h[i],prev[i].id]);}});p.rows.push(z);});
 }
 function combine(files){
+ guard(files.length<=256,"Batch file limit");
  var union=dict(),heads=[],tables=[],audit=sheet("File log","File|Rows|Missing|Extra|Result"),map=dict();
  words(cfg.aliases).forEach(function(pair){var q=pair.split(">");guard(q.length===2&&q[1],T("Use old>new aliases"));map[norm(q[0])]=q[1];});
  files.forEach(function(f){
@@ -99,6 +109,8 @@ function combine(files){
  });
  guard(tables.length,T("No readable files."));
  guard(!("_file" in union)&&!("_row" in union),T("Reserve _File and _Row for source references."));
+ var height=tables.reduce(function(n,a){return n+a.r.length;},1);
+ guard(height<=1048576&&heads.length<=16382&&height*(heads.length+2)<=2000000,"Combined output exceeds worksheet budget");
  var p=sheet("Combined",heads.concat(["_File","_Row"]));
  tables.forEach(function(a){
   var missing=Object.keys(union).filter(function(h){return !(h in a.index);});

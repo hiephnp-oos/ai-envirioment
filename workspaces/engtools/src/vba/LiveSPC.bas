@@ -1,9 +1,16 @@
 Option Explicit
 Private Const FirstPoint As Long = 38
 Private Const DataTop As Long = 5
-Private Sub NextTab(ByVal anchor As Worksheet, ByVal stem As String, ByRef created As Worksheet)
+Public Sub NextTab(ByVal anchor As Worksheet, ByVal stem As String, ByRef created As Worksheet)
     Dim tabItem As Object, idx As Long, candidate As String, used As Boolean
     Require Not anchor.Parent.ReadOnly And Not anchor.Parent.ProtectStructure, Tr("Use a writable workbook with unprotected structure.")
+    If Len(anchor.Parent.Path) > 0 Then
+        Select Case anchor.Parent.FileFormat
+        Case xlOpenXMLWorkbook, xlOpenXMLWorkbookMacroEnabled, xlExcel12, xlExcel8, 61
+        Case Else
+            Err.Raise 5, , Tr("Save the source as an Excel workbook before adding sheets.")
+        End Select
+    End If
     candidate = stem
     Do
         used = False
@@ -17,7 +24,7 @@ Private Sub NextTab(ByVal anchor As Worksheet, ByVal stem As String, ByRef creat
     Set created = anchor.Parent.Worksheets.Add(After:=anchor, Count:=1, Type:=xlWorksheet)
     created.Name = candidate
 End Sub
-Private Sub FinishTab(ByVal ws As Worksheet, ByVal code As Long, ByVal events As Boolean, ByVal screen As Boolean)
+Public Sub FinishTab(ByVal ws As Worksheet, ByVal code As Long, ByVal events As Boolean, ByVal screen As Boolean)
     Dim alerts As Boolean
     alerts = Application.DisplayAlerts
     On Error Resume Next
@@ -52,7 +59,7 @@ Public Sub MakeSample(ByVal anchor As Worksheet, ByVal kind As String, ByVal see
     Application.EnableEvents = False
     Application.ScreenUpdating = False
     Require Not (anchor.Parent Is ThisWorkbook), Tr("Choose a data workbook.")
-    NextTab anchor, "Demo " & kind, ws
+    StartWork anchor, ws
     Set area = ws.Range("A1").Resize(h, w)
     area.Value2 = values
     area.Columns.ColumnWidth = 17
@@ -65,6 +72,7 @@ Public Sub MakeSample(ByVal anchor As Worksheet, ByVal kind As String, ByVal see
     ws.Cells(1, w + 2).ColumnWidth = 19
     ws.Tab.Color = RGB(21, 132, 124)
     area.Select
+    RegisterRun ws
     GoTo cleanup
 failed:
     code = Err.Number
@@ -179,7 +187,7 @@ Private Sub NumberSetting(ByVal target As Range, ByVal low As Long, ByVal high A
         .ShowError = True
     End With
 End Sub
-Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByVal header As Boolean)
+Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByVal header As Boolean, Optional ByVal historicalLink As Boolean = False, Optional ByVal baselineCount As Long = 0)
     Dim raw As Variant, typed As Variant, block() As Variant, groups As Long, skip As Long, total As Long
     Dim i As Long, j As Long, r As Long, c As Long, q As New Dictionary, spec As Dictionary
     Dim ws As Worksheet, anchor As Worksheet, labels As Variant, hdr As Variant, settingArea As Range, label As String
@@ -214,7 +222,11 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
                 c = ix
             End If
             If VarType(raw(r, c)) <> vbDouble Or VarType(typed(r, c)) = vbDate Then Err.Raise 5, "EngTools", Tr("Select numeric readings without blanks.") & " " & area.Cells(r, c).Address
-            block(i, j) = raw(r, c)
+            If historicalLink Then
+                block(i, j) = ReadingLink(area.Cells(r, c), True)
+            Else
+                block(i, j) = raw(r, c)
+            End If
         Next
     Next
     q.Add "op", "live"
@@ -227,7 +239,7 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
     Application.EnableEvents = False
     Application.ScreenUpdating = False
     label = IIf(n = 1, "I-MR", "Xbar-R")
-    NextTab anchor, "SPC " & label, ws
+    StartWork anchor, ws
     ws.Tab.Color = RGB(0, 130, 113)
     ws.Parent.Windows(1).DisplayGridlines = False
     ws.Columns("A:L").ColumnWidth = 10
@@ -238,7 +250,7 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
     ws.Range("A1").NumberFormat = "@"
     ws.Range("A1").Value2 = "   " & label & "     /     " & anchor.Name & "!" & area.Address(False, False) & "     /     " & groups & " " & Tr("points") & IIf(groups < IIf(n = 1, 100, 25), "     /     " & Tr("Preliminary"), "")
     ws.Range("N1:W1").Merge
-    ws.Range("N1").Value2 = Tr("Copied readings   /   Edit values below")
+    ws.Range("N1").Value2 = Tr("Working readings")
     ws.Range("N2:W2").Merge
     ws.Range("N2").Value2 = Tr("Only the first n columns are used. One row per group.")
     ws.Range("N3:W3").Merge
@@ -263,6 +275,12 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
     NumberSetting ws.Range("D3:F3"), 1, 6, False
     ws.Range("G3").Formula = spec("center")
     ws.Range("J3").Formula = spec("range")
+    If baselineCount > 0 Then
+        Require baselineCount >= 2 And baselineCount < groups And n = 1, "Check baseline"
+        ws.Range("G3").Formula = "=AVERAGE(B38:B" & CStr(37 + baselineCount) & ")"
+        ws.Range("J3").Formula = "=AVERAGE(F39:F" & CStr(37 + baselineCount) & ")"
+        ws.Range("N3").Value2 = "Baseline 1-" & baselineCount
+    End If
     ws.Range("G3:L3").NumberFormat = "0.000"
     ws.Range("A4:L4").Merge
     ws.Range("A4").Value2 = Tr("R1 beyond limits   /   R2 nine on one side   /   Edit green cells to recalculate")
@@ -276,7 +294,11 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
         ws.Cells(4, 13 + j).Value2 = "X" & j
     Next
     With ws.Range("N5").Resize(groups, n)
-        .Value2 = block
+        If historicalLink Then
+            .Formula = block
+        Else
+            .Value2 = block
+        End If
         .Interior.Color = RGB(231, 247, 241)
         .NumberFormat = "0.000"
     End With
@@ -306,7 +328,9 @@ Public Sub BuildLive(ByVal area As Range, ByVal ix As Long, ByVal n As Long, ByV
     Require Not IsError(ws.Range("G3").Value2) And Not IsError(ws.Range("J3").Value2), Tr("Check the subgroup size and row count.")
     LiveChart ws, n, groups, False
     LiveChart ws, n, groups, True
+    FloatCharts ws
     ws.Range("A1").Select
+    RegisterRun ws
     GoTo cleanup
 failed:
     code = Err.Number

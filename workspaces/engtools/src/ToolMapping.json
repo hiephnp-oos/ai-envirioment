@@ -1,0 +1,1550 @@
+[
+  {
+    "id": "A01",
+    "name": "Advanced Selection",
+    "route": "selectCells",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A02",
+    "name": "Filter by List",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A03",
+    "name": "Select Same/Different",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A04",
+    "name": "Duplicate Manager",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A05",
+    "name": "Smart Data Cleaning",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A06",
+    "name": "Text Toolkit",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A07",
+    "name": "Number Conversion",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A08",
+    "name": "Date Conversion",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A09",
+    "name": "Fill Blank Cells",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A10",
+    "name": "Unmerge & Fill",
+    "route": "copyData",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A11",
+    "name": "Visible Cells Only",
+    "route": "selectCells",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A12",
+    "name": "Advanced Find & Replace",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A13",
+    "name": "Fuzzy Matching",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A14",
+    "name": "Random Sampling",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "A15",
+    "name": "Advanced Sorting",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A16",
+    "name": "Data Validation Inspector",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "A17",
+    "name": "Auto Format Table",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "A18",
+    "name": "Image Manager",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": null,
+      "note": "Native object or existing owned output required. Do not fabricate or load active links; preserve current no-example behavior."
+    }
+  },
+  {
+    "id": "A19",
+    "name": "Copy Multiple Ranges",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "A20",
+    "name": "Paste Special Plus",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "A21",
+    "name": "Insert Rows / Columns",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "A22",
+    "name": "Advanced Numbering",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "A23",
+    "name": "Cross Join",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Cross_join_parts",
+      "note": "Select two separate tables; Cartesian product, do not use inspection records as both inputs."
+    }
+  },
+  {
+    "id": "A24",
+    "name": "Batch Notes",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "A25",
+    "name": "Unit Conversion",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Unit_conversion_32",
+      "note": "Select numeric Measurement; convert mm to in."
+    }
+  },
+  {
+    "id": "A26",
+    "name": "Working Day Calculator",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Workdays_32",
+      "note": "Use ISO dates, explicit weekend and holidays; synthetic holidays."
+    }
+  },
+  {
+    "id": "A27",
+    "name": "Advanced Random Generator",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": null,
+      "note": "Generator needs parameters, not source rows: integer 1..125 unique n=32 seed=121; normal mean 10 SD 0.08 n=125 seed=121; use existing mode names."
+    }
+  },
+  {
+    "id": "B01",
+    "name": "Combine Files",
+    "route": "combine",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "B02",
+    "name": "Combine Worksheets",
+    "route": "combineOpen",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "B03",
+    "name": "Split Data",
+    "route": "split",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B04",
+    "name": "Advanced Compare",
+    "route": "compare",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B05",
+    "name": "Compare with Tolerance",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B06",
+    "name": "Merge by Key",
+    "route": "merge",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B07",
+    "name": "Stack / Unstack",
+    "route": "stack",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B08",
+    "name": "Batch Rename Sheets",
+    "route": "aliases",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "B09",
+    "name": "Worksheet Index",
+    "route": "history",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "B10",
+    "name": "Batch PDF Export",
+    "route": "pdf",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B11",
+    "name": "CSV Export",
+    "route": "csv",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B12",
+    "name": "Snapshot & Compare",
+    "route": "compare",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B13",
+    "name": "Workbook Cleanup",
+    "route": "copyData",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B14",
+    "name": "Sheet Manager",
+    "route": "navigate",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "B15",
+    "name": "Batch File Converter",
+    "route": "convertCsv",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "B16",
+    "name": "Column Mapping",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "B17",
+    "name": "Batch Print Setup",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "B18",
+    "name": "Hyperlink Manager",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "B19",
+    "name": "File & Folder Inventory",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "C01",
+    "name": "Formula Inconsistency",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C02",
+    "name": "Hardcoded Cell Detection",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C03",
+    "name": "Missing Formula",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C04",
+    "name": "Formula Heatmap",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C05",
+    "name": "Error Scanner",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C06",
+    "name": "External Link Scanner",
+    "route": "audit",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": null,
+      "note": "Native object or existing owned output required. Do not fabricate or load active links; preserve current no-example behavior."
+    }
+  },
+  {
+    "id": "C07",
+    "name": "Hidden Data Inspector",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C08",
+    "name": "Hardcoded Number in Formula",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C09",
+    "name": "Formula to Value",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C10",
+    "name": "Reference Switch",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C11",
+    "name": "Formula Dependency",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C12",
+    "name": "Workbook Audit Report",
+    "route": "audit",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "C13",
+    "name": "Named Range Manager",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "C14",
+    "name": "Formula Generator",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "D01",
+    "name": "Quick Statistics",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D02",
+    "name": "Data Profiling",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "D03",
+    "name": "Descriptive Statistics Report",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D04",
+    "name": "Histogram",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D05",
+    "name": "Boxplot by Group",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D06",
+    "name": "Dot Plot",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D07",
+    "name": "Scatter Plot",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D08",
+    "name": "Correlation Matrix",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D09",
+    "name": "Outlier Detection",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D10",
+    "name": "Normality Test",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D11",
+    "name": "Probability Plot",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D12",
+    "name": "Distribution Fitting",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D13",
+    "name": "Confidence Interval",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D14",
+    "name": "Run Chart",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D15",
+    "name": "Multi-Vari Chart",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "D16",
+    "name": "Chart Style Manager",
+    "route": "productivity",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Create an actual chart on disposable workbook, select chart, then style; no chart object embedded in JSON."
+    }
+  },
+  {
+    "id": "E01",
+    "name": "Control Chart Wizard",
+    "route": "spc",
+    "original_loader_kind": "imr",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E02",
+    "name": "I-MR Chart",
+    "route": "spc",
+    "original_loader_kind": "imr",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E03",
+    "name": "Xbar-R Chart",
+    "route": "spc",
+    "original_loader_kind": "xr",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E04",
+    "name": "Xbar-S Chart",
+    "route": "spc",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 250,
+    "optional_context": {}
+  },
+  {
+    "id": "E05",
+    "name": "p/np Chart",
+    "route": "spc",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "E06",
+    "name": "c/u Chart",
+    "route": "spc",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "E07",
+    "name": "Nelson Rules",
+    "route": "spc",
+    "original_loader_kind": "imr",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E08",
+    "name": "Phase I / Phase II",
+    "route": "spc",
+    "original_loader_kind": "imr",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E09",
+    "name": "Update Chart",
+    "route": "update",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": null,
+      "note": "Native object or existing owned output required. Do not fabricate or load active links; preserve current no-example behavior."
+    }
+  },
+  {
+    "id": "E10",
+    "name": "Staged Control Chart",
+    "route": "spc",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E11",
+    "name": "EWMA",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E12",
+    "name": "CUSUM",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E13",
+    "name": "Process Capability",
+    "route": "capability",
+    "original_loader_kind": "capability",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E14",
+    "name": "Multiple Cpk Analysis",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E15",
+    "name": "Capability Snapshot",
+    "route": "capability",
+    "original_loader_kind": "capability",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E16",
+    "name": "One-sided Capability",
+    "route": "capability",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E17",
+    "name": "Non-normal Capability",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E18",
+    "name": "Observed & Expected PPM",
+    "route": "capability",
+    "original_loader_kind": "capability",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E19",
+    "name": "Multi-group Capability",
+    "route": "capability",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 250,
+    "optional_context": {}
+  },
+  {
+    "id": "E20",
+    "name": "Capability Ranking",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E21",
+    "name": "Capability Confidence Interval",
+    "route": "capability",
+    "original_loader_kind": "capability",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E22",
+    "name": "Statistical Validity Check",
+    "route": "capability",
+    "original_loader_kind": "capability",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "E23",
+    "name": "Calculation Details",
+    "route": "capability",
+    "original_loader_kind": "capability",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "F01",
+    "name": "MSA Study Generator",
+    "route": "design",
+    "original_loader_kind": "gage",
+    "status": "replacement training data",
+    "data_rows": 90,
+    "optional_context": {}
+  },
+  {
+    "id": "F02",
+    "name": "Randomized Measurement Order",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 90,
+    "optional_context": {}
+  },
+  {
+    "id": "F03",
+    "name": "Gage R&R ANOVA",
+    "route": "gage",
+    "original_loader_kind": "gage",
+    "status": "replacement training data",
+    "data_rows": 90,
+    "optional_context": {}
+  },
+  {
+    "id": "F04",
+    "name": "Gage R&R Average & Range",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 90,
+    "optional_context": {}
+  },
+  {
+    "id": "F05",
+    "name": "Attribute Agreement Analysis",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 300,
+    "optional_context": {}
+  },
+  {
+    "id": "F06",
+    "name": "False Accept / False Reject",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 300,
+    "optional_context": {}
+  },
+  {
+    "id": "F07",
+    "name": "Cohen / Fleiss Kappa",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 50,
+    "optional_context": {}
+  },
+  {
+    "id": "F08",
+    "name": "Bias Study",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 50,
+    "optional_context": {}
+  },
+  {
+    "id": "F09",
+    "name": "Linearity Study",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 50,
+    "optional_context": {}
+  },
+  {
+    "id": "F10",
+    "name": "Stability Study",
+    "route": "spc",
+    "original_loader_kind": "imr",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "F11",
+    "name": "Type 1 Gage Study",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 50,
+    "optional_context": {}
+  },
+  {
+    "id": "F12",
+    "name": "Nested Gage R&R",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 90,
+    "optional_context": {}
+  },
+  {
+    "id": "F13",
+    "name": "Measurement Method Comparison",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "F14",
+    "name": "Bland-Altman Plot",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "F15",
+    "name": "Deming Regression",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "F16",
+    "name": "MSA Diagnosis",
+    "route": "gage",
+    "original_loader_kind": "gage",
+    "status": "replacement training data",
+    "data_rows": 90,
+    "optional_context": {}
+  },
+  {
+    "id": "G01",
+    "name": "Statistical Test Wizard",
+    "route": "testWizard",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "G02",
+    "name": "One-Sample t-test",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "G03",
+    "name": "Two-Sample t-test",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "G04",
+    "name": "Paired t-test",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "G05",
+    "name": "One-Proportion Test",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 1,
+    "optional_context": {}
+  },
+  {
+    "id": "G06",
+    "name": "Two-Proportion Test",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 2,
+    "optional_context": {}
+  },
+  {
+    "id": "G07",
+    "name": "Chi-square",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 2,
+    "optional_context": {}
+  },
+  {
+    "id": "G08",
+    "name": "Fisher Exact",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 2,
+    "optional_context": {}
+  },
+  {
+    "id": "G09",
+    "name": "Variance Test",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "G10",
+    "name": "One-way ANOVA",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 96,
+    "optional_context": {}
+  },
+  {
+    "id": "G11",
+    "name": "Two-way ANOVA",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 128,
+    "optional_context": {}
+  },
+  {
+    "id": "G12",
+    "name": "Non-parametric Tests",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "G13",
+    "name": "Linear Regression",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "G14",
+    "name": "Multiple Regression",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "G15",
+    "name": "Sample Size & Power",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "G16",
+    "name": "DOE",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "H01",
+    "name": "Pareto Chart",
+    "route": "pareto",
+    "original_loader_kind": "pareto",
+    "status": "replacement training data",
+    "data_rows": 6,
+    "optional_context": {}
+  },
+  {
+    "id": "H02",
+    "name": "Drill-down Pareto",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 20,
+    "optional_context": {}
+  },
+  {
+    "id": "H03",
+    "name": "Weighted Pareto",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 6,
+    "optional_context": {}
+  },
+  {
+    "id": "H04",
+    "name": "Fishbone Generator",
+    "route": "fish",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 6,
+    "optional_context": {}
+  },
+  {
+    "id": "H05",
+    "name": "Stratification Analysis",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "H06",
+    "name": "Before/After Effectiveness",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "H07",
+    "name": "Defect Heatmap",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "H08",
+    "name": "Trend Analysis",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "H09",
+    "name": "Quality Dashboard",
+    "route": "dashboard",
+    "original_loader_kind": "imr",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "H10",
+    "name": "AQL Sampling",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 1,
+    "optional_context": {}
+  },
+  {
+    "id": "H11",
+    "name": "Defect Concentration Analysis",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "H12",
+    "name": "Screening Effectiveness",
+    "route": "feature",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "I01",
+    "name": "Save Preset",
+    "route": "save",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I02",
+    "name": "Run Preset",
+    "route": "preset",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I03",
+    "name": "Saved Workflow",
+    "route": "workflow",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I04",
+    "name": "Batch Processing",
+    "route": "workflow",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I05",
+    "name": "Favorite Tools",
+    "route": "finder",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I06",
+    "name": "Recent Tools",
+    "route": "finder",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I07",
+    "name": "Search Tool",
+    "route": "finder",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I08",
+    "name": "Custom Keyboard Shortcuts",
+    "route": "shortcut",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I09",
+    "name": "Preview Before Apply",
+    "route": "preview",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "I10",
+    "name": "Safe Output",
+    "route": "preview",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "I11",
+    "name": "Undo Last Operation",
+    "route": "undoOutput",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": null,
+      "note": "Native object or existing owned output required. Do not fabricate or load active links; preserve current no-example behavior."
+    }
+  },
+  {
+    "id": "I12",
+    "name": "Live Report",
+    "route": "dashboard",
+    "original_loader_kind": "imr",
+    "status": "replacement training data",
+    "data_rows": 125,
+    "optional_context": {}
+  },
+  {
+    "id": "I13",
+    "name": "Standalone Report",
+    "route": "standalone",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": "Quality_Inspection_125",
+      "note": "Optional preparation data only; existing native context/selection/file workflow must be created explicitly; do not auto-enable Load Example."
+    }
+  },
+  {
+    "id": "I14",
+    "name": "Export Report PDF",
+    "route": "pdf",
+    "original_loader_kind": "table",
+    "status": "replacement training data",
+    "data_rows": 32,
+    "optional_context": {}
+  },
+  {
+    "id": "I15",
+    "name": "Settings Import/Export",
+    "route": "transfer",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I16",
+    "name": "Diagnostic Log",
+    "route": "help",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I17",
+    "name": "Help & Example Data",
+    "route": "finder",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I18",
+    "name": "English / Vietnamese / Chinese",
+    "route": "finder",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  },
+  {
+    "id": "I19",
+    "name": "Refresh Analysis",
+    "route": "refresh",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {
+      "dataset": null,
+      "note": "Native object or existing owned output required. Do not fabricate or load active links; preserve current no-example behavior."
+    }
+  },
+  {
+    "id": "I20",
+    "name": "Analysis History",
+    "route": "history",
+    "original_loader_kind": "",
+    "status": "context only; unchanged loader",
+    "data_rows": 0,
+    "optional_context": {}
+  }
+]

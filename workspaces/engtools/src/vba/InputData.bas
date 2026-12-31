@@ -25,7 +25,7 @@ Public Function PickSecond() As Range
 End Function
 Public Function Capture(ByVal area As Range, ByVal visible As Boolean, ByVal numericField As String) As Dictionary
     Dim values As Variant, typed As Variant, r As Long, c As Long, names As New Collection, ids As New Collection
-    Dim issue As Dictionary, count As Long, hidden As Variant, ix As Long, tmp() As Variant, mixed As Boolean
+    Dim issue As Dictionary, count As Long, ix As Long
     Set Capture = New Dictionary
     values = area.Value2
     typed = area.Value
@@ -36,9 +36,6 @@ Public Function Capture(ByVal area As Range, ByVal visible As Boolean, ByVal num
             If names(c) = HeaderKey(numericField) Then ix = c
         End If
     Next
-    hidden = area.EntireRow.Hidden
-    mixed = IsNull(hidden)
-    ReDim tmp(1 To UBound(values, 2))
     For r = 2 To UBound(values)
         If visible Then
             If area.Rows(r).EntireRow.Hidden Then GoTo skipped
@@ -79,46 +76,90 @@ skipped:
     Capture.Add "ids", ids
     Capture.Add "epoch", area.Parent.Parent.Date1904
 End Function
-Private Function ReadOne(ByVal item As Object) As Dictionary
+Public Function ReadOne(ByVal item As Object, Optional ByVal expectedBytes As Long = -1) As Dictionary
     Dim q As New Dictionary, a As Object, node As Object, code As Long
+    Dim handle As Integer, opened As Boolean, raw() As Byte, txt As String, sourcePath As String
     On Error GoTo failed
-    Require item.Size < 16000000, Tr("File too large")
+    sourcePath = item.Path
+    Require FS.FileExists(sourcePath), "Input no longer available"
+    If expectedBytes < 0 Then expectedBytes = CLng(item.Size)
+    Require expectedBytes > 0 And expectedBytes < 16000000, Tr("File too large")
+    Call Require((FS.GetFile(sourcePath).Attributes And 1024) = 0, "Unsupported file link")
+    handle = FreeFile
+    Open sourcePath For Binary Access Read Lock Write As #handle
+    opened = True
+    Require LOF(handle) = expectedBytes, "Input changed before import"
+    ReDim raw(0 To expectedBytes - 1)
+    Get #handle, 1, raw
+    Require LOF(handle) = expectedBytes, "Input changed during import"
+    Close #handle
+    opened = False
     q.Add "op", "file"
     If LCase$(FS.GetExtensionName(item.Name)) = "csv" Then
-        q.Add "csv", ReadText(item.Path)
-    Else
         Set a = Stream(1)
-        a.LoadFromFile item.Path
-        Set node = BaseNode()
-        node.nodeTypedValue = a.Read
+        a.Write raw
+        a.Position = 0
+        a.Type = 2
+        a.Charset = "utf-8"
+        txt = a.ReadText
         a.Close
+        If Left$(txt, 1) = ChrW(&HFEFF) Then txt = Mid$(txt, 2)
+        q.Add "csv", txt
+    Else
+        Set node = BaseNode()
+        node.nodeTypedValue = raw
         q.Add "data", node.Text
     End If
+    Erase raw
     Set ReadOne = Answer(q)
     ReadOne.Add "name", item.Name
     Audit "intake", "read", 0, 1
     Exit Function
 failed:
     code = Err.Number
+    If opened Then Close #handle
     If code = 18 Then Err.Raise 18
     Set ReadOne = New Dictionary
     ReadOne.Add "name", item.Name
     ReadOne.Add "error", True
     Audit "intake", "skip", code, 1
 End Function
-Public Sub Intake(ByVal folder As Object, ByVal recurse As Boolean, ByVal files As Collection)
-    Dim item As Object
+Public Sub Intake(ByVal folder As Object, ByVal recurse As Boolean, ByVal files As Collection, Optional ByVal csvOnly As Boolean = False)
+    Dim count As Long, bytes As Double, cells As Double, visited As Long
+    CollectFiles folder, recurse, files, csvOnly, 0, count, bytes, cells, visited
+End Sub
+
+Private Sub CollectFiles(ByVal folder As Object, ByVal recurse As Boolean, ByVal files As Collection, ByVal csvOnly As Boolean, ByVal depth As Long, ByRef count As Long, ByRef bytes As Double, ByRef cells As Double, ByRef visited As Long)
+    Dim item As Object, ext As String, data As Dictionary, row As Variant, reported As Double
+    Call Require((folder.Attributes And 1024) = 0, "Unsupported folder link")
+    visited = visited + 1
+    Require depth <= 12 And visited <= 1024, "Folder depth or count limit"
     For Each item In folder.Files
         If Left$(item.Name, 2) <> "~$" Then
-            Select Case LCase$(FS.GetExtensionName(item.Name))
-                Case "csv", "xlsx", "xlsm"
-                    files.Add ReadOne(item)
-            End Select
+            ext = LCase$(FS.GetExtensionName(item.Name))
+            If csvOnly And ext <> "csv" Then Err.Raise 5, , "CSV only. Unsupported file: " & item.Name
+            If ext = "csv" Or ext = "xlsx" Or ext = "xlsm" Then
+                Call Require((item.Attributes And 1024) = 0, "Unsupported file link")
+                count = count + 1
+                reported = CDbl(item.Size)
+                bytes = bytes + reported
+                Require count <= 256 And bytes <= 32000000, "Batch exceeds 256 files or 32 MB"
+                Set data = ReadOne(item, CLng(reported))
+                If data.Exists("error") Then
+                    Require Not csvOnly, "Invalid CSV: " & item.Name
+                Else
+                    For Each row In data("rows")
+                        cells = cells + row.Count
+                        Require cells <= 2000000, "Batch exceeds two million cells"
+                    Next
+                End If
+                files.Add data
+            End If
         End If
     Next
     If recurse Then
         For Each item In folder.SubFolders
-            If (item.Attributes And 1024) = 0 Then Intake item, True, files
+            If (item.Attributes And 1024) = 0 Then CollectFiles item, True, files, csvOnly, depth + 1, count, bytes, cells, visited
         Next
     End If
 End Sub
@@ -126,14 +167,17 @@ Public Sub BatchExport(ByVal sheets As Object, ByVal pdf As Boolean, Optional By
     Dim ws As Worksheet, folder As String, path As String, q As Dictionary, result As Dictionary, a As Range
     Dim data As Variant, r As Long, c As Long
     folder = PickFolder()
+    PlanExports sheets.Count, folder
     For Each ws In sheets
         path = FreeFileName(folder, FS.GetBaseName(ws.Parent.Name) & "_" & ws.Name, IIf(pdf, ".pdf", ".csv"))
-        If MsgBox(Tr("Export to ") & path, vbOKCancel) <> vbOK Then Err.Raise 18
+        If Len(ValidationHome()) = 0 Then
+            If MsgBox(Tr("Export to ") & path, vbOKCancel) <> vbOK Then Err.Raise 18
+        End If
         If pdf Then
             If chosen Is Nothing Then
-                ws.ExportAsFixedFormat xlTypePDF, path
+                SavePdf ws, path
             Else
-                chosen.ExportAsFixedFormat xlTypePDF, path
+                SavePdf chosen, path
             End If
         Else
             If chosen Is Nothing Then
@@ -157,11 +201,13 @@ Public Sub BatchExport(ByVal sheets As Object, ByVal pdf As Boolean, Optional By
             q.Add "op", "csv"
             q.Add "rows", data
             Set result = Answer(q)
-            If result("risks") Then
+            If result("risks") And Len(ValidationHome()) = 0 Then
                 If MsgBox(Tr("Formula-like text will receive an apostrophe. Cancel and save as XLSX to preserve exact text. Count: ") & result("risks"), vbOKCancel) <> vbOK Then Err.Raise 18
             End If
             WriteText path, result("csv"), True
+            CountCsvExport
         End If
+        If Len(ValidationHome()) = 0 Then Application.StatusBar = Replace(ExportNote(0), vbCrLf, " ")
         Audit "export", "saved", 0, 1
     Next
 End Sub
@@ -199,3 +245,7 @@ nextRow:
         Set ChartSelection = Capture(area, onlyVisible, "")
     End If
 End Function
+
+Public Sub IntakeCsv(ByVal folder As Object, ByVal files As Collection)
+    Intake folder, False, files, True
+End Sub

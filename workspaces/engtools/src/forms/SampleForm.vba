@@ -7,7 +7,7 @@ Private Sub UserForm_Initialize()
     Hint.Caption = Tr("Choose a study. A new sheet will be added next to your current sheet.")
     Scenario.Style = 2
     Dim item As Variant
-    For Each item In Split("Xbar-R / 30 x 5|I-MR / 100|Gage R&R / 10 x 3 x 3|Capability / 125|Pareto / 6|OEE / 20", "|")
+    For Each item In Split("Xbar-R / 30 x 5|I-MR / 100|Gage R&R / 10 x 3 x 3|Capability / 125|Pareto / 6", "|")
         Scenario.AddItem Tr(CStr(item))
     Next
     Scenario.ListIndex = 0
@@ -23,7 +23,7 @@ Private Sub Confirm_Click()
     If Len(SeedBox.Value) = 0 Or SeedBox.Value Like "*[!0-9]*" Then GoTo invalidSeed
     Seed = CLng(SeedBox.Value)
     If Seed < 1 Or Seed >= 2147483647 Then GoTo invalidSeed
-    Kind = Choose(Scenario.ListIndex + 1, "xr", "imr", "gage", "capability", "pareto", "oee")
+    Kind = Choose(Scenario.ListIndex + 1, "xr", "imr", "gage", "capability", "pareto")
     Accepted = True
     Me.Hide
     Exit Sub

@@ -133,4 +133,22 @@ test('Live sheet formulas and subgroup bounds',()=>{
  }
  for(let n of [0,11,2.1,'2'])assert.throws(()=>ctx.liveSpec(n,25))
 })
+test('Quick analysis keeps chart data local and detailed results unchanged',()=>{
+ for(const [mode,kind,kinds] of [['capability','capability',['fit']],['dashboard','imr',['control','control']],['pareto','pareto',['pareto']],['gage','gage',['bar']]]){
+  const rows=ctx.sampleData(kind,121).rows
+  const options=config({mode,nativeForm:true,headers:rows[0].map(x=>x.toLowerCase()),selection:{rows}}).options
+  const req={mode,a:{rows},options}
+  ctx.run(req)
+  const metrics=()=>JSON.stringify(ctx.reports.filter(s=>['Capability','Dashboard','Pareto','ANOVA','Variation'].includes(s.name)).map(s=>s.rows))
+  const full=metrics()
+  const out=ctx.run({...req,quick:true})
+  assert.equal(metrics(),full)
+  assert.deepEqual(Array.from(out.pages,p=>p.kind),kinds)
+  for(const page of out.pages){
+   const panel=out.sheets.find(s=>s.name===page.name),spec=panel.charts[page.number-1]
+   assert(!page.diagnostic&&!spec.extra.source&&spec.end<=panel.count)
+   assert(spec.y.every(k=>k<=panel.width))
+  }
+ }
+})
 process.exitCode=failures?1:0
