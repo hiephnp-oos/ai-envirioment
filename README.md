@@ -20,7 +20,7 @@ The offline router prints the mode, instruction paths and draft. An agent reads 
 
 | Path | Purpose |
 | --- | --- |
-| [skills](skills/prompt-master/SKILL.md) | Reusable agent instructions |
+| [skills](skills/README.md) | Reusable agent instructions, including on-demand third-party skills |
 | [scripts](scripts/route.py) | Local tools |
 | [templates](templates/task.md) | Reusable task briefs and [evidence records](templates/evidence.md) |
 | [environments](environments/README.md) | Runtime requirements and setup |
