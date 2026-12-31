@@ -44,3 +44,7 @@ Open a new Codex session at the repository root. Use [Ponytail](skills/ponytail/
 The optional prompt workflow uses a small command subset inspired by [Prompt Master](https://github.com/nishkarsh-shah/prompt-master). The [Prompting Master Brain](https://github.com/AgriciDaniel/prompting-master-brain) reference informs the separation of shared task context from agent entry points. Both are external references. No upstream installation, model selection service or background synchronization is required.
 
 This layout replaces the previous domain-specific root. Update any external instructions pointing to the former root files before switching branches.
+
+## License
+
+[MIT](LICENSE). Third-party skills and vendored code keep their own licenses, listed in the [skill catalog](skills/README.md) and in the license or notice files beside them.
